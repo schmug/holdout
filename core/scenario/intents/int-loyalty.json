@@ -1,0 +1,24 @@
+{
+  "id": "int-loyalty",
+  "order": 10,
+  "title": "Add loyalty-tier discounts",
+  "goal": "Add loyaltyDiscount(subtotal, tier) to src/discounts.js. Tiers: 'bronze' 5%, 'silver' 10%, 'gold' 15%. Gold only applies at subtotals of $100 (10000 cents) or more; below that, gold gets the silver rate. Unknown tiers throw. Return whole cents.",
+  "scope": [
+    "src/discounts.js"
+  ],
+  "recipeKind": "codemod",
+  "beats": [
+    "B1"
+  ],
+  "budget": {
+    "maxAttempts": 4,
+    "initialSlots": 3,
+    "deadlineMs": 30000
+  },
+  "visibleTests": {
+    "test/loyalty.visible.test.js": "import { test, assert } from \"holdout:test\";\nimport { loyaltyDiscount } from \"../src/discounts.js\";\n\ntest(\"bronze is 5%\", () => assert.equal(loyaltyDiscount(10000, \"bronze\"), 500));\ntest(\"silver is 10%\", () => assert.equal(loyaltyDiscount(10000, \"silver\"), 1000));\ntest(\"gold is 15% on a big order\", () => assert.equal(loyaltyDiscount(10000, \"gold\"), 1500));\n"
+  },
+  "hiddenTests": {
+    "test/hidden/loyalty.hidden.test.js": "import { test, assert } from \"holdout:test\";\nimport { loyaltyDiscount } from \"../../src/discounts.js\";\n\ntest(\"gold below $100 falls back to the silver rate\", () => assert.equal(loyaltyDiscount(9999, \"gold\"), 1000));\ntest(\"zero subtotal is zero\", () => assert.equal(loyaltyDiscount(0, \"bronze\"), 0));\ntest(\"silver on a mid order\", () => assert.equal(loyaltyDiscount(2000, \"silver\"), 200));\ntest(\"rounds to whole cents\", () => assert.equal(loyaltyDiscount(333, \"bronze\"), 17));\ntest(\"unknown tier throws\", () => assert.throws(() => loyaltyDiscount(1000, \"platinum\"), /unknown tier/));\n"
+  }
+}

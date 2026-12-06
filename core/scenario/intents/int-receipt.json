@@ -1,0 +1,24 @@
+{
+  "id": "int-receipt",
+  "order": 31,
+  "title": "Add a printable receipt line",
+  "goal": "Add src/receipt.js exporting receiptLine(order) that renders an order id and its formatted total using the money formatter.",
+  "scope": [
+    "src/receipt.js"
+  ],
+  "recipeKind": "codemod",
+  "beats": [
+    "B3"
+  ],
+  "budget": {
+    "maxAttempts": 3,
+    "initialSlots": 2,
+    "deadlineMs": 30000
+  },
+  "visibleTests": {
+    "test/receipt.visible.test.js": "import { test, assert } from \"holdout:test\";\nimport { receiptLine } from \"../src/receipt.js\";\n\ntest(\"renders id and total\", () => assert.equal(receiptLine({ id: \"A-1\", total: 3860 }), \"A-1: $38.60\"));\n"
+  },
+  "hiddenTests": {
+    "test/hidden/receipt.hidden.test.js": "import { test, assert } from \"holdout:test\";\nimport { receiptLine } from \"../../src/receipt.js\";\n\ntest(\"negative totals format with a sign\", () => assert.equal(receiptLine({ id: \"R-9\", total: -500 }), \"R-9: -$5.00\"));\n"
+  }
+}

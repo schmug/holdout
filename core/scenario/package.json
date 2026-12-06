@@ -1,0 +1,23 @@
+{
+  "name": "@holdout/scenario",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "Seed codebase, intents (visible + hidden tests), recipe variants, agent roster and expected outcomes for the Holdout core-loop demo",
+  "exports": {
+    "./load": "./lib/load.mjs",
+    "./eval-node": "./lib/eval-node.mjs"
+  },
+  "scripts": {
+    "validate": "node --experimental-vm-modules --no-warnings validate.mjs",
+    "validate:fast": "node --experimental-vm-modules --no-warnings validate.mjs --no-workerd",
+    "test": "node --experimental-vm-modules --no-warnings validate.mjs --no-workerd"
+  },
+  "devDependencies": {
+    "wrangler": "4.147.0"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

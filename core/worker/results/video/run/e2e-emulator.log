@@ -1,0 +1,1127 @@
+2026-10-03T15:49:32.342Z artifacts-emulator 0.1.0 listening on http://127.0.0.1:8820 (bind 127.0.0.1:8820) account=0123456789abcdef0123456789abcdef data=/tmp/ngit-emu-0V5HdS webhooks=["http://127.0.0.1:8788/events"] git version 2.43.0
+2026-10-03T15:49:35.465Z created ngit/shop (default_branch=live, read_only=false)
+2026-10-03T15:49:35.471Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos 200 26.3ms token=- actor=api
+2026-10-03T15:49:35.475Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop 200 1.1ms token=- actor=api
+2026-10-03T15:49:35.481Z token c4gjkik4qb9gwyps revoked (ngit/shop)
+2026-10-03T15:49:35.482Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/c4gjkik4qb9gwyps?repo=shop 200 1.6ms token=- actor=api
+2026-10-03T15:49:35.497Z created ngit/shop--oracle (default_branch=main, read_only=false)
+2026-10-03T15:49:35.498Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos 200 12.6ms token=- actor=api
+2026-10-03T15:49:35.501Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--oracle 200 0.4ms token=- actor=api
+2026-10-03T15:49:35.507Z token 5v96uw4muxq580oy revoked (ngit/shop--oracle)
+2026-10-03T15:49:35.507Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/5v96uw4muxq580oy?repo=shop--oracle 200 1.2ms token=- actor=api
+2026-10-03T15:49:35.541Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop 200 0.8ms token=- actor=api
+2026-10-03T15:49:35.545Z token 049w2zeqek86dq49 issued for ngit/shop scope=write ttl=3600s
+2026-10-03T15:49:35.545Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 1.4ms token=- actor=api
+2026-10-03T15:49:35.557Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 8.1ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:49:35.614Z POST /git/ngit/shop.git/git-receive-pack 200 28.9ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=13297B refs/heads/live:0000000..1130dce
+2026-10-03T15:49:35.619Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 4.7ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:49:35.645Z POST /git/ngit/shop.git/git-receive-pack 200 17.8ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=213B refs/heads/verified:0000000..1130dce
+2026-10-03T15:49:35.650Z event #3 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 27ms)
+2026-10-03T15:49:35.654Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--oracle 200 0.5ms token=- actor=api
+2026-10-03T15:49:35.657Z token w8tgvnddg6gxxl5v issued for ngit/shop--oracle scope=write ttl=3600s
+2026-10-03T15:49:35.657Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.9ms token=- actor=api
+2026-10-03T15:49:35.666Z event #4 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 16ms)
+2026-10-03T15:49:35.669Z GET /git/ngit/shop--oracle.git/info/refs?service=git-receive-pack 200 5.5ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack
+2026-10-03T15:49:35.692Z POST /git/ngit/shop--oracle.git/git-receive-pack 200 18.3ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack body=497B refs/heads/main:0000000..591bf12
+2026-10-03T15:49:35.705Z event #5 cf.artifacts.repo.pushed ngit/shop--oracle -> http://127.0.0.1:8788/events delivered (attempt 1, 7ms)
+2026-10-03T15:49:40.765Z GET /git/ngit/shop--oracle.git/info/refs?service=git-upload-pack 200 7.6ms token=w8tgvnddg6gxxl5v scope=write svc=upload-pack
+2026-10-03T15:49:40.795Z GET /git/ngit/shop--oracle.git/info/refs?service=git-receive-pack 200 10.2ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack
+2026-10-03T15:49:40.841Z POST /git/ngit/shop--oracle.git/git-receive-pack 200 44.9ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack body=967B refs/heads/main:591bf12..3862593
+2026-10-03T15:49:40.911Z event #6 cf.artifacts.repo.pushed ngit/shop--oracle -> http://127.0.0.1:8788/events delivered (attempt 1, 63ms)
+2026-10-03T15:49:41.074Z GET /git/ngit/shop--oracle.git/info/refs?service=git-upload-pack 200 5.3ms token=w8tgvnddg6gxxl5v scope=write svc=upload-pack
+2026-10-03T15:49:41.084Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop 200 0.4ms token=- actor=api
+2026-10-03T15:49:41.120Z GET /git/ngit/shop--oracle.git/info/refs?service=git-receive-pack 200 11.6ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack
+2026-10-03T15:49:41.164Z forked ngit/shop -> ngit/shop--att_0f5d2f_1 (default_branch_only=true, objects=32)
+2026-10-03T15:49:41.164Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop/fork 200 7.2ms token=- actor=api
+2026-10-03T15:49:41.201Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop 200 0.5ms token=- actor=api
+2026-10-03T15:49:41.201Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop 200 0.3ms token=- actor=api
+2026-10-03T15:49:41.218Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_0f5d2f_1 200 0.3ms token=- actor=api
+2026-10-03T15:49:41.252Z token x6yvpyy78kb5zs2p issued for ngit/shop--att_0f5d2f_1 scope=write ttl=900s
+2026-10-03T15:49:41.252Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.5ms token=- actor=api
+2026-10-03T15:49:41.257Z POST /git/ngit/shop--oracle.git/git-receive-pack 200 32.5ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack body=1100B refs/heads/main:3862593..3ae7c82
+2026-10-03T15:49:41.262Z forked ngit/shop -> ngit/shop--att_0f5d2f_3 (default_branch_only=true, objects=32)
+2026-10-03T15:49:41.262Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop/fork 200 15.1ms token=- actor=api
+2026-10-03T15:49:41.262Z forked ngit/shop -> ngit/shop--att_0f5d2f_2 (default_branch_only=true, objects=32)
+2026-10-03T15:49:41.263Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop/fork 200 21.1ms token=- actor=api
+2026-10-03T15:49:41.275Z token ix3z0jyse7f5ssnh revoked (ngit/shop--att_0f5d2f_1)
+2026-10-03T15:49:41.275Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/ix3z0jyse7f5ssnh?repo=shop--att_0f5d2f_1 200 3.4ms token=- actor=api
+2026-10-03T15:49:41.331Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_0f5d2f_3 200 0.4ms token=- actor=api
+2026-10-03T15:49:41.332Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_0f5d2f_2 200 0.2ms token=- actor=api
+2026-10-03T15:49:41.337Z event #8 cf.artifacts.repo.pushed ngit/shop--oracle -> http://127.0.0.1:8788/events delivered (attempt 1, 79ms)
+2026-10-03T15:49:41.338Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_0f5d2f_1/log?ref=live&limit=1 200 6.4ms token=- actor=api
+2026-10-03T15:49:41.367Z token ii6pokjopr8hp153 issued for ngit/shop--att_0f5d2f_3 scope=write ttl=900s
+2026-10-03T15:49:41.368Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.9ms token=- actor=api
+2026-10-03T15:49:41.368Z token 1umndxugfebkdygr issued for ngit/shop--att_0f5d2f_2 scope=write ttl=900s
+2026-10-03T15:49:41.368Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.4ms token=- actor=api
+2026-10-03T15:49:41.397Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop 200 0.3ms token=- actor=api
+2026-10-03T15:49:41.427Z token ipvj0rj84ew1y91y revoked (ngit/shop--att_0f5d2f_3)
+2026-10-03T15:49:41.427Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/ipvj0rj84ew1y91y?repo=shop--att_0f5d2f_3 200 1.4ms token=- actor=api
+2026-10-03T15:49:41.431Z token r4gn39sfcrubc3rg revoked (ngit/shop--att_0f5d2f_2)
+2026-10-03T15:49:41.434Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/r4gn39sfcrubc3rg?repo=shop--att_0f5d2f_2 200 4.4ms token=- actor=api
+2026-10-03T15:49:41.436Z forked ngit/shop -> ngit/shop--att_0f9e79_1 (default_branch_only=true, objects=32)
+2026-10-03T15:49:41.437Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop/fork 200 8.8ms token=- actor=api
+2026-10-03T15:49:41.489Z GET /git/ngit/shop--att_0f5d2f_1.git/info/refs?service=git-upload-pack 200 3.0ms token=x6yvpyy78kb5zs2p scope=write svc=upload-pack
+2026-10-03T15:49:41.494Z POST /git/ngit/shop--att_0f5d2f_1.git/git-upload-pack 200 3.2ms token=x6yvpyy78kb5zs2p scope=write svc=upload-pack body=326B
+2026-10-03T15:49:41.511Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_0f9e79_1 200 0.2ms token=- actor=api
+2026-10-03T15:49:41.514Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_0f5d2f_2/log?ref=live&limit=1 200 13.8ms token=- actor=api
+2026-10-03T15:49:41.514Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_0f5d2f_3/log?ref=live&limit=1 200 15.5ms token=- actor=api
+2026-10-03T15:49:41.559Z token tgm9rz3qw8ry2dv3 issued for ngit/shop--att_0f9e79_1 scope=write ttl=900s
+2026-10-03T15:49:41.560Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.6ms token=- actor=api
+2026-10-03T15:49:41.576Z POST /git/ngit/shop--att_0f5d2f_1.git/git-upload-pack 200 65.1ms token=x6yvpyy78kb5zs2p scope=write svc=upload-pack body=217B
+2026-10-03T15:49:41.703Z token hhekayq4p7xen8lm revoked (ngit/shop--att_0f9e79_1)
+2026-10-03T15:49:41.706Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/hhekayq4p7xen8lm?repo=shop--att_0f9e79_1 200 3.4ms token=- actor=api
+2026-10-03T15:49:41.719Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_0f9e79_1/log?ref=live&limit=1 200 10.2ms token=- actor=api
+2026-10-03T15:49:41.804Z GET /git/ngit/shop--att_0f5d2f_3.git/info/refs?service=git-upload-pack 200 6.9ms token=ii6pokjopr8hp153 scope=write svc=upload-pack
+2026-10-03T15:49:41.816Z GET /git/ngit/shop--att_0f5d2f_2.git/info/refs?service=git-upload-pack 200 12.2ms token=1umndxugfebkdygr scope=write svc=upload-pack
+2026-10-03T15:49:41.826Z POST /git/ngit/shop--att_0f5d2f_2.git/git-upload-pack 200 10.0ms token=1umndxugfebkdygr scope=write svc=upload-pack body=326B
+2026-10-03T15:49:41.851Z POST /git/ngit/shop--att_0f5d2f_2.git/git-upload-pack 200 22.9ms token=1umndxugfebkdygr scope=write svc=upload-pack body=217B
+2026-10-03T15:49:41.862Z POST /git/ngit/shop--att_0f5d2f_3.git/git-upload-pack 200 3.3ms token=ii6pokjopr8hp153 scope=write svc=upload-pack body=326B
+2026-10-03T15:49:41.953Z POST /git/ngit/shop--att_0f5d2f_3.git/git-upload-pack 200 87.4ms token=ii6pokjopr8hp153 scope=write svc=upload-pack body=217B
+2026-10-03T15:49:42.192Z GET /git/ngit/shop--att_0f5d2f_1.git/info/refs?service=git-receive-pack 200 12.2ms token=x6yvpyy78kb5zs2p scope=write svc=receive-pack
+2026-10-03T15:49:42.193Z GET /git/ngit/shop--att_0f9e79_1.git/info/refs?service=git-upload-pack 200 3.5ms token=tgm9rz3qw8ry2dv3 scope=write svc=upload-pack
+2026-10-03T15:49:42.196Z POST /git/ngit/shop--att_0f9e79_1.git/git-upload-pack 200 3.1ms token=tgm9rz3qw8ry2dv3 scope=write svc=upload-pack body=326B
+2026-10-03T15:49:42.242Z POST /git/ngit/shop--att_0f9e79_1.git/git-upload-pack 200 30.6ms token=tgm9rz3qw8ry2dv3 scope=write svc=upload-pack body=217B
+2026-10-03T15:49:42.298Z POST /git/ngit/shop--att_0f5d2f_1.git/git-receive-pack 200 76.8ms token=x6yvpyy78kb5zs2p scope=write svc=receive-pack body=1445B refs/heads/live:1130dce..98b8c37
+2026-10-03T15:49:42.341Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_0f5d2f_1 200 0.4ms token=- actor=api
+2026-10-03T15:49:42.348Z event #12 cf.artifacts.repo.pushed ngit/shop--att_0f5d2f_1 -> http://127.0.0.1:8788/events delivered (attempt 1, 48ms)
+2026-10-03T15:49:42.365Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_0f5d2f_1 200 0.3ms token=- actor=api
+2026-10-03T15:49:42.387Z token 3orfkem9hr5e5ro8 issued for ngit/shop--att_0f5d2f_1 scope=read ttl=600s
+2026-10-03T15:49:42.387Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.7ms token=- actor=api
+2026-10-03T15:49:42.389Z token ufswe2yu2nscba7a issued for ngit/shop--att_0f5d2f_1 scope=read ttl=600s
+2026-10-03T15:49:42.389Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.5ms token=- actor=api
+2026-10-03T15:49:42.465Z GET /git/ngit/shop--att_0f5d2f_1.git/info/refs?service=git-upload-pack 200 14.0ms token=3orfkem9hr5e5ro8 scope=read svc=upload-pack
+2026-10-03T15:49:42.465Z GET /git/ngit/shop--att_0f5d2f_1.git/info/refs?service=git-upload-pack 200 5.0ms token=ufswe2yu2nscba7a scope=read svc=upload-pack
+2026-10-03T15:49:42.520Z POST /git/ngit/shop--att_0f5d2f_1.git/git-upload-pack 200 29.1ms token=ufswe2yu2nscba7a scope=read svc=upload-pack body=158B
+2026-10-03T15:49:42.584Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_0f5d2f_1 200 0.3ms token=- actor=api
+2026-10-03T15:49:42.607Z token ufswe2yu2nscba7a revoked (ngit/shop--att_0f5d2f_1)
+2026-10-03T15:49:42.608Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/ufswe2yu2nscba7a?repo=shop--att_0f5d2f_1 200 1.0ms token=- actor=api
+2026-10-03T15:49:42.756Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_0f5d2f_1 200 0.3ms token=- actor=api
+2026-10-03T15:49:42.759Z GET /git/ngit/shop--att_0f5d2f_2.git/info/refs?service=git-receive-pack 200 17.7ms token=1umndxugfebkdygr scope=write svc=receive-pack
+2026-10-03T15:49:42.785Z GET /git/ngit/shop--att_0f5d2f_3.git/info/refs?service=git-receive-pack 200 34.2ms token=ii6pokjopr8hp153 scope=write svc=receive-pack
+2026-10-03T15:49:42.820Z GET /git/ngit/shop--att_0f9e79_1.git/info/refs?service=git-receive-pack 200 29.3ms token=tgm9rz3qw8ry2dv3 scope=write svc=receive-pack
+2026-10-03T15:49:42.855Z token x6yvpyy78kb5zs2p revoked (ngit/shop--att_0f5d2f_1)
+2026-10-03T15:49:42.856Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/x6yvpyy78kb5zs2p?repo=shop--att_0f5d2f_1 200 4.3ms token=- actor=api
+2026-10-03T15:49:42.947Z POST /git/ngit/shop--att_0f9e79_1.git/git-receive-pack 200 104.2ms token=tgm9rz3qw8ry2dv3 scope=write svc=receive-pack body=1542B refs/heads/live:1130dce..42920ae
+2026-10-03T15:49:42.963Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_0f9e79_1 200 0.2ms token=- actor=api
+2026-10-03T15:49:42.973Z POST /git/ngit/shop--att_0f5d2f_2.git/git-receive-pack 200 208.6ms token=1umndxugfebkdygr scope=write svc=receive-pack body=1484B refs/heads/live:1130dce..555f499
+2026-10-03T15:49:42.995Z token cnt5ei2bxabwz1ow issued for ngit/shop--att_0f9e79_1 scope=read ttl=600s
+2026-10-03T15:49:42.996Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 3.4ms token=- actor=api
+2026-10-03T15:49:43.008Z event #13 cf.artifacts.repo.pushed ngit/shop--att_0f9e79_1 -> http://127.0.0.1:8788/events delivered (attempt 1, 50ms)
+2026-10-03T15:49:43.024Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_0f9e79_1 200 0.3ms token=- actor=api
+2026-10-03T15:49:43.088Z GET /git/ngit/shop--att_0f9e79_1.git/info/refs?service=git-upload-pack 200 3.7ms token=cnt5ei2bxabwz1ow scope=read svc=upload-pack
+2026-10-03T15:49:43.089Z token fmbidsenvpsn7fgt issued for ngit/shop--att_0f9e79_1 scope=read ttl=600s
+2026-10-03T15:49:43.089Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.6ms token=- actor=api
+2026-10-03T15:49:43.094Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_0f5d2f_2 200 0.2ms token=- actor=api
+2026-10-03T15:49:43.106Z event #14 cf.artifacts.repo.pushed ngit/shop--att_0f5d2f_2 -> http://127.0.0.1:8788/events delivered (attempt 1, 130ms)
+2026-10-03T15:49:43.127Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_0f5d2f_2 200 0.4ms token=- actor=api
+2026-10-03T15:49:43.162Z token v8aey6ppjdy9syq3 issued for ngit/shop--att_0f5d2f_2 scope=read ttl=600s
+2026-10-03T15:49:43.163Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.8ms token=- actor=api
+2026-10-03T15:49:43.271Z token 8f1v2qkfc052z6fi issued for ngit/shop--att_0f5d2f_2 scope=read ttl=600s
+2026-10-03T15:49:43.271Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.7ms token=- actor=api
+2026-10-03T15:49:43.280Z GET /git/ngit/shop--att_0f9e79_1.git/info/refs?service=git-upload-pack 200 117.1ms token=fmbidsenvpsn7fgt scope=read svc=upload-pack
+2026-10-03T15:49:43.284Z GET /git/ngit/shop--att_0f5d2f_2.git/info/refs?service=git-upload-pack 200 12.6ms token=v8aey6ppjdy9syq3 scope=read svc=upload-pack
+2026-10-03T15:49:43.294Z GET /git/ngit/shop--att_0f5d2f_2.git/info/refs?service=git-upload-pack 200 13.9ms token=8f1v2qkfc052z6fi scope=read svc=upload-pack
+2026-10-03T15:49:43.328Z POST /git/ngit/shop--att_0f5d2f_3.git/git-receive-pack 200 528.5ms token=ii6pokjopr8hp153 scope=write svc=receive-pack body=1905B refs/heads/live:1130dce..8522429
+2026-10-03T15:49:43.461Z event #15 cf.artifacts.repo.pushed ngit/shop--att_0f5d2f_3 -> http://127.0.0.1:8788/events delivered (attempt 1, 125ms)
+2026-10-03T15:49:43.468Z POST /git/ngit/shop--att_0f9e79_1.git/git-upload-pack 200 129.6ms token=fmbidsenvpsn7fgt scope=read svc=upload-pack body=158B
+2026-10-03T15:49:43.516Z POST /git/ngit/shop--att_0f5d2f_2.git/git-upload-pack 200 84.9ms token=8f1v2qkfc052z6fi scope=read svc=upload-pack body=158B
+2026-10-03T15:49:43.659Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_0f5d2f_3 200 0.4ms token=- actor=api
+2026-10-03T15:49:43.672Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_0f9e79_1 200 0.3ms token=- actor=api
+2026-10-03T15:49:43.736Z token r80s65oj4brjokze issued for ngit/shop--att_0f5d2f_3 scope=read ttl=600s
+2026-10-03T15:49:43.736Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 6.4ms token=- actor=api
+2026-10-03T15:49:43.738Z token fmbidsenvpsn7fgt revoked (ngit/shop--att_0f9e79_1)
+2026-10-03T15:49:43.738Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/fmbidsenvpsn7fgt?repo=shop--att_0f9e79_1 200 1.0ms token=- actor=api
+2026-10-03T15:49:43.829Z GET /git/ngit/shop--att_0f5d2f_3.git/info/refs?service=git-upload-pack 200 14.5ms token=r80s65oj4brjokze scope=read svc=upload-pack
+2026-10-03T15:49:43.912Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_0f9e79_1 200 0.4ms token=- actor=api
+2026-10-03T15:49:43.952Z token tgm9rz3qw8ry2dv3 revoked (ngit/shop--att_0f9e79_1)
+2026-10-03T15:49:43.953Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/tgm9rz3qw8ry2dv3?repo=shop--att_0f9e79_1 200 2.1ms token=- actor=api
+2026-10-03T15:49:43.961Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_0f5d2f_2 200 0.3ms token=- actor=api
+2026-10-03T15:49:43.967Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop 200 0.3ms token=- actor=api
+2026-10-03T15:49:44.003Z token 8f1v2qkfc052z6fi revoked (ngit/shop--att_0f5d2f_2)
+2026-10-03T15:49:44.004Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/8f1v2qkfc052z6fi?repo=shop--att_0f5d2f_2 200 1.6ms token=- actor=api
+2026-10-03T15:49:44.009Z forked ngit/shop -> ngit/shop--att_0f9e79_2 (default_branch_only=true, objects=32)
+2026-10-03T15:49:44.009Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop/fork 200 18.5ms token=- actor=api
+2026-10-03T15:49:44.052Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_0f9e79_2 200 0.3ms token=- actor=api
+2026-10-03T15:49:44.124Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_0f5d2f_2 200 2.3ms token=- actor=api
+2026-10-03T15:49:44.158Z token vdrqh9mtjs3cv8o6 issued for ngit/shop--att_0f9e79_2 scope=write ttl=900s
+2026-10-03T15:49:44.158Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.5ms token=- actor=api
+2026-10-03T15:49:44.174Z token 1umndxugfebkdygr revoked (ngit/shop--att_0f5d2f_2)
+2026-10-03T15:49:44.174Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/1umndxugfebkdygr?repo=shop--att_0f5d2f_2 200 15.6ms token=- actor=api
+2026-10-03T15:49:44.176Z token hdc2uzr1k568bbvd revoked (ngit/shop--att_0f9e79_2)
+2026-10-03T15:49:44.177Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/hdc2uzr1k568bbvd?repo=shop--att_0f9e79_2 200 2.3ms token=- actor=api
+2026-10-03T15:49:44.235Z GET /git/ngit/shop--att_0f5d2f_3.git/info/refs?service=git-upload-pack 200 7.5ms token=r80s65oj4brjokze scope=read svc=upload-pack
+2026-10-03T15:49:44.272Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_0f9e79_2/log?ref=live&limit=1 200 10.1ms token=- actor=api
+2026-10-03T15:49:44.302Z POST /git/ngit/shop--att_0f5d2f_3.git/git-upload-pack 200 33.7ms token=r80s65oj4brjokze scope=read svc=upload-pack body=158B
+2026-10-03T15:49:44.736Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_0f5d2f_3 200 0.4ms token=- actor=api
+2026-10-03T15:49:44.800Z GET /git/ngit/shop--att_0f9e79_2.git/info/refs?service=git-upload-pack 200 4.0ms token=vdrqh9mtjs3cv8o6 scope=write svc=upload-pack
+2026-10-03T15:49:44.816Z POST /git/ngit/shop--att_0f9e79_2.git/git-upload-pack 200 15.6ms token=vdrqh9mtjs3cv8o6 scope=write svc=upload-pack body=326B
+2026-10-03T15:49:44.900Z POST /git/ngit/shop--att_0f9e79_2.git/git-upload-pack 200 71.9ms token=vdrqh9mtjs3cv8o6 scope=write svc=upload-pack body=217B
+2026-10-03T15:49:44.930Z token r80s65oj4brjokze revoked (ngit/shop--att_0f5d2f_3)
+2026-10-03T15:49:44.930Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/r80s65oj4brjokze?repo=shop--att_0f5d2f_3 200 4.3ms token=- actor=api
+2026-10-03T15:49:45.449Z GET /git/ngit/shop--att_0f9e79_2.git/info/refs?service=git-receive-pack 200 20.3ms token=vdrqh9mtjs3cv8o6 scope=write svc=receive-pack
+2026-10-03T15:49:45.679Z POST /git/ngit/shop--att_0f9e79_2.git/git-receive-pack 200 148.2ms token=vdrqh9mtjs3cv8o6 scope=write svc=receive-pack body=2043B refs/heads/live:1130dce..30e71bb
+2026-10-03T15:49:45.727Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_0f5d2f_3 200 0.4ms token=- actor=api
+2026-10-03T15:49:45.787Z token ii6pokjopr8hp153 revoked (ngit/shop--att_0f5d2f_3)
+2026-10-03T15:49:45.787Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/ii6pokjopr8hp153?repo=shop--att_0f5d2f_3 200 1.4ms token=- actor=api
+2026-10-03T15:49:45.787Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_0f9e79_2 200 0.2ms token=- actor=api
+2026-10-03T15:49:45.816Z event #17 cf.artifacts.repo.pushed ngit/shop--att_0f9e79_2 -> http://127.0.0.1:8788/events delivered (attempt 1, 135ms)
+2026-10-03T15:49:45.854Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_0f9e79_2 200 0.4ms token=- actor=api
+2026-10-03T15:49:45.902Z token vixvczx44rkvsbj1 issued for ngit/shop--att_0f9e79_2 scope=read ttl=600s
+2026-10-03T15:49:45.902Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 3.8ms token=- actor=api
+2026-10-03T15:49:45.902Z token 3y0vgnh06jj9hbf2 issued for ngit/shop--att_0f9e79_2 scope=read ttl=600s
+2026-10-03T15:49:45.903Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.4ms token=- actor=api
+2026-10-03T15:49:46.038Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 9.2ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:49:46.103Z GET /git/ngit/shop--att_0f9e79_2.git/info/refs?service=git-upload-pack 200 22.5ms token=vixvczx44rkvsbj1 scope=read svc=upload-pack
+2026-10-03T15:49:46.103Z GET /git/ngit/shop--att_0f9e79_2.git/info/refs?service=git-upload-pack 200 17.9ms token=3y0vgnh06jj9hbf2 scope=read svc=upload-pack
+2026-10-03T15:49:46.201Z POST /git/ngit/shop.git/git-receive-pack 200 110.4ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=5372B refs/heads/live:1130dce..dc50565,refs/notes/evidence:0000000..d8f591a
+2026-10-03T15:49:46.202Z POST /git/ngit/shop--att_0f9e79_2.git/git-upload-pack 200 81.5ms token=3y0vgnh06jj9hbf2 scope=read svc=upload-pack body=158B
+2026-10-03T15:49:46.437Z event #18 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 215ms)
+2026-10-03T15:49:46.440Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_0f9e79_2 200 0.2ms token=- actor=api
+2026-10-03T15:49:46.480Z event #19 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 43ms)
+2026-10-03T15:49:46.511Z token 3y0vgnh06jj9hbf2 revoked (ngit/shop--att_0f9e79_2)
+2026-10-03T15:49:46.511Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/3y0vgnh06jj9hbf2?repo=shop--att_0f9e79_2 200 0.9ms token=- actor=api
+2026-10-03T15:49:47.033Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_0f9e79_2 200 0.3ms token=- actor=api
+2026-10-03T15:49:47.069Z token vdrqh9mtjs3cv8o6 revoked (ngit/shop--att_0f9e79_2)
+2026-10-03T15:49:47.069Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/vdrqh9mtjs3cv8o6?repo=shop--att_0f9e79_2 200 1.1ms token=- actor=api
+2026-10-03T15:49:47.205Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 3.9ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:49:47.309Z POST /git/ngit/shop.git/git-receive-pack 200 88.1ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=5974B refs/heads/live:dc50565..a172891,refs/notes/evidence:d8f591a..ef43186
+2026-10-03T15:49:47.400Z event #20 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 81ms)
+2026-10-03T15:49:47.438Z event #21 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 38ms)
+2026-10-03T15:49:50.315Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 8.9ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:49:50.389Z POST /git/ngit/shop.git/git-receive-pack 200 59.4ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=213B refs/heads/verified:1130dce..a172891
+2026-10-03T15:49:50.525Z event #22 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 132ms)
+2026-10-03T15:49:51.598Z GET /git/ngit/shop--oracle.git/info/refs?service=git-upload-pack 200 3.7ms token=w8tgvnddg6gxxl5v scope=write svc=upload-pack
+2026-10-03T15:49:51.618Z GET /git/ngit/shop--oracle.git/info/refs?service=git-receive-pack 200 3.5ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack
+2026-10-03T15:49:51.702Z POST /git/ngit/shop--oracle.git/git-receive-pack 200 65.5ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack body=1007B refs/heads/main:3ae7c82..d797c3e
+2026-10-03T15:49:51.754Z event #23 cf.artifacts.repo.pushed ngit/shop--oracle -> http://127.0.0.1:8788/events delivered (attempt 1, 51ms)
+2026-10-03T15:49:51.827Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop 200 0.3ms token=- actor=api
+2026-10-03T15:49:51.827Z GET /git/ngit/shop--oracle.git/info/refs?service=git-upload-pack 200 4.7ms token=w8tgvnddg6gxxl5v scope=write svc=upload-pack
+2026-10-03T15:49:51.876Z GET /git/ngit/shop--oracle.git/info/refs?service=git-receive-pack 200 17.1ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack
+2026-10-03T15:49:51.902Z forked ngit/shop -> ngit/shop--att_b9bb87_1 (default_branch_only=true, objects=40)
+2026-10-03T15:49:51.902Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop/fork 200 43.5ms token=- actor=api
+2026-10-03T15:49:51.941Z POST /git/ngit/shop--oracle.git/git-receive-pack 200 49.4ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack body=949B refs/heads/main:d797c3e..be9e5bc
+2026-10-03T15:49:51.968Z event #25 cf.artifacts.repo.pushed ngit/shop--oracle -> http://127.0.0.1:8788/events delivered (attempt 1, 27ms)
+2026-10-03T15:49:51.981Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_b9bb87_1 200 0.3ms token=- actor=api
+2026-10-03T15:49:52.064Z token xmwuu79wto3xjzko issued for ngit/shop--att_b9bb87_1 scope=write ttl=900s
+2026-10-03T15:49:52.064Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 1.0ms token=- actor=api
+2026-10-03T15:49:52.077Z GET /git/ngit/shop--oracle.git/info/refs?service=git-upload-pack 200 5.0ms token=w8tgvnddg6gxxl5v scope=write svc=upload-pack
+2026-10-03T15:49:52.111Z token p8e11sglgypreqfy revoked (ngit/shop--att_b9bb87_1)
+2026-10-03T15:49:52.111Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/p8e11sglgypreqfy?repo=shop--att_b9bb87_1 200 1.0ms token=- actor=api
+2026-10-03T15:49:52.133Z GET /git/ngit/shop--oracle.git/info/refs?service=git-receive-pack 200 19.5ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack
+2026-10-03T15:49:52.136Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_b9bb87_1/log?ref=live&limit=1 200 15.9ms token=- actor=api
+2026-10-03T15:49:52.269Z GET /git/ngit/shop--att_b9bb87_1.git/info/refs?service=git-upload-pack 200 3.6ms token=xmwuu79wto3xjzko scope=write svc=upload-pack
+2026-10-03T15:49:52.272Z POST /git/ngit/shop--att_b9bb87_1.git/git-upload-pack 200 2.9ms token=xmwuu79wto3xjzko scope=write svc=upload-pack body=326B
+2026-10-03T15:49:52.301Z POST /git/ngit/shop--att_b9bb87_1.git/git-upload-pack 200 26.7ms token=xmwuu79wto3xjzko scope=write svc=upload-pack body=217B
+2026-10-03T15:49:52.344Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop 200 0.3ms token=- actor=api
+2026-10-03T15:49:52.355Z POST /git/ngit/shop--oracle.git/git-receive-pack 200 199.1ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack body=1014B refs/heads/main:be9e5bc..b11b5e3
+2026-10-03T15:49:52.415Z forked ngit/shop -> ngit/shop--att_da8554_1 (default_branch_only=true, objects=40)
+2026-10-03T15:49:52.416Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop/fork 200 8.1ms token=- actor=api
+2026-10-03T15:49:52.459Z event #26 cf.artifacts.repo.pushed ngit/shop--oracle -> http://127.0.0.1:8788/events delivered (attempt 1, 100ms)
+2026-10-03T15:49:52.460Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_da8554_1 200 0.3ms token=- actor=api
+2026-10-03T15:49:52.464Z token jsujnwsqmden4k74 issued for ngit/shop--att_da8554_1 scope=write ttl=900s
+2026-10-03T15:49:52.464Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.5ms token=- actor=api
+2026-10-03T15:49:52.478Z token k092yvn8smgn9zx6 revoked (ngit/shop--att_da8554_1)
+2026-10-03T15:49:52.478Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/k092yvn8smgn9zx6?repo=shop--att_da8554_1 200 0.8ms token=- actor=api
+2026-10-03T15:49:52.532Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_da8554_1/log?ref=live&limit=1 200 8.3ms token=- actor=api
+2026-10-03T15:49:52.559Z GET /git/ngit/shop--oracle.git/info/refs?service=git-upload-pack 200 3.3ms token=w8tgvnddg6gxxl5v scope=write svc=upload-pack
+2026-10-03T15:49:52.593Z GET /git/ngit/shop--oracle.git/info/refs?service=git-receive-pack 200 3.1ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack
+2026-10-03T15:49:52.608Z GET /git/ngit/shop--att_b9bb87_1.git/info/refs?service=git-receive-pack 200 6.6ms token=xmwuu79wto3xjzko scope=write svc=receive-pack
+2026-10-03T15:49:52.663Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop 200 0.3ms token=- actor=api
+2026-10-03T15:49:52.766Z POST /git/ngit/shop--oracle.git/git-receive-pack 200 127.5ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack body=1045B refs/heads/main:b11b5e3..5232240
+2026-10-03T15:49:52.832Z event #28 cf.artifacts.repo.pushed ngit/shop--oracle -> http://127.0.0.1:8788/events delivered (attempt 1, 66ms)
+2026-10-03T15:49:52.847Z forked ngit/shop -> ngit/shop--att_33b27a_1 (default_branch_only=true, objects=40)
+2026-10-03T15:49:52.847Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop/fork 200 152.1ms token=- actor=api
+2026-10-03T15:49:52.873Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_33b27a_1 200 0.3ms token=- actor=api
+2026-10-03T15:49:52.880Z token 1ik8a055rfoveylu issued for ngit/shop--att_33b27a_1 scope=write ttl=900s
+2026-10-03T15:49:52.880Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.5ms token=- actor=api
+2026-10-03T15:49:52.893Z token ami7hdqxogr2wwrx revoked (ngit/shop--att_33b27a_1)
+2026-10-03T15:49:52.893Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/ami7hdqxogr2wwrx?repo=shop--att_33b27a_1 200 0.9ms token=- actor=api
+2026-10-03T15:49:52.935Z POST /git/ngit/shop--att_b9bb87_1.git/git-receive-pack 200 320.3ms token=xmwuu79wto3xjzko scope=write svc=receive-pack body=1604B refs/heads/live:a172891..88985db
+2026-10-03T15:49:52.941Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_33b27a_1/log?ref=live&limit=1 200 39.1ms token=- actor=api
+2026-10-03T15:49:52.950Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_b9bb87_1 200 0.2ms token=- actor=api
+2026-10-03T15:49:53.011Z token mp9fqmcqjn8aggeb issued for ngit/shop--att_b9bb87_1 scope=read ttl=600s
+2026-10-03T15:49:53.013Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 43.5ms token=- actor=api
+2026-10-03T15:49:53.045Z event #30 cf.artifacts.repo.pushed ngit/shop--att_b9bb87_1 -> http://127.0.0.1:8788/events delivered (attempt 1, 104ms)
+2026-10-03T15:49:53.106Z GET /git/ngit/shop--att_33b27a_1.git/info/refs?service=git-upload-pack 200 6.6ms token=1ik8a055rfoveylu scope=write svc=upload-pack
+2026-10-03T15:49:53.123Z POST /git/ngit/shop--att_33b27a_1.git/git-upload-pack 200 16.6ms token=1ik8a055rfoveylu scope=write svc=upload-pack body=326B
+2026-10-03T15:49:53.170Z POST /git/ngit/shop--att_33b27a_1.git/git-upload-pack 200 42.4ms token=1ik8a055rfoveylu scope=write svc=upload-pack body=217B
+2026-10-03T15:49:53.193Z GET /git/ngit/shop--att_b9bb87_1.git/info/refs?service=git-upload-pack 200 10.2ms token=mp9fqmcqjn8aggeb scope=read svc=upload-pack
+2026-10-03T15:49:53.221Z GET /git/ngit/shop--att_b9bb87_1.git/info/refs?service=git-upload-pack 200 6.3ms token=mp9fqmcqjn8aggeb scope=read svc=upload-pack
+2026-10-03T15:49:53.271Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop 200 0.3ms token=- actor=api
+2026-10-03T15:49:53.272Z GET /git/ngit/shop--att_33b27a_1.git/info/refs?service=git-receive-pack 200 6.8ms token=1ik8a055rfoveylu scope=write svc=receive-pack
+2026-10-03T15:49:53.348Z POST /git/ngit/shop--att_33b27a_1.git/git-receive-pack 200 68.5ms token=1ik8a055rfoveylu scope=write svc=receive-pack body=1375B refs/heads/live:a172891..e3ac52a
+2026-10-03T15:49:53.349Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_33b27a_1 200 0.2ms token=- actor=api
+2026-10-03T15:49:53.357Z token xf8bigqvqm3z718d issued for ngit/shop--att_33b27a_1 scope=read ttl=600s
+2026-10-03T15:49:53.357Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.4ms token=- actor=api
+2026-10-03T15:49:53.359Z POST /git/ngit/shop--att_b9bb87_1.git/git-upload-pack 200 50.2ms token=mp9fqmcqjn8aggeb scope=read svc=upload-pack body=158B
+2026-10-03T15:49:53.361Z forked ngit/shop -> ngit/shop--att_bee50f_1 (default_branch_only=true, objects=40)
+2026-10-03T15:49:53.361Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop/fork 200 22.5ms token=- actor=api
+2026-10-03T15:49:53.371Z GET /git/ngit/shop--att_33b27a_1.git/info/refs?service=git-upload-pack 200 3.0ms token=xf8bigqvqm3z718d scope=read svc=upload-pack
+2026-10-03T15:49:53.383Z event #31 cf.artifacts.repo.pushed ngit/shop--att_33b27a_1 -> http://127.0.0.1:8788/events delivered (attempt 1, 30ms)
+2026-10-03T15:49:53.764Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_bee50f_1 200 0.4ms token=- actor=api
+2026-10-03T15:49:53.769Z GET /git/ngit/shop--att_33b27a_1.git/info/refs?service=git-upload-pack 200 5.4ms token=xf8bigqvqm3z718d scope=read svc=upload-pack
+2026-10-03T15:49:53.774Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_b9bb87_1 200 0.3ms token=- actor=api
+2026-10-03T15:49:53.836Z token 82nxswfvfcsl31qp issued for ngit/shop--att_bee50f_1 scope=write ttl=900s
+2026-10-03T15:49:53.836Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 1.8ms token=- actor=api
+2026-10-03T15:49:53.837Z token mp9fqmcqjn8aggeb revoked (ngit/shop--att_b9bb87_1)
+2026-10-03T15:49:53.837Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/mp9fqmcqjn8aggeb?repo=shop--att_b9bb87_1 200 1.0ms token=- actor=api
+2026-10-03T15:49:53.922Z POST /git/ngit/shop--att_33b27a_1.git/git-upload-pack 200 75.1ms token=xf8bigqvqm3z718d scope=read svc=upload-pack body=158B
+2026-10-03T15:49:53.965Z token w1x7vt3qr75uixq7 revoked (ngit/shop--att_bee50f_1)
+2026-10-03T15:49:53.966Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/w1x7vt3qr75uixq7?repo=shop--att_bee50f_1 200 1.0ms token=- actor=api
+2026-10-03T15:49:54.367Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_33b27a_1 200 0.3ms token=- actor=api
+2026-10-03T15:49:54.367Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_bee50f_1/log?ref=live&limit=1 200 6.8ms token=- actor=api
+2026-10-03T15:49:54.398Z token xf8bigqvqm3z718d revoked (ngit/shop--att_33b27a_1)
+2026-10-03T15:49:54.398Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/xf8bigqvqm3z718d?repo=shop--att_33b27a_1 200 0.9ms token=- actor=api
+2026-10-03T15:49:54.736Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_b9bb87_1 200 0.3ms token=- actor=api
+2026-10-03T15:49:54.765Z token xmwuu79wto3xjzko revoked (ngit/shop--att_b9bb87_1)
+2026-10-03T15:49:54.766Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/xmwuu79wto3xjzko?repo=shop--att_b9bb87_1 200 1.1ms token=- actor=api
+2026-10-03T15:49:54.956Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_33b27a_1 200 0.5ms token=- actor=api
+2026-10-03T15:49:55.060Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 9.7ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:49:55.135Z token 1ik8a055rfoveylu revoked (ngit/shop--att_33b27a_1)
+2026-10-03T15:49:55.135Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/1ik8a055rfoveylu?repo=shop--att_33b27a_1 200 1.1ms token=- actor=api
+2026-10-03T15:49:55.226Z POST /git/ngit/shop.git/git-receive-pack 200 67.8ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=7842B refs/heads/live:a172891..2b6552f,refs/notes/evidence:ef43186..315ed07
+2026-10-03T15:49:55.408Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 4.0ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:49:55.494Z GET /git/ngit/shop--att_da8554_1.git/info/refs?service=git-upload-pack 200 3.4ms token=jsujnwsqmden4k74 scope=write svc=upload-pack
+2026-10-03T15:49:55.507Z POST /git/ngit/shop--att_da8554_1.git/git-upload-pack 200 8.5ms token=jsujnwsqmden4k74 scope=write svc=upload-pack body=326B
+2026-10-03T15:49:55.532Z event #33 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 296ms)
+2026-10-03T15:49:55.540Z POST /git/ngit/shop--att_da8554_1.git/git-upload-pack 200 28.5ms token=jsujnwsqmden4k74 scope=write svc=upload-pack body=217B
+2026-10-03T15:49:55.600Z event #34 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 68ms)
+2026-10-03T15:49:55.622Z POST /git/ngit/shop.git/git-receive-pack 200 72.2ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=5292B refs/heads/live:2b6552f..ad20e86,refs/notes/evidence:315ed07..44aac18
+2026-10-03T15:49:55.745Z event #35 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 119ms)
+2026-10-03T15:49:55.771Z GET /git/ngit/shop--att_da8554_1.git/info/refs?service=git-receive-pack 200 21.3ms token=jsujnwsqmden4k74 scope=write svc=receive-pack
+2026-10-03T15:49:55.832Z event #36 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 87ms)
+2026-10-03T15:49:55.871Z POST /git/ngit/shop--att_da8554_1.git/git-receive-pack 200 85.3ms token=jsujnwsqmden4k74 scope=write svc=receive-pack body=1433B refs/heads/live:a172891..f9c0912
+2026-10-03T15:49:55.926Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_da8554_1 200 0.3ms token=- actor=api
+2026-10-03T15:49:55.951Z event #37 cf.artifacts.repo.pushed ngit/shop--att_da8554_1 -> http://127.0.0.1:8788/events delivered (attempt 1, 76ms)
+2026-10-03T15:49:55.961Z GET /git/ngit/shop--att_bee50f_1.git/info/refs?service=git-upload-pack 200 4.8ms token=82nxswfvfcsl31qp scope=write svc=upload-pack
+2026-10-03T15:49:55.971Z POST /git/ngit/shop--att_bee50f_1.git/git-upload-pack 200 7.5ms token=82nxswfvfcsl31qp scope=write svc=upload-pack body=326B
+2026-10-03T15:49:55.996Z token r23fqhsnlu369g3t issued for ngit/shop--att_da8554_1 scope=read ttl=600s
+2026-10-03T15:49:55.996Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.6ms token=- actor=api
+2026-10-03T15:49:56.020Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_da8554_1 200 0.3ms token=- actor=api
+2026-10-03T15:49:56.042Z POST /git/ngit/shop--att_bee50f_1.git/git-upload-pack 200 54.2ms token=82nxswfvfcsl31qp scope=write svc=upload-pack body=217B
+2026-10-03T15:49:56.051Z GET /git/ngit/shop--att_da8554_1.git/info/refs?service=git-upload-pack 200 22.5ms token=r23fqhsnlu369g3t scope=read svc=upload-pack
+2026-10-03T15:49:56.105Z token hyw890uem2xjfju6 issued for ngit/shop--att_da8554_1 scope=read ttl=600s
+2026-10-03T15:49:56.105Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 16.0ms token=- actor=api
+2026-10-03T15:49:56.141Z GET /git/ngit/shop--att_bee50f_1.git/info/refs?service=git-receive-pack 200 5.3ms token=82nxswfvfcsl31qp scope=write svc=receive-pack
+2026-10-03T15:49:56.158Z GET /git/ngit/shop--att_da8554_1.git/info/refs?service=git-upload-pack 200 2.9ms token=hyw890uem2xjfju6 scope=read svc=upload-pack
+2026-10-03T15:49:56.187Z POST /git/ngit/shop--att_da8554_1.git/git-upload-pack 200 22.2ms token=hyw890uem2xjfju6 scope=read svc=upload-pack body=158B
+2026-10-03T15:49:56.220Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_da8554_1 200 3.0ms token=- actor=api
+2026-10-03T15:49:56.237Z POST /git/ngit/shop--att_bee50f_1.git/git-receive-pack 200 77.3ms token=82nxswfvfcsl31qp scope=write svc=receive-pack body=1284B refs/heads/live:a172891..3460959
+2026-10-03T15:49:56.239Z token hyw890uem2xjfju6 revoked (ngit/shop--att_da8554_1)
+2026-10-03T15:49:56.239Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/hyw890uem2xjfju6?repo=shop--att_da8554_1 200 2.4ms token=- actor=api
+2026-10-03T15:49:56.245Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_bee50f_1 200 0.2ms token=- actor=api
+2026-10-03T15:49:56.385Z event #38 cf.artifacts.repo.pushed ngit/shop--att_bee50f_1 -> http://127.0.0.1:8788/events delivered (attempt 1, 145ms)
+2026-10-03T15:49:56.572Z token yjcjaggsc3go8cfu issued for ngit/shop--att_bee50f_1 scope=read ttl=600s
+2026-10-03T15:49:56.572Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 5.9ms token=- actor=api
+2026-10-03T15:49:56.573Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_bee50f_1 200 0.4ms token=- actor=api
+2026-10-03T15:49:56.630Z token 2d48ibjl5jkwe05t issued for ngit/shop--att_bee50f_1 scope=read ttl=600s
+2026-10-03T15:49:56.630Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.5ms token=- actor=api
+2026-10-03T15:49:56.630Z GET /git/ngit/shop--att_bee50f_1.git/info/refs?service=git-upload-pack 200 4.8ms token=yjcjaggsc3go8cfu scope=read svc=upload-pack
+2026-10-03T15:49:56.697Z GET /git/ngit/shop--att_bee50f_1.git/info/refs?service=git-upload-pack 200 5.2ms token=2d48ibjl5jkwe05t scope=read svc=upload-pack
+2026-10-03T15:49:56.759Z POST /git/ngit/shop--att_bee50f_1.git/git-upload-pack 200 40.9ms token=2d48ibjl5jkwe05t scope=read svc=upload-pack body=158B
+2026-10-03T15:49:56.831Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_bee50f_1 200 0.4ms token=- actor=api
+2026-10-03T15:49:56.869Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_da8554_1 200 0.3ms token=- actor=api
+2026-10-03T15:49:56.910Z token 2d48ibjl5jkwe05t revoked (ngit/shop--att_bee50f_1)
+2026-10-03T15:49:56.911Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/2d48ibjl5jkwe05t?repo=shop--att_bee50f_1 200 1.0ms token=- actor=api
+2026-10-03T15:49:56.913Z token jsujnwsqmden4k74 revoked (ngit/shop--att_da8554_1)
+2026-10-03T15:49:56.913Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/jsujnwsqmden4k74?repo=shop--att_da8554_1 200 2.7ms token=- actor=api
+2026-10-03T15:49:58.392Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_bee50f_1 200 0.4ms token=- actor=api
+2026-10-03T15:49:58.512Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 6.8ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:49:58.628Z token 82nxswfvfcsl31qp revoked (ngit/shop--att_bee50f_1)
+2026-10-03T15:49:58.629Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/82nxswfvfcsl31qp?repo=shop--att_bee50f_1 200 1.0ms token=- actor=api
+2026-10-03T15:49:58.688Z POST /git/ngit/shop.git/git-receive-pack 200 55.0ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=5017B refs/heads/live:ad20e86..342917c,refs/notes/evidence:44aac18..492ecf8
+2026-10-03T15:49:59.090Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 5.0ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:49:59.123Z event #39 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 47ms)
+2026-10-03T15:49:59.145Z event #40 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 21ms)
+2026-10-03T15:49:59.246Z POST /git/ngit/shop.git/git-receive-pack 200 84.9ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=5431B refs/heads/live:342917c..1843d47,refs/notes/evidence:492ecf8..de165e4
+2026-10-03T15:49:59.320Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 12.2ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:49:59.373Z event #41 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 120ms)
+2026-10-03T15:49:59.459Z POST /git/ngit/shop.git/git-receive-pack 200 36.8ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=213B refs/heads/verified:a172891..342917c
+2026-10-03T15:49:59.479Z event #42 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 106ms)
+2026-10-03T15:49:59.538Z event #43 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 59ms)
+2026-10-03T15:50:03.588Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 3.4ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:50:03.648Z POST /git/ngit/shop.git/git-receive-pack 200 20.9ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=213B refs/heads/verified:342917c..1843d47
+2026-10-03T15:50:03.659Z GET /git/ngit/shop--oracle.git/info/refs?service=git-upload-pack 200 5.5ms token=w8tgvnddg6gxxl5v scope=write svc=upload-pack
+2026-10-03T15:50:03.720Z GET /git/ngit/shop--oracle.git/info/refs?service=git-receive-pack 200 8.5ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack
+2026-10-03T15:50:03.741Z event #44 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 92ms)
+2026-10-03T15:50:03.840Z POST /git/ngit/shop--oracle.git/git-receive-pack 200 68.4ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack body=1034B refs/heads/main:5232240..3191bc0
+2026-10-03T15:50:03.891Z event #45 cf.artifacts.repo.pushed ngit/shop--oracle -> http://127.0.0.1:8788/events delivered (attempt 1, 49ms)
+2026-10-03T15:50:04.057Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop 200 0.4ms token=- actor=api
+2026-10-03T15:50:04.291Z forked ngit/shop -> ngit/shop--att_15798c_1 (default_branch_only=true, objects=60)
+2026-10-03T15:50:04.292Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop/fork 200 22.6ms token=- actor=api
+2026-10-03T15:50:04.333Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_15798c_1 200 0.3ms token=- actor=api
+2026-10-03T15:50:04.342Z token snh28vkc20gpp3u1 issued for ngit/shop--att_15798c_1 scope=write ttl=900s
+2026-10-03T15:50:04.342Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.6ms token=- actor=api
+2026-10-03T15:50:04.353Z token xnv2viazhquz8xpu revoked (ngit/shop--att_15798c_1)
+2026-10-03T15:50:04.354Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/xnv2viazhquz8xpu?repo=shop--att_15798c_1 200 1.1ms token=- actor=api
+2026-10-03T15:50:04.364Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_15798c_1/log?ref=live&limit=1 200 3.4ms token=- actor=api
+2026-10-03T15:50:04.449Z GET /git/ngit/shop--att_15798c_1.git/info/refs?service=git-upload-pack 200 3.5ms token=snh28vkc20gpp3u1 scope=write svc=upload-pack
+2026-10-03T15:50:04.456Z POST /git/ngit/shop--att_15798c_1.git/git-upload-pack 200 6.5ms token=snh28vkc20gpp3u1 scope=write svc=upload-pack body=326B
+2026-10-03T15:50:04.474Z POST /git/ngit/shop--att_15798c_1.git/git-upload-pack 200 14.1ms token=snh28vkc20gpp3u1 scope=write svc=upload-pack body=217B
+2026-10-03T15:50:04.652Z GET /git/ngit/shop--att_15798c_1.git/info/refs?service=git-receive-pack 200 7.6ms token=snh28vkc20gpp3u1 scope=write svc=receive-pack
+2026-10-03T15:50:04.746Z POST /git/ngit/shop--att_15798c_1.git/git-receive-pack 200 76.0ms token=snh28vkc20gpp3u1 scope=write svc=receive-pack body=1442B refs/heads/live:1843d47..30da052
+2026-10-03T15:50:04.768Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_15798c_1 200 0.9ms token=- actor=api
+2026-10-03T15:50:04.791Z event #47 cf.artifacts.repo.pushed ngit/shop--att_15798c_1 -> http://127.0.0.1:8788/events delivered (attempt 1, 44ms)
+2026-10-03T15:50:04.823Z token 012n3zj3mre41k52 issued for ngit/shop--att_15798c_1 scope=read ttl=600s
+2026-10-03T15:50:04.823Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 1.6ms token=- actor=api
+2026-10-03T15:50:04.832Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_15798c_1 200 0.3ms token=- actor=api
+2026-10-03T15:50:04.849Z token t4xlr7ibigiigm1z issued for ngit/shop--att_15798c_1 scope=read ttl=600s
+2026-10-03T15:50:04.850Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.4ms token=- actor=api
+2026-10-03T15:50:04.850Z GET /git/ngit/shop--att_15798c_1.git/info/refs?service=git-upload-pack 200 13.8ms token=012n3zj3mre41k52 scope=read svc=upload-pack
+2026-10-03T15:50:04.876Z GET /git/ngit/shop--att_15798c_1.git/info/refs?service=git-upload-pack 200 4.3ms token=t4xlr7ibigiigm1z scope=read svc=upload-pack
+2026-10-03T15:50:04.916Z POST /git/ngit/shop--att_15798c_1.git/git-upload-pack 200 30.5ms token=t4xlr7ibigiigm1z scope=read svc=upload-pack body=158B
+2026-10-03T15:50:05.007Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_15798c_1 200 0.3ms token=- actor=api
+2026-10-03T15:50:05.022Z token t4xlr7ibigiigm1z revoked (ngit/shop--att_15798c_1)
+2026-10-03T15:50:05.023Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/t4xlr7ibigiigm1z?repo=shop--att_15798c_1 200 1.6ms token=- actor=api
+2026-10-03T15:50:05.546Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_15798c_1 200 0.5ms token=- actor=api
+2026-10-03T15:50:05.569Z token snh28vkc20gpp3u1 revoked (ngit/shop--att_15798c_1)
+2026-10-03T15:50:05.569Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/snh28vkc20gpp3u1?repo=shop--att_15798c_1 200 1.0ms token=- actor=api
+2026-10-03T15:50:05.790Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 10.9ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:50:05.894Z POST /git/ngit/shop.git/git-receive-pack 200 68.1ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=6426B refs/heads/live:1843d47..7ea5c88,refs/notes/evidence:de165e4..351af85
+2026-10-03T15:50:06.017Z event #48 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 119ms)
+2026-10-03T15:50:06.053Z event #49 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 36ms)
+2026-10-03T15:50:09.980Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 7.4ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:50:10.000Z POST /git/ngit/shop.git/git-receive-pack 200 15.2ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=209B refs/heads/live:7ea5c88..1843d47
+2026-10-03T15:50:10.099Z event #50 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 93ms)
+2026-10-03T15:50:10.112Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop 200 0.4ms token=- actor=api
+2026-10-03T15:50:10.176Z forked ngit/shop -> ngit/shop--att_15798c_2 (default_branch_only=true, objects=60)
+2026-10-03T15:50:10.177Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop/fork 200 44.1ms token=- actor=api
+2026-10-03T15:50:10.187Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_15798c_2 200 0.7ms token=- actor=api
+2026-10-03T15:50:10.205Z token opo4ultdd1ji8q0c issued for ngit/shop--att_15798c_2 scope=write ttl=900s
+2026-10-03T15:50:10.206Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.7ms token=- actor=api
+2026-10-03T15:50:10.248Z token 28th731pgnatiihe revoked (ngit/shop--att_15798c_2)
+2026-10-03T15:50:10.249Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/28th731pgnatiihe?repo=shop--att_15798c_2 200 1.7ms token=- actor=api
+2026-10-03T15:50:10.263Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_15798c_2/log?ref=live&limit=1 200 4.1ms token=- actor=api
+2026-10-03T15:50:10.452Z GET /git/ngit/shop--att_15798c_2.git/info/refs?service=git-upload-pack 200 29.5ms token=opo4ultdd1ji8q0c scope=write svc=upload-pack
+2026-10-03T15:50:10.493Z POST /git/ngit/shop--att_15798c_2.git/git-upload-pack 200 38.0ms token=opo4ultdd1ji8q0c scope=write svc=upload-pack body=326B
+2026-10-03T15:50:10.521Z POST /git/ngit/shop--att_15798c_2.git/git-upload-pack 200 26.6ms token=opo4ultdd1ji8q0c scope=write svc=upload-pack body=217B
+2026-10-03T15:50:10.606Z GET /git/ngit/shop--att_15798c_2.git/info/refs?service=git-receive-pack 200 6.1ms token=opo4ultdd1ji8q0c scope=write svc=receive-pack
+2026-10-03T15:50:10.693Z POST /git/ngit/shop--att_15798c_2.git/git-receive-pack 200 80.5ms token=opo4ultdd1ji8q0c scope=write svc=receive-pack body=1555B refs/heads/live:1843d47..083208f
+2026-10-03T15:50:10.715Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_15798c_2 200 0.3ms token=- actor=api
+2026-10-03T15:50:10.756Z token joxrjm3j1swkf3rl issued for ngit/shop--att_15798c_2 scope=read ttl=600s
+2026-10-03T15:50:10.757Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 4.3ms token=- actor=api
+2026-10-03T15:50:10.768Z event #52 cf.artifacts.repo.pushed ngit/shop--att_15798c_2 -> http://127.0.0.1:8788/events delivered (attempt 1, 75ms)
+2026-10-03T15:50:10.803Z GET /git/ngit/shop--att_15798c_2.git/info/refs?service=git-upload-pack 200 19.2ms token=joxrjm3j1swkf3rl scope=read svc=upload-pack
+2026-10-03T15:50:10.808Z GET /git/ngit/shop--att_15798c_2.git/info/refs?service=git-upload-pack 200 4.1ms token=joxrjm3j1swkf3rl scope=read svc=upload-pack
+2026-10-03T15:50:10.861Z POST /git/ngit/shop--att_15798c_2.git/git-upload-pack 200 40.4ms token=joxrjm3j1swkf3rl scope=read svc=upload-pack body=158B
+2026-10-03T15:50:10.923Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_15798c_2 200 4.0ms token=- actor=api
+2026-10-03T15:50:10.943Z token joxrjm3j1swkf3rl revoked (ngit/shop--att_15798c_2)
+2026-10-03T15:50:10.943Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/joxrjm3j1swkf3rl?repo=shop--att_15798c_2 200 2.6ms token=- actor=api
+2026-10-03T15:50:11.505Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_15798c_2 200 0.3ms token=- actor=api
+2026-10-03T15:50:11.514Z token opo4ultdd1ji8q0c revoked (ngit/shop--att_15798c_2)
+2026-10-03T15:50:11.515Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/opo4ultdd1ji8q0c?repo=shop--att_15798c_2 200 1.0ms token=- actor=api
+2026-10-03T15:50:11.650Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 16.6ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:50:11.698Z POST /git/ngit/shop.git/git-receive-pack 200 37.0ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=7351B refs/heads/live:1843d47..d7a1a6a,refs/notes/evidence:351af85..c8e4af2
+2026-10-03T15:50:11.847Z event #53 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 138ms)
+2026-10-03T15:50:11.965Z event #54 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 117ms)
+2026-10-03T15:50:15.809Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 3.6ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:50:15.831Z POST /git/ngit/shop.git/git-receive-pack 200 17.3ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=213B refs/heads/verified:1843d47..d7a1a6a
+2026-10-03T15:50:15.853Z event #55 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 19ms)
+2026-10-03T15:50:16.258Z GET /git/ngit/shop--oracle.git/info/refs?service=git-upload-pack 200 9.2ms token=w8tgvnddg6gxxl5v scope=write svc=upload-pack
+2026-10-03T15:50:16.284Z GET /git/ngit/shop--oracle.git/info/refs?service=git-receive-pack 200 12.2ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack
+2026-10-03T15:50:16.343Z POST /git/ngit/shop--oracle.git/git-receive-pack 200 50.5ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack body=1040B refs/heads/main:3191bc0..eac2f62
+2026-10-03T15:50:16.382Z event #56 cf.artifacts.repo.pushed ngit/shop--oracle -> http://127.0.0.1:8788/events delivered (attempt 1, 39ms)
+2026-10-03T15:50:16.412Z GET /git/ngit/shop--oracle.git/info/refs?service=git-upload-pack 200 6.5ms token=w8tgvnddg6gxxl5v scope=write svc=upload-pack
+2026-10-03T15:50:16.454Z GET /git/ngit/shop--oracle.git/info/refs?service=git-receive-pack 200 10.9ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack
+2026-10-03T15:50:16.486Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop 200 0.4ms token=- actor=api
+2026-10-03T15:50:16.541Z forked ngit/shop -> ngit/shop--att_adcc9a_1 (default_branch_only=true, objects=67)
+2026-10-03T15:50:16.542Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop/fork 200 9.8ms token=- actor=api
+2026-10-03T15:50:16.554Z POST /git/ngit/shop--oracle.git/git-receive-pack 200 54.6ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack body=1069B refs/heads/main:eac2f62..215b303
+2026-10-03T15:50:16.592Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_adcc9a_1 200 0.3ms token=- actor=api
+2026-10-03T15:50:16.647Z event #58 cf.artifacts.repo.pushed ngit/shop--oracle -> http://127.0.0.1:8788/events delivered (attempt 1, 92ms)
+2026-10-03T15:50:16.647Z token z3ugqsraborvq9pl issued for ngit/shop--att_adcc9a_1 scope=write ttl=900s
+2026-10-03T15:50:16.648Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 1.2ms token=- actor=api
+2026-10-03T15:50:16.659Z token enl6z78tv57bxj2y revoked (ngit/shop--att_adcc9a_1)
+2026-10-03T15:50:16.659Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/enl6z78tv57bxj2y?repo=shop--att_adcc9a_1 200 2.8ms token=- actor=api
+2026-10-03T15:50:16.701Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_adcc9a_1/log?ref=live&limit=1 200 8.1ms token=- actor=api
+2026-10-03T15:50:16.764Z GET /git/ngit/shop--att_adcc9a_1.git/info/refs?service=git-upload-pack 200 11.3ms token=z3ugqsraborvq9pl scope=write svc=upload-pack
+2026-10-03T15:50:16.767Z POST /git/ngit/shop--att_adcc9a_1.git/git-upload-pack 200 3.1ms token=z3ugqsraborvq9pl scope=write svc=upload-pack body=326B
+2026-10-03T15:50:16.786Z POST /git/ngit/shop--att_adcc9a_1.git/git-upload-pack 200 16.7ms token=z3ugqsraborvq9pl scope=write svc=upload-pack body=217B
+2026-10-03T15:50:16.871Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop 200 0.3ms token=- actor=api
+2026-10-03T15:50:16.899Z forked ngit/shop -> ngit/shop--att_a502a5_1 (default_branch_only=true, objects=67)
+2026-10-03T15:50:16.899Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop/fork 200 2.3ms token=- actor=api
+2026-10-03T15:50:16.908Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_a502a5_1 200 0.2ms token=- actor=api
+2026-10-03T15:50:16.919Z token m31hvs82bqctd0u3 issued for ngit/shop--att_a502a5_1 scope=write ttl=900s
+2026-10-03T15:50:16.919Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 1.4ms token=- actor=api
+2026-10-03T15:50:16.975Z GET /git/ngit/shop--att_adcc9a_1.git/info/refs?service=git-receive-pack 200 8.5ms token=z3ugqsraborvq9pl scope=write svc=receive-pack
+2026-10-03T15:50:17.027Z token nn77r83tlpk4zsmh revoked (ngit/shop--att_a502a5_1)
+2026-10-03T15:50:17.033Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/nn77r83tlpk4zsmh?repo=shop--att_a502a5_1 200 13.0ms token=- actor=api
+2026-10-03T15:50:17.060Z POST /git/ngit/shop--att_adcc9a_1.git/git-receive-pack 200 71.8ms token=z3ugqsraborvq9pl scope=write svc=receive-pack body=1233B refs/heads/live:d7a1a6a..c20428e
+2026-10-03T15:50:17.078Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_adcc9a_1 200 1.8ms token=- actor=api
+2026-10-03T15:50:17.088Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_a502a5_1/log?ref=live&limit=1 200 28.0ms token=- actor=api
+2026-10-03T15:50:17.116Z token hyap9kcinw26o47p issued for ngit/shop--att_adcc9a_1 scope=read ttl=600s
+2026-10-03T15:50:17.116Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 5.7ms token=- actor=api
+2026-10-03T15:50:17.146Z event #60 cf.artifacts.repo.pushed ngit/shop--att_adcc9a_1 -> http://127.0.0.1:8788/events delivered (attempt 1, 70ms)
+2026-10-03T15:50:17.228Z GET /git/ngit/shop--att_adcc9a_1.git/info/refs?service=git-upload-pack 200 8.8ms token=hyap9kcinw26o47p scope=read svc=upload-pack
+2026-10-03T15:50:17.228Z GET /git/ngit/shop--att_adcc9a_1.git/info/refs?service=git-upload-pack 200 4.1ms token=hyap9kcinw26o47p scope=read svc=upload-pack
+2026-10-03T15:50:17.302Z POST /git/ngit/shop--att_adcc9a_1.git/git-upload-pack 200 27.6ms token=hyap9kcinw26o47p scope=read svc=upload-pack body=158B
+2026-10-03T15:50:17.332Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_adcc9a_1 200 0.3ms token=- actor=api
+2026-10-03T15:50:17.359Z token hyap9kcinw26o47p revoked (ngit/shop--att_adcc9a_1)
+2026-10-03T15:50:17.359Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/hyap9kcinw26o47p?repo=shop--att_adcc9a_1 200 4.7ms token=- actor=api
+2026-10-03T15:50:17.825Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_adcc9a_1 200 0.3ms token=- actor=api
+2026-10-03T15:50:17.843Z token z3ugqsraborvq9pl revoked (ngit/shop--att_adcc9a_1)
+2026-10-03T15:50:17.843Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/z3ugqsraborvq9pl?repo=shop--att_adcc9a_1 200 1.1ms token=- actor=api
+2026-10-03T15:50:18.004Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 10.4ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:50:18.215Z POST /git/ngit/shop.git/git-receive-pack 200 188.2ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=5080B refs/heads/live:d7a1a6a..2d320fc,refs/notes/evidence:c8e4af2..3c5ca39
+2026-10-03T15:50:18.354Z event #61 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 127ms)
+2026-10-03T15:50:18.375Z GET /git/ngit/shop--att_a502a5_1.git/info/refs?service=git-upload-pack 200 3.3ms token=m31hvs82bqctd0u3 scope=write svc=upload-pack
+2026-10-03T15:50:18.382Z POST /git/ngit/shop--att_a502a5_1.git/git-upload-pack 200 4.1ms token=m31hvs82bqctd0u3 scope=write svc=upload-pack body=326B
+2026-10-03T15:50:18.398Z event #62 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 44ms)
+2026-10-03T15:50:18.443Z POST /git/ngit/shop--att_a502a5_1.git/git-upload-pack 200 58.6ms token=m31hvs82bqctd0u3 scope=write svc=upload-pack body=217B
+2026-10-03T15:50:18.535Z GET /git/ngit/shop--att_a502a5_1.git/info/refs?service=git-receive-pack 200 11.8ms token=m31hvs82bqctd0u3 scope=write svc=receive-pack
+2026-10-03T15:50:18.613Z POST /git/ngit/shop--att_a502a5_1.git/git-receive-pack 200 66.3ms token=m31hvs82bqctd0u3 scope=write svc=receive-pack body=1230B refs/heads/live:d7a1a6a..5c9f77f
+2026-10-03T15:50:18.622Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_a502a5_1 200 0.4ms token=- actor=api
+2026-10-03T15:50:18.635Z token oro9zjei5qnalyov issued for ngit/shop--att_a502a5_1 scope=read ttl=600s
+2026-10-03T15:50:18.636Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 1.1ms token=- actor=api
+2026-10-03T15:50:18.646Z event #63 cf.artifacts.repo.pushed ngit/shop--att_a502a5_1 -> http://127.0.0.1:8788/events delivered (attempt 1, 28ms)
+2026-10-03T15:50:18.709Z GET /git/ngit/shop--att_a502a5_1.git/info/refs?service=git-upload-pack 200 20.7ms token=oro9zjei5qnalyov scope=read svc=upload-pack
+2026-10-03T15:50:18.714Z GET /git/ngit/shop--att_a502a5_1.git/info/refs?service=git-upload-pack 200 7.9ms token=oro9zjei5qnalyov scope=read svc=upload-pack
+2026-10-03T15:50:18.747Z POST /git/ngit/shop--att_a502a5_1.git/git-upload-pack 200 13.8ms token=oro9zjei5qnalyov scope=read svc=upload-pack body=158B
+2026-10-03T15:50:18.876Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_a502a5_1 200 0.5ms token=- actor=api
+2026-10-03T15:50:18.914Z token oro9zjei5qnalyov revoked (ngit/shop--att_a502a5_1)
+2026-10-03T15:50:18.914Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/oro9zjei5qnalyov?repo=shop--att_a502a5_1 200 1.1ms token=- actor=api
+2026-10-03T15:50:19.439Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_a502a5_1 200 0.4ms token=- actor=api
+2026-10-03T15:50:19.449Z token m31hvs82bqctd0u3 revoked (ngit/shop--att_a502a5_1)
+2026-10-03T15:50:19.449Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/m31hvs82bqctd0u3?repo=shop--att_a502a5_1 200 1.0ms token=- actor=api
+2026-10-03T15:50:22.323Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 6.3ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:50:22.357Z POST /git/ngit/shop.git/git-receive-pack 200 28.5ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=213B refs/heads/verified:d7a1a6a..2d320fc
+2026-10-03T15:50:22.391Z event #64 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 32ms)
+2026-10-03T15:50:23.655Z GET /git/ngit/shop--oracle.git/info/refs?service=git-upload-pack 200 3.8ms token=w8tgvnddg6gxxl5v scope=write svc=upload-pack
+2026-10-03T15:50:23.672Z GET /git/ngit/shop--oracle.git/info/refs?service=git-receive-pack 200 4.7ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack
+2026-10-03T15:50:23.698Z POST /git/ngit/shop--oracle.git/git-receive-pack 200 17.3ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack body=1181B refs/heads/main:215b303..12ba555
+2026-10-03T15:50:23.745Z event #65 cf.artifacts.repo.pushed ngit/shop--oracle -> http://127.0.0.1:8788/events delivered (attempt 1, 46ms)
+2026-10-03T15:50:23.776Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop 200 0.3ms token=- actor=api
+2026-10-03T15:50:23.829Z forked ngit/shop -> ngit/shop--att_bbea60_1 (default_branch_only=true, objects=71)
+2026-10-03T15:50:23.829Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop/fork 200 14.2ms token=- actor=api
+2026-10-03T15:50:23.838Z GET /git/ngit/shop--oracle.git/info/refs?service=git-upload-pack 200 5.8ms token=w8tgvnddg6gxxl5v scope=write svc=upload-pack
+2026-10-03T15:50:23.839Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_bbea60_1 200 0.2ms token=- actor=api
+2026-10-03T15:50:23.864Z token nhy67heo8cdu5lji issued for ngit/shop--att_bbea60_1 scope=write ttl=900s
+2026-10-03T15:50:23.864Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.5ms token=- actor=api
+2026-10-03T15:50:23.880Z GET /git/ngit/shop--oracle.git/info/refs?service=git-receive-pack 200 11.1ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack
+2026-10-03T15:50:23.887Z token yr4nwxbj3rc0ryle revoked (ngit/shop--att_bbea60_1)
+2026-10-03T15:50:23.887Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/yr4nwxbj3rc0ryle?repo=shop--att_bbea60_1 200 0.9ms token=- actor=api
+2026-10-03T15:50:23.906Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_bbea60_1/log?ref=live&limit=1 200 8.6ms token=- actor=api
+2026-10-03T15:50:23.973Z POST /git/ngit/shop--oracle.git/git-receive-pack 200 65.0ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack body=1176B refs/heads/main:12ba555..c40450f
+2026-10-03T15:50:24.032Z GET /git/ngit/shop--att_bbea60_1.git/info/refs?service=git-upload-pack 200 7.5ms token=nhy67heo8cdu5lji scope=write svc=upload-pack
+2026-10-03T15:50:24.038Z POST /git/ngit/shop--att_bbea60_1.git/git-upload-pack 200 3.1ms token=nhy67heo8cdu5lji scope=write svc=upload-pack body=326B
+2026-10-03T15:50:24.064Z POST /git/ngit/shop--att_bbea60_1.git/git-upload-pack 200 24.0ms token=nhy67heo8cdu5lji scope=write svc=upload-pack body=217B
+2026-10-03T15:50:24.111Z event #67 cf.artifacts.repo.pushed ngit/shop--oracle -> http://127.0.0.1:8788/events delivered (attempt 1, 135ms)
+2026-10-03T15:50:24.238Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop 200 0.4ms token=- actor=api
+2026-10-03T15:50:24.276Z GET /git/ngit/shop--att_bbea60_1.git/info/refs?service=git-receive-pack 200 10.8ms token=nhy67heo8cdu5lji scope=write svc=receive-pack
+2026-10-03T15:50:24.336Z forked ngit/shop -> ngit/shop--att_9b17ab_1 (default_branch_only=true, objects=71)
+2026-10-03T15:50:24.337Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop/fork 200 7.2ms token=- actor=api
+2026-10-03T15:50:24.340Z POST /git/ngit/shop--att_bbea60_1.git/git-receive-pack 200 51.1ms token=nhy67heo8cdu5lji scope=write svc=receive-pack body=1425B refs/heads/live:2d320fc..e7656da
+2026-10-03T15:50:24.362Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_9b17ab_1 200 0.2ms token=- actor=api
+2026-10-03T15:50:24.380Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_bbea60_1 200 0.3ms token=- actor=api
+2026-10-03T15:50:24.386Z event #69 cf.artifacts.repo.pushed ngit/shop--att_bbea60_1 -> http://127.0.0.1:8788/events delivered (attempt 1, 44ms)
+2026-10-03T15:50:24.416Z token bnnfzgz45at94cpa issued for ngit/shop--att_bbea60_1 scope=read ttl=600s
+2026-10-03T15:50:24.416Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 5.7ms token=- actor=api
+2026-10-03T15:50:24.418Z token or22eff9ehigt1iq issued for ngit/shop--att_9b17ab_1 scope=write ttl=900s
+2026-10-03T15:50:24.419Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.5ms token=- actor=api
+2026-10-03T15:50:24.425Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_bbea60_1 200 0.3ms token=- actor=api
+2026-10-03T15:50:24.446Z GET /git/ngit/shop--att_bbea60_1.git/info/refs?service=git-upload-pack 200 4.7ms token=bnnfzgz45at94cpa scope=read svc=upload-pack
+2026-10-03T15:50:24.448Z token fnxsedv9pfxazsdi revoked (ngit/shop--att_9b17ab_1)
+2026-10-03T15:50:24.448Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/fnxsedv9pfxazsdi?repo=shop--att_9b17ab_1 200 1.1ms token=- actor=api
+2026-10-03T15:50:24.474Z token 78rcpqhoau1p91h3 issued for ngit/shop--att_bbea60_1 scope=read ttl=600s
+2026-10-03T15:50:24.474Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 1.4ms token=- actor=api
+2026-10-03T15:50:24.480Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_9b17ab_1/log?ref=live&limit=1 200 4.8ms token=- actor=api
+2026-10-03T15:50:24.528Z GET /git/ngit/shop--att_bbea60_1.git/info/refs?service=git-upload-pack 200 22.4ms token=78rcpqhoau1p91h3 scope=read svc=upload-pack
+2026-10-03T15:50:24.625Z GET /git/ngit/shop--att_9b17ab_1.git/info/refs?service=git-upload-pack 200 30.9ms token=or22eff9ehigt1iq scope=write svc=upload-pack
+2026-10-03T15:50:24.632Z POST /git/ngit/shop--att_bbea60_1.git/git-upload-pack 200 69.1ms token=78rcpqhoau1p91h3 scope=read svc=upload-pack body=158B
+2026-10-03T15:50:24.637Z POST /git/ngit/shop--att_9b17ab_1.git/git-upload-pack 200 4.2ms token=or22eff9ehigt1iq scope=write svc=upload-pack body=326B
+2026-10-03T15:50:24.707Z POST /git/ngit/shop--att_9b17ab_1.git/git-upload-pack 200 65.7ms token=or22eff9ehigt1iq scope=write svc=upload-pack body=217B
+2026-10-03T15:50:24.742Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_bbea60_1 200 0.4ms token=- actor=api
+2026-10-03T15:50:24.770Z token 78rcpqhoau1p91h3 revoked (ngit/shop--att_bbea60_1)
+2026-10-03T15:50:24.770Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/78rcpqhoau1p91h3?repo=shop--att_bbea60_1 200 1.0ms token=- actor=api
+2026-10-03T15:50:24.823Z GET /git/ngit/shop--att_9b17ab_1.git/info/refs?service=git-receive-pack 200 17.8ms token=or22eff9ehigt1iq scope=write svc=receive-pack
+2026-10-03T15:50:25.082Z POST /git/ngit/shop--att_9b17ab_1.git/git-receive-pack 200 253.1ms token=or22eff9ehigt1iq scope=write svc=receive-pack body=1463B refs/heads/live:2d320fc..10eb880
+2026-10-03T15:50:25.085Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_9b17ab_1 200 0.2ms token=- actor=api
+2026-10-03T15:50:25.107Z token o41ygaypszmwfctw issued for ngit/shop--att_9b17ab_1 scope=read ttl=600s
+2026-10-03T15:50:25.107Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.6ms token=- actor=api
+2026-10-03T15:50:25.138Z event #70 cf.artifacts.repo.pushed ngit/shop--att_9b17ab_1 -> http://127.0.0.1:8788/events delivered (attempt 1, 56ms)
+2026-10-03T15:50:25.232Z GET /git/ngit/shop--att_9b17ab_1.git/info/refs?service=git-upload-pack 200 27.5ms token=o41ygaypszmwfctw scope=read svc=upload-pack
+2026-10-03T15:50:25.232Z GET /git/ngit/shop--att_9b17ab_1.git/info/refs?service=git-upload-pack 200 32.1ms token=o41ygaypszmwfctw scope=read svc=upload-pack
+2026-10-03T15:50:25.294Z POST /git/ngit/shop--att_9b17ab_1.git/git-upload-pack 200 21.3ms token=o41ygaypszmwfctw scope=read svc=upload-pack body=158B
+2026-10-03T15:50:25.344Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_bbea60_1 200 0.3ms token=- actor=api
+2026-10-03T15:50:25.447Z token nhy67heo8cdu5lji revoked (ngit/shop--att_bbea60_1)
+2026-10-03T15:50:25.447Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/nhy67heo8cdu5lji?repo=shop--att_bbea60_1 200 4.1ms token=- actor=api
+2026-10-03T15:50:25.448Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_9b17ab_1 200 0.2ms token=- actor=api
+2026-10-03T15:50:25.583Z token o41ygaypszmwfctw revoked (ngit/shop--att_9b17ab_1)
+2026-10-03T15:50:25.583Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/o41ygaypszmwfctw?repo=shop--att_9b17ab_1 200 80.1ms token=- actor=api
+2026-10-03T15:50:26.121Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_9b17ab_1 200 0.4ms token=- actor=api
+2026-10-03T15:50:26.129Z token or22eff9ehigt1iq revoked (ngit/shop--att_9b17ab_1)
+2026-10-03T15:50:26.130Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/or22eff9ehigt1iq?repo=shop--att_9b17ab_1 200 1.1ms token=- actor=api
+2026-10-03T15:50:30.390Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 7.0ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:50:30.484Z POST /git/ngit/shop.git/git-receive-pack 200 35.6ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=5485B refs/heads/live:2d320fc..e281c30,refs/notes/evidence:3c5ca39..480d8bb
+2026-10-03T15:50:30.543Z event #71 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 55ms)
+2026-10-03T15:50:30.619Z event #72 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 75ms)
+2026-10-03T15:50:30.725Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop 200 0.4ms token=- actor=api
+2026-10-03T15:50:30.743Z forked ngit/shop -> ngit/shop--att_9b17ab_2 (default_branch_only=true, objects=75)
+2026-10-03T15:50:30.743Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop/fork 200 5.7ms token=- actor=api
+2026-10-03T15:50:30.762Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_9b17ab_2 200 0.3ms token=- actor=api
+2026-10-03T15:50:30.824Z token rhikorkf1n8ulpuy issued for ngit/shop--att_9b17ab_2 scope=write ttl=900s
+2026-10-03T15:50:30.825Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.5ms token=- actor=api
+2026-10-03T15:50:30.859Z token p6in3ua36qygona3 revoked (ngit/shop--att_9b17ab_2)
+2026-10-03T15:50:30.859Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/p6in3ua36qygona3?repo=shop--att_9b17ab_2 200 5.0ms token=- actor=api
+2026-10-03T15:50:30.874Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_9b17ab_2/log?ref=live&limit=1 200 3.5ms token=- actor=api
+2026-10-03T15:50:30.939Z GET /git/ngit/shop--att_9b17ab_2.git/info/refs?service=git-upload-pack 200 3.2ms token=rhikorkf1n8ulpuy scope=write svc=upload-pack
+2026-10-03T15:50:30.942Z POST /git/ngit/shop--att_9b17ab_2.git/git-upload-pack 200 3.0ms token=rhikorkf1n8ulpuy scope=write svc=upload-pack body=326B
+2026-10-03T15:50:30.971Z POST /git/ngit/shop--att_9b17ab_2.git/git-upload-pack 200 27.4ms token=rhikorkf1n8ulpuy scope=write svc=upload-pack body=217B
+2026-10-03T15:50:31.061Z GET /git/ngit/shop--att_9b17ab_2.git/info/refs?service=git-receive-pack 200 5.5ms token=rhikorkf1n8ulpuy scope=write svc=receive-pack
+2026-10-03T15:50:31.149Z POST /git/ngit/shop--att_9b17ab_2.git/git-receive-pack 200 81.7ms token=rhikorkf1n8ulpuy scope=write svc=receive-pack body=1459B refs/heads/live:e281c30..63d2107
+2026-10-03T15:50:31.153Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_9b17ab_2 200 0.2ms token=- actor=api
+2026-10-03T15:50:31.190Z token kiiu2xpvoghh7l6y issued for ngit/shop--att_9b17ab_2 scope=read ttl=600s
+2026-10-03T15:50:31.190Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.6ms token=- actor=api
+2026-10-03T15:50:31.204Z event #74 cf.artifacts.repo.pushed ngit/shop--att_9b17ab_2 -> http://127.0.0.1:8788/events delivered (attempt 1, 55ms)
+2026-10-03T15:50:31.259Z GET /git/ngit/shop--att_9b17ab_2.git/info/refs?service=git-upload-pack 200 7.4ms token=kiiu2xpvoghh7l6y scope=read svc=upload-pack
+2026-10-03T15:50:31.274Z GET /git/ngit/shop--att_9b17ab_2.git/info/refs?service=git-upload-pack 200 5.1ms token=kiiu2xpvoghh7l6y scope=read svc=upload-pack
+2026-10-03T15:50:31.362Z POST /git/ngit/shop--att_9b17ab_2.git/git-upload-pack 200 17.2ms token=kiiu2xpvoghh7l6y scope=read svc=upload-pack body=158B
+2026-10-03T15:50:31.381Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_9b17ab_2 200 0.3ms token=- actor=api
+2026-10-03T15:50:31.389Z token kiiu2xpvoghh7l6y revoked (ngit/shop--att_9b17ab_2)
+2026-10-03T15:50:31.389Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/kiiu2xpvoghh7l6y?repo=shop--att_9b17ab_2 200 1.1ms token=- actor=api
+2026-10-03T15:50:31.801Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_9b17ab_2 200 0.4ms token=- actor=api
+2026-10-03T15:50:31.847Z token rhikorkf1n8ulpuy revoked (ngit/shop--att_9b17ab_2)
+2026-10-03T15:50:31.847Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/rhikorkf1n8ulpuy?repo=shop--att_9b17ab_2 200 1.1ms token=- actor=api
+2026-10-03T15:50:31.980Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 8.1ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:50:32.055Z POST /git/ngit/shop.git/git-receive-pack 200 51.2ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=5496B refs/heads/live:e281c30..ff35f09,refs/notes/evidence:480d8bb..a0df0dc
+2026-10-03T15:50:32.194Z event #75 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 126ms)
+2026-10-03T15:50:32.222Z event #76 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 28ms)
+2026-10-03T15:50:34.567Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 3.7ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:50:34.591Z POST /git/ngit/shop.git/git-receive-pack 200 19.5ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=213B refs/heads/verified:2d320fc..ff35f09
+2026-10-03T15:50:34.620Z event #77 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 26ms)
+2026-10-03T15:50:36.508Z GET /git/ngit/shop--oracle.git/info/refs?service=git-upload-pack 200 11.1ms token=w8tgvnddg6gxxl5v scope=write svc=upload-pack
+2026-10-03T15:50:36.513Z GET /git/ngit/shop--oracle.git/info/refs?service=git-receive-pack 200 4.0ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack
+2026-10-03T15:50:36.565Z POST /git/ngit/shop--oracle.git/git-receive-pack 200 44.8ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack body=1200B refs/heads/main:c40450f..9ddb947
+2026-10-03T15:50:36.601Z event #78 cf.artifacts.repo.pushed ngit/shop--oracle -> http://127.0.0.1:8788/events delivered (attempt 1, 34ms)
+2026-10-03T15:50:36.736Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop 200 0.3ms token=- actor=api
+2026-10-03T15:50:36.754Z forked ngit/shop -> ngit/shop--att_bf4460_1 (default_branch_only=true, objects=79)
+2026-10-03T15:50:36.759Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop/fork 200 10.6ms token=- actor=api
+2026-10-03T15:50:36.763Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_bf4460_1 200 0.2ms token=- actor=api
+2026-10-03T15:50:36.776Z token vp39lsguzqg8pjkw issued for ngit/shop--att_bf4460_1 scope=write ttl=900s
+2026-10-03T15:50:36.776Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.5ms token=- actor=api
+2026-10-03T15:50:36.791Z token q76nziky8lfsm7c6 revoked (ngit/shop--att_bf4460_1)
+2026-10-03T15:50:36.791Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/q76nziky8lfsm7c6?repo=shop--att_bf4460_1 200 2.6ms token=- actor=api
+2026-10-03T15:50:36.810Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_bf4460_1/log?ref=live&limit=1 200 10.5ms token=- actor=api
+2026-10-03T15:50:36.929Z GET /git/ngit/shop--att_bf4460_1.git/info/refs?service=git-upload-pack 200 6.1ms token=vp39lsguzqg8pjkw scope=write svc=upload-pack
+2026-10-03T15:50:36.940Z POST /git/ngit/shop--att_bf4460_1.git/git-upload-pack 200 10.1ms token=vp39lsguzqg8pjkw scope=write svc=upload-pack body=326B
+2026-10-03T15:50:37.012Z POST /git/ngit/shop--att_bf4460_1.git/git-upload-pack 200 62.1ms token=vp39lsguzqg8pjkw scope=write svc=upload-pack body=217B
+2026-10-03T15:50:37.203Z GET /git/ngit/shop--att_bf4460_1.git/info/refs?service=git-receive-pack 200 11.1ms token=vp39lsguzqg8pjkw scope=write svc=receive-pack
+2026-10-03T15:50:37.299Z POST /git/ngit/shop--att_bf4460_1.git/git-receive-pack 200 84.8ms token=vp39lsguzqg8pjkw scope=write svc=receive-pack body=1430B refs/heads/live:ff35f09..7cde1fa
+2026-10-03T15:50:37.308Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_bf4460_1 200 0.2ms token=- actor=api
+2026-10-03T15:50:37.362Z token w50a86gtlkej4nes issued for ngit/shop--att_bf4460_1 scope=read ttl=600s
+2026-10-03T15:50:37.362Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.6ms token=- actor=api
+2026-10-03T15:50:37.382Z event #80 cf.artifacts.repo.pushed ngit/shop--att_bf4460_1 -> http://127.0.0.1:8788/events delivered (attempt 1, 83ms)
+2026-10-03T15:50:37.425Z GET /git/ngit/shop--att_bf4460_1.git/info/refs?service=git-upload-pack 200 3.5ms token=w50a86gtlkej4nes scope=read svc=upload-pack
+2026-10-03T15:50:37.433Z GET /git/ngit/shop--att_bf4460_1.git/info/refs?service=git-upload-pack 200 3.0ms token=w50a86gtlkej4nes scope=read svc=upload-pack
+2026-10-03T15:50:37.531Z POST /git/ngit/shop--att_bf4460_1.git/git-upload-pack 200 86.0ms token=w50a86gtlkej4nes scope=read svc=upload-pack body=158B
+2026-10-03T15:50:37.588Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_bf4460_1 200 0.3ms token=- actor=api
+2026-10-03T15:50:37.602Z token w50a86gtlkej4nes revoked (ngit/shop--att_bf4460_1)
+2026-10-03T15:50:37.602Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/w50a86gtlkej4nes?repo=shop--att_bf4460_1 200 1.6ms token=- actor=api
+2026-10-03T15:50:38.128Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_bf4460_1 200 0.4ms token=- actor=api
+2026-10-03T15:50:38.186Z token vp39lsguzqg8pjkw revoked (ngit/shop--att_bf4460_1)
+2026-10-03T15:50:38.186Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/vp39lsguzqg8pjkw?repo=shop--att_bf4460_1 200 1.1ms token=- actor=api
+2026-10-03T15:50:38.379Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 10.4ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:50:38.514Z POST /git/ngit/shop.git/git-receive-pack 200 100.8ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=5406B refs/heads/live:ff35f09..1824ff6,refs/notes/evidence:a0df0dc..0cf95f5
+2026-10-03T15:50:38.642Z event #81 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 123ms)
+2026-10-03T15:50:38.669Z event #82 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 27ms)
+2026-10-03T15:50:42.571Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 3.6ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:50:42.601Z POST /git/ngit/shop.git/git-receive-pack 200 13.3ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=213B refs/heads/verified:ff35f09..1824ff6
+2026-10-03T15:50:42.616Z event #83 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 15ms)
+2026-10-03T15:50:42.846Z GET /git/ngit/shop--oracle.git/info/refs?service=git-upload-pack 200 8.8ms token=w8tgvnddg6gxxl5v scope=write svc=upload-pack
+2026-10-03T15:50:42.902Z GET /git/ngit/shop--oracle.git/info/refs?service=git-receive-pack 200 21.2ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack
+2026-10-03T15:50:42.999Z POST /git/ngit/shop--oracle.git/git-receive-pack 200 72.7ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack body=1246B refs/heads/main:9ddb947..5ed030a
+2026-10-03T15:50:43.096Z event #84 cf.artifacts.repo.pushed ngit/shop--oracle -> http://127.0.0.1:8788/events delivered (attempt 1, 91ms)
+2026-10-03T15:50:43.167Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop 200 0.5ms token=- actor=api
+2026-10-03T15:50:43.184Z forked ngit/shop -> ngit/shop--att_95836e_1 (default_branch_only=true, objects=83)
+2026-10-03T15:50:43.184Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop/fork 200 6.1ms token=- actor=api
+2026-10-03T15:50:43.193Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_95836e_1 200 0.2ms token=- actor=api
+2026-10-03T15:50:43.200Z token 87f3jzxq2rd63uhy issued for ngit/shop--att_95836e_1 scope=write ttl=900s
+2026-10-03T15:50:43.200Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.5ms token=- actor=api
+2026-10-03T15:50:43.209Z token 6ets609kaarczppm revoked (ngit/shop--att_95836e_1)
+2026-10-03T15:50:43.209Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/6ets609kaarczppm?repo=shop--att_95836e_1 200 0.9ms token=- actor=api
+2026-10-03T15:50:43.220Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_95836e_1/log?ref=live&limit=1 200 4.9ms token=- actor=api
+2026-10-03T15:50:43.362Z GET /git/ngit/shop--att_95836e_1.git/info/refs?service=git-upload-pack 200 3.3ms token=87f3jzxq2rd63uhy scope=write svc=upload-pack
+2026-10-03T15:50:43.366Z POST /git/ngit/shop--att_95836e_1.git/git-upload-pack 200 3.9ms token=87f3jzxq2rd63uhy scope=write svc=upload-pack body=326B
+2026-10-03T15:50:43.386Z POST /git/ngit/shop--att_95836e_1.git/git-upload-pack 200 18.8ms token=87f3jzxq2rd63uhy scope=write svc=upload-pack body=217B
+2026-10-03T15:50:43.563Z GET /git/ngit/shop--att_95836e_1.git/info/refs?service=git-receive-pack 200 7.2ms token=87f3jzxq2rd63uhy scope=write svc=receive-pack
+2026-10-03T15:50:43.657Z POST /git/ngit/shop--att_95836e_1.git/git-receive-pack 200 88.5ms token=87f3jzxq2rd63uhy scope=write svc=receive-pack body=1242B refs/heads/live:1824ff6..8c61c3f
+2026-10-03T15:50:43.727Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_95836e_1 200 0.4ms token=- actor=api
+2026-10-03T15:50:43.769Z event #86 cf.artifacts.repo.pushed ngit/shop--att_95836e_1 -> http://127.0.0.1:8788/events delivered (attempt 1, 105ms)
+2026-10-03T15:50:43.785Z token gw4y2fzlkbns5dmy issued for ngit/shop--att_95836e_1 scope=read ttl=600s
+2026-10-03T15:50:43.786Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.7ms token=- actor=api
+2026-10-03T15:50:43.860Z GET /git/ngit/shop--att_95836e_1.git/info/refs?service=git-upload-pack 200 30.8ms token=gw4y2fzlkbns5dmy scope=read svc=upload-pack
+2026-10-03T15:50:43.866Z GET /git/ngit/shop--att_95836e_1.git/info/refs?service=git-upload-pack 200 29.3ms token=gw4y2fzlkbns5dmy scope=read svc=upload-pack
+2026-10-03T15:50:43.999Z POST /git/ngit/shop--att_95836e_1.git/git-upload-pack 200 107.4ms token=gw4y2fzlkbns5dmy scope=read svc=upload-pack body=158B
+2026-10-03T15:50:44.085Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_95836e_1 200 0.3ms token=- actor=api
+2026-10-03T15:50:44.140Z token gw4y2fzlkbns5dmy revoked (ngit/shop--att_95836e_1)
+2026-10-03T15:50:44.141Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/gw4y2fzlkbns5dmy?repo=shop--att_95836e_1 200 1.5ms token=- actor=api
+2026-10-03T15:50:44.638Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_95836e_1 200 0.3ms token=- actor=api
+2026-10-03T15:50:44.667Z token 87f3jzxq2rd63uhy revoked (ngit/shop--att_95836e_1)
+2026-10-03T15:50:44.668Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/87f3jzxq2rd63uhy?repo=shop--att_95836e_1 200 4.5ms token=- actor=api
+2026-10-03T15:50:44.842Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 6.9ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:50:44.923Z POST /git/ngit/shop.git/git-receive-pack 200 50.2ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=5324B refs/heads/live:1824ff6..03564fa,refs/notes/evidence:0cf95f5..8c7b7d8
+2026-10-03T15:50:44.992Z event #87 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 59ms)
+2026-10-03T15:50:45.052Z event #88 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 60ms)
+2026-10-03T15:50:48.976Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 3.6ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:50:48.992Z POST /git/ngit/shop.git/git-receive-pack 200 11.3ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=209B refs/heads/live:03564fa..1824ff6
+2026-10-03T15:50:49.036Z event #89 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 38ms)
+2026-10-03T15:50:49.168Z GET /git/ngit/shop--oracle.git/info/refs?service=git-upload-pack 200 13.5ms token=w8tgvnddg6gxxl5v scope=write svc=upload-pack
+2026-10-03T15:50:49.250Z GET /git/ngit/shop--oracle.git/info/refs?service=git-receive-pack 200 5.4ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack
+2026-10-03T15:50:49.346Z POST /git/ngit/shop--oracle.git/git-receive-pack 200 64.8ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack body=1259B refs/heads/main:5ed030a..2ee0bce
+2026-10-03T15:50:49.461Z event #90 cf.artifacts.repo.pushed ngit/shop--oracle -> http://127.0.0.1:8788/events delivered (attempt 1, 114ms)
+2026-10-03T15:50:49.497Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop 200 0.4ms token=- actor=api
+2026-10-03T15:50:49.539Z forked ngit/shop -> ngit/shop--att_1738cb_1 (default_branch_only=true, objects=83)
+2026-10-03T15:50:49.540Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop/fork 200 10.3ms token=- actor=api
+2026-10-03T15:50:49.549Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_1738cb_1 200 0.3ms token=- actor=api
+2026-10-03T15:50:49.562Z token 5uq5z952f55o7t5v issued for ngit/shop--att_1738cb_1 scope=write ttl=900s
+2026-10-03T15:50:49.562Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.5ms token=- actor=api
+2026-10-03T15:50:49.580Z token t9o8dtnwkmejzng7 revoked (ngit/shop--att_1738cb_1)
+2026-10-03T15:50:49.580Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/t9o8dtnwkmejzng7?repo=shop--att_1738cb_1 200 1.0ms token=- actor=api
+2026-10-03T15:50:49.592Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_1738cb_1/log?ref=live&limit=1 200 4.2ms token=- actor=api
+2026-10-03T15:50:49.735Z GET /git/ngit/shop--att_1738cb_1.git/info/refs?service=git-upload-pack 200 3.1ms token=5uq5z952f55o7t5v scope=write svc=upload-pack
+2026-10-03T15:50:49.738Z POST /git/ngit/shop--att_1738cb_1.git/git-upload-pack 200 2.8ms token=5uq5z952f55o7t5v scope=write svc=upload-pack body=326B
+2026-10-03T15:50:49.759Z POST /git/ngit/shop--att_1738cb_1.git/git-upload-pack 200 17.2ms token=5uq5z952f55o7t5v scope=write svc=upload-pack body=217B
+2026-10-03T15:50:49.853Z GET /git/ngit/shop--att_1738cb_1.git/info/refs?service=git-receive-pack 200 6.6ms token=5uq5z952f55o7t5v scope=write svc=receive-pack
+2026-10-03T15:50:49.961Z POST /git/ngit/shop--att_1738cb_1.git/git-receive-pack 200 96.6ms token=5uq5z952f55o7t5v scope=write svc=receive-pack body=1287B refs/heads/live:1824ff6..a2d7cf5
+2026-10-03T15:50:49.979Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_1738cb_1 200 0.3ms token=- actor=api
+2026-10-03T15:50:50.016Z token 2z8eywald3ozhp83 issued for ngit/shop--att_1738cb_1 scope=read ttl=600s
+2026-10-03T15:50:50.016Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 3.5ms token=- actor=api
+2026-10-03T15:50:50.049Z event #92 cf.artifacts.repo.pushed ngit/shop--att_1738cb_1 -> http://127.0.0.1:8788/events delivered (attempt 1, 88ms)
+2026-10-03T15:50:50.091Z GET /git/ngit/shop--att_1738cb_1.git/info/refs?service=git-upload-pack 200 3.6ms token=2z8eywald3ozhp83 scope=read svc=upload-pack
+2026-10-03T15:50:50.099Z GET /git/ngit/shop--att_1738cb_1.git/info/refs?service=git-upload-pack 200 3.2ms token=2z8eywald3ozhp83 scope=read svc=upload-pack
+2026-10-03T15:50:50.135Z POST /git/ngit/shop--att_1738cb_1.git/git-upload-pack 200 21.3ms token=2z8eywald3ozhp83 scope=read svc=upload-pack body=158B
+2026-10-03T15:50:50.172Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_1738cb_1 200 0.3ms token=- actor=api
+2026-10-03T15:50:50.183Z token 2z8eywald3ozhp83 revoked (ngit/shop--att_1738cb_1)
+2026-10-03T15:50:50.183Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/2z8eywald3ozhp83?repo=shop--att_1738cb_1 200 1.0ms token=- actor=api
+2026-10-03T15:50:50.556Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_1738cb_1 200 0.3ms token=- actor=api
+2026-10-03T15:50:50.573Z token 5uq5z952f55o7t5v revoked (ngit/shop--att_1738cb_1)
+2026-10-03T15:50:50.574Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/5uq5z952f55o7t5v?repo=shop--att_1738cb_1 200 1.0ms token=- actor=api
+2026-10-03T15:50:50.729Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 5.2ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:50:50.817Z POST /git/ngit/shop.git/git-receive-pack 200 43.4ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=5546B refs/heads/live:1824ff6..97a9e6e,refs/notes/evidence:8c7b7d8..c67231f
+2026-10-03T15:50:50.965Z event #93 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 145ms)
+2026-10-03T15:50:51.010Z event #94 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 44ms)
+2026-10-03T15:50:54.990Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 3.8ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:50:55.008Z POST /git/ngit/shop.git/git-receive-pack 200 16.2ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=213B refs/heads/verified:1824ff6..97a9e6e
+2026-10-03T15:50:55.047Z event #95 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 37ms)
+2026-10-03T15:50:55.366Z GET /git/ngit/shop--oracle.git/info/refs?service=git-upload-pack 200 8.6ms token=w8tgvnddg6gxxl5v scope=write svc=upload-pack
+2026-10-03T15:50:55.400Z GET /git/ngit/shop--oracle.git/info/refs?service=git-receive-pack 200 11.0ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack
+2026-10-03T15:50:55.552Z POST /git/ngit/shop--oracle.git/git-receive-pack 200 144.7ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack body=1243B refs/heads/main:2ee0bce..40ec5a8
+2026-10-03T15:50:55.611Z GET /git/ngit/shop--oracle.git/info/refs?service=git-upload-pack 200 5.5ms token=w8tgvnddg6gxxl5v scope=write svc=upload-pack
+2026-10-03T15:50:55.612Z event #96 cf.artifacts.repo.pushed ngit/shop--oracle -> http://127.0.0.1:8788/events delivered (attempt 1, 60ms)
+2026-10-03T15:50:55.636Z GET /git/ngit/shop--oracle.git/info/refs?service=git-receive-pack 200 3.7ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack
+2026-10-03T15:50:55.696Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop 200 0.3ms token=- actor=api
+2026-10-03T15:50:55.724Z forked ngit/shop -> ngit/shop--att_dae354_1 (default_branch_only=true, objects=87)
+2026-10-03T15:50:55.727Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop/fork 200 22.2ms token=- actor=api
+2026-10-03T15:50:55.732Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_dae354_1 200 0.2ms token=- actor=api
+2026-10-03T15:50:55.760Z POST /git/ngit/shop--oracle.git/git-receive-pack 200 58.6ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack body=1247B refs/heads/main:40ec5a8..cfa68ad
+2026-10-03T15:50:55.760Z token ot2pqzi6o12r0lwe issued for ngit/shop--att_dae354_1 scope=write ttl=900s
+2026-10-03T15:50:55.761Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.4ms token=- actor=api
+2026-10-03T15:50:55.839Z GET /git/ngit/shop--oracle.git/info/refs?service=git-upload-pack 200 3.8ms token=w8tgvnddg6gxxl5v scope=write svc=upload-pack
+2026-10-03T15:50:55.899Z event #98 cf.artifacts.repo.pushed ngit/shop--oracle -> http://127.0.0.1:8788/events delivered (attempt 1, 138ms)
+2026-10-03T15:50:55.902Z token rsibylzrwe1exmiz revoked (ngit/shop--att_dae354_1)
+2026-10-03T15:50:55.902Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/rsibylzrwe1exmiz?repo=shop--att_dae354_1 200 1.1ms token=- actor=api
+2026-10-03T15:50:55.918Z GET /git/ngit/shop--oracle.git/info/refs?service=git-receive-pack 200 9.3ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack
+2026-10-03T15:50:55.940Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_dae354_1/log?ref=live&limit=1 200 4.7ms token=- actor=api
+2026-10-03T15:50:56.027Z POST /git/ngit/shop--oracle.git/git-receive-pack 200 69.2ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack body=1360B refs/heads/main:cfa68ad..4399378
+2026-10-03T15:50:56.061Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop 200 0.3ms token=- actor=api
+2026-10-03T15:50:56.071Z GET /git/ngit/shop--att_dae354_1.git/info/refs?service=git-upload-pack 200 3.3ms token=ot2pqzi6o12r0lwe scope=write svc=upload-pack
+2026-10-03T15:50:56.074Z POST /git/ngit/shop--att_dae354_1.git/git-upload-pack 200 2.6ms token=ot2pqzi6o12r0lwe scope=write svc=upload-pack body=326B
+2026-10-03T15:50:56.084Z event #99 cf.artifacts.repo.pushed ngit/shop--oracle -> http://127.0.0.1:8788/events delivered (attempt 1, 55ms)
+2026-10-03T15:50:56.096Z forked ngit/shop -> ngit/shop--att_d80775_1 (default_branch_only=true, objects=87)
+2026-10-03T15:50:56.096Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop/fork 200 7.0ms token=- actor=api
+2026-10-03T15:50:56.099Z POST /git/ngit/shop--att_dae354_1.git/git-upload-pack 200 23.6ms token=ot2pqzi6o12r0lwe scope=write svc=upload-pack body=217B
+2026-10-03T15:50:56.160Z GET /git/ngit/shop--oracle.git/info/refs?service=git-upload-pack 200 3.2ms token=w8tgvnddg6gxxl5v scope=write svc=upload-pack
+2026-10-03T15:50:56.202Z GET /git/ngit/shop--att_dae354_1.git/info/refs?service=git-receive-pack 200 4.9ms token=ot2pqzi6o12r0lwe scope=write svc=receive-pack
+2026-10-03T15:50:56.237Z POST /git/ngit/shop--att_dae354_1.git/git-receive-pack 200 30.0ms token=ot2pqzi6o12r0lwe scope=write svc=receive-pack body=1496B refs/heads/live:97a9e6e..278c9de
+2026-10-03T15:50:56.244Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_d80775_1 200 0.3ms token=- actor=api
+2026-10-03T15:50:56.261Z GET /git/ngit/shop--oracle.git/info/refs?service=git-receive-pack 200 6.0ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack
+2026-10-03T15:50:56.288Z token 8cxbw6medl6g7wec issued for ngit/shop--att_d80775_1 scope=write ttl=900s
+2026-10-03T15:50:56.288Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.5ms token=- actor=api
+2026-10-03T15:50:56.288Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_dae354_1 200 0.1ms token=- actor=api
+2026-10-03T15:50:56.351Z event #101 cf.artifacts.repo.pushed ngit/shop--att_dae354_1 -> http://127.0.0.1:8788/events delivered (attempt 1, 107ms)
+2026-10-03T15:50:56.398Z token q1q1fru8rt6fzdaj issued for ngit/shop--att_dae354_1 scope=read ttl=600s
+2026-10-03T15:50:56.398Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.6ms token=- actor=api
+2026-10-03T15:50:56.403Z token 0zofpxozsfatht94 revoked (ngit/shop--att_d80775_1)
+2026-10-03T15:50:56.404Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/0zofpxozsfatht94?repo=shop--att_d80775_1 200 5.6ms token=- actor=api
+2026-10-03T15:50:56.404Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_dae354_1 200 0.2ms token=- actor=api
+2026-10-03T15:50:56.478Z token 8482z6m2bc98czfr issued for ngit/shop--att_dae354_1 scope=read ttl=600s
+2026-10-03T15:50:56.487Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 9.3ms token=- actor=api
+2026-10-03T15:50:56.501Z GET /git/ngit/shop--att_dae354_1.git/info/refs?service=git-upload-pack 200 31.2ms token=q1q1fru8rt6fzdaj scope=read svc=upload-pack
+2026-10-03T15:50:56.501Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_d80775_1/log?ref=live&limit=1 200 33.5ms token=- actor=api
+2026-10-03T15:50:56.664Z POST /git/ngit/shop--oracle.git/git-receive-pack 200 332.6ms token=w8tgvnddg6gxxl5v scope=write svc=receive-pack body=1391B refs/heads/main:4399378..c6c078a
+2026-10-03T15:50:56.664Z GET /git/ngit/shop--att_dae354_1.git/info/refs?service=git-upload-pack 200 170.6ms token=8482z6m2bc98czfr scope=read svc=upload-pack
+2026-10-03T15:50:56.692Z GET /git/ngit/shop--att_d80775_1.git/info/refs?service=git-upload-pack 200 20.4ms token=8cxbw6medl6g7wec scope=write svc=upload-pack
+2026-10-03T15:50:56.713Z POST /git/ngit/shop--att_d80775_1.git/git-upload-pack 200 4.9ms token=8cxbw6medl6g7wec scope=write svc=upload-pack body=326B
+2026-10-03T15:50:56.779Z event #102 cf.artifacts.repo.pushed ngit/shop--oracle -> http://127.0.0.1:8788/events delivered (attempt 1, 108ms)
+2026-10-03T15:50:56.780Z POST /git/ngit/shop--att_d80775_1.git/git-upload-pack 200 65.5ms token=8cxbw6medl6g7wec scope=write svc=upload-pack body=217B
+2026-10-03T15:50:56.806Z POST /git/ngit/shop--att_dae354_1.git/git-upload-pack 200 47.0ms token=8482z6m2bc98czfr scope=read svc=upload-pack body=158B
+2026-10-03T15:50:56.840Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_dae354_1 200 0.3ms token=- actor=api
+2026-10-03T15:50:56.848Z token 8482z6m2bc98czfr revoked (ngit/shop--att_dae354_1)
+2026-10-03T15:50:56.852Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/8482z6m2bc98czfr?repo=shop--att_dae354_1 200 5.5ms token=- actor=api
+2026-10-03T15:50:56.944Z GET /git/ngit/shop--att_d80775_1.git/info/refs?service=git-receive-pack 200 16.0ms token=8cxbw6medl6g7wec scope=write svc=receive-pack
+2026-10-03T15:50:57.055Z POST /git/ngit/shop--att_d80775_1.git/git-receive-pack 200 105.3ms token=8cxbw6medl6g7wec scope=write svc=receive-pack body=1313B refs/heads/live:97a9e6e..629dc5d
+2026-10-03T15:50:57.095Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_d80775_1 200 0.3ms token=- actor=api
+2026-10-03T15:50:57.109Z event #103 cf.artifacts.repo.pushed ngit/shop--att_d80775_1 -> http://127.0.0.1:8788/events delivered (attempt 1, 52ms)
+2026-10-03T15:50:57.236Z token 68stfu58fozprx88 issued for ngit/shop--att_d80775_1 scope=read ttl=600s
+2026-10-03T15:50:57.236Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 24.9ms token=- actor=api
+2026-10-03T15:50:57.245Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_d80775_1 200 0.4ms token=- actor=api
+2026-10-03T15:50:57.265Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop 200 0.3ms token=- actor=api
+2026-10-03T15:50:57.300Z GET /git/ngit/shop--att_d80775_1.git/info/refs?service=git-upload-pack 200 3.5ms token=68stfu58fozprx88 scope=read svc=upload-pack
+2026-10-03T15:50:57.304Z token dbnuguf8tu3rqeml issued for ngit/shop--att_d80775_1 scope=read ttl=600s
+2026-10-03T15:50:57.305Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.4ms token=- actor=api
+2026-10-03T15:50:57.311Z forked ngit/shop -> ngit/shop--att_b07670_1 (default_branch_only=true, objects=87)
+2026-10-03T15:50:57.311Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop/fork 200 2.8ms token=- actor=api
+2026-10-03T15:50:57.329Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_dae354_1 200 0.3ms token=- actor=api
+2026-10-03T15:50:57.366Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_b07670_1 200 0.2ms token=- actor=api
+2026-10-03T15:50:57.366Z GET /git/ngit/shop--att_d80775_1.git/info/refs?service=git-upload-pack 200 3.8ms token=dbnuguf8tu3rqeml scope=read svc=upload-pack
+2026-10-03T15:50:57.369Z token ot2pqzi6o12r0lwe revoked (ngit/shop--att_dae354_1)
+2026-10-03T15:50:57.370Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/ot2pqzi6o12r0lwe?repo=shop--att_dae354_1 200 1.0ms token=- actor=api
+2026-10-03T15:50:57.404Z token lhu6ghfx80bdd668 issued for ngit/shop--att_b07670_1 scope=write ttl=900s
+2026-10-03T15:50:57.404Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.5ms token=- actor=api
+2026-10-03T15:50:57.416Z POST /git/ngit/shop--att_d80775_1.git/git-upload-pack 200 18.8ms token=dbnuguf8tu3rqeml scope=read svc=upload-pack body=158B
+2026-10-03T15:50:57.551Z token 1ey7j371x9xp4xfo revoked (ngit/shop--att_b07670_1)
+2026-10-03T15:50:57.551Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/1ey7j371x9xp4xfo?repo=shop--att_b07670_1 200 1.0ms token=- actor=api
+2026-10-03T15:50:57.566Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_d80775_1 200 0.3ms token=- actor=api
+2026-10-03T15:50:57.606Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop 200 0.4ms token=- actor=api
+2026-10-03T15:50:57.672Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 15.5ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:50:57.720Z token dbnuguf8tu3rqeml revoked (ngit/shop--att_d80775_1)
+2026-10-03T15:50:57.720Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/dbnuguf8tu3rqeml?repo=shop--att_d80775_1 200 2.6ms token=- actor=api
+2026-10-03T15:50:57.721Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_b07670_1/log?ref=live&limit=1 200 15.4ms token=- actor=api
+2026-10-03T15:50:57.787Z POST /git/ngit/shop.git/git-receive-pack 200 59.4ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=5863B refs/heads/live:97a9e6e..fe8f76d,refs/notes/evidence:c67231f..608c3be
+2026-10-03T15:50:57.789Z forked ngit/shop -> ngit/shop--att_469639_1 (default_branch_only=true, objects=87)
+2026-10-03T15:50:57.789Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop/fork 200 68.4ms token=- actor=api
+2026-10-03T15:50:57.973Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_469639_1 200 0.4ms token=- actor=api
+2026-10-03T15:50:58.053Z token pioaudrdcl9sfgb3 issued for ngit/shop--att_469639_1 scope=write ttl=900s
+2026-10-03T15:50:58.053Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.6ms token=- actor=api
+2026-10-03T15:50:58.069Z token 4jwjyi5frz1x8h0n revoked (ngit/shop--att_469639_1)
+2026-10-03T15:50:58.070Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/4jwjyi5frz1x8h0n?repo=shop--att_469639_1 200 1.1ms token=- actor=api
+2026-10-03T15:50:58.092Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_469639_1/log?ref=live&limit=1 200 4.3ms token=- actor=api
+2026-10-03T15:50:58.310Z event #106 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 519ms)
+2026-10-03T15:50:58.324Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_d80775_1 200 0.3ms token=- actor=api
+2026-10-03T15:50:58.418Z token 8cxbw6medl6g7wec revoked (ngit/shop--att_d80775_1)
+2026-10-03T15:50:58.418Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/8cxbw6medl6g7wec?repo=shop--att_d80775_1 200 1.1ms token=- actor=api
+2026-10-03T15:50:58.429Z event #107 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 119ms)
+2026-10-03T15:50:58.641Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 4.0ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:50:59.226Z POST /git/ngit/shop.git/git-receive-pack 200 59.5ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=5375B refs/heads/live:fe8f76d..a09aac4,refs/notes/evidence:608c3be..45af07f
+2026-10-03T15:50:59.318Z event #108 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 79ms)
+2026-10-03T15:50:59.419Z event #109 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 101ms)
+2026-10-03T15:50:59.430Z GET /git/ngit/shop--att_469639_1.git/info/refs?service=git-upload-pack 200 6.6ms token=pioaudrdcl9sfgb3 scope=write svc=upload-pack
+2026-10-03T15:50:59.440Z POST /git/ngit/shop--att_469639_1.git/git-upload-pack 200 7.0ms token=pioaudrdcl9sfgb3 scope=write svc=upload-pack body=326B
+2026-10-03T15:50:59.470Z POST /git/ngit/shop--att_469639_1.git/git-upload-pack 200 24.9ms token=pioaudrdcl9sfgb3 scope=write svc=upload-pack body=217B
+2026-10-03T15:50:59.592Z GET /git/ngit/shop--att_469639_1.git/info/refs?service=git-receive-pack 200 33.7ms token=pioaudrdcl9sfgb3 scope=write svc=receive-pack
+2026-10-03T15:50:59.640Z POST /git/ngit/shop--att_469639_1.git/git-receive-pack 200 47.7ms token=pioaudrdcl9sfgb3 scope=write svc=receive-pack body=1500B refs/heads/live:97a9e6e..1cae788
+2026-10-03T15:50:59.791Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_469639_1 200 0.4ms token=- actor=api
+2026-10-03T15:50:59.815Z event #110 cf.artifacts.repo.pushed ngit/shop--att_469639_1 -> http://127.0.0.1:8788/events delivered (attempt 1, 172ms)
+2026-10-03T15:50:59.857Z token 4wopfr4h59ntc5pk issued for ngit/shop--att_469639_1 scope=read ttl=600s
+2026-10-03T15:50:59.857Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.6ms token=- actor=api
+2026-10-03T15:50:59.859Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_469639_1 200 0.3ms token=- actor=api
+2026-10-03T15:50:59.876Z token blzc8dqx7jvqy49m issued for ngit/shop--att_469639_1 scope=read ttl=600s
+2026-10-03T15:50:59.877Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.4ms token=- actor=api
+2026-10-03T15:50:59.877Z GET /git/ngit/shop--att_469639_1.git/info/refs?service=git-upload-pack 200 4.8ms token=4wopfr4h59ntc5pk scope=read svc=upload-pack
+2026-10-03T15:50:59.911Z GET /git/ngit/shop--att_469639_1.git/info/refs?service=git-upload-pack 200 10.5ms token=blzc8dqx7jvqy49m scope=read svc=upload-pack
+2026-10-03T15:50:59.935Z POST /git/ngit/shop--att_469639_1.git/git-upload-pack 200 19.5ms token=blzc8dqx7jvqy49m scope=read svc=upload-pack body=158B
+2026-10-03T15:51:00.008Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_469639_1 200 0.3ms token=- actor=api
+2026-10-03T15:51:00.030Z token blzc8dqx7jvqy49m revoked (ngit/shop--att_469639_1)
+2026-10-03T15:51:00.030Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/blzc8dqx7jvqy49m?repo=shop--att_469639_1 200 1.1ms token=- actor=api
+2026-10-03T15:51:00.542Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_469639_1 200 0.3ms token=- actor=api
+2026-10-03T15:51:00.570Z token pioaudrdcl9sfgb3 revoked (ngit/shop--att_469639_1)
+2026-10-03T15:51:00.570Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/pioaudrdcl9sfgb3?repo=shop--att_469639_1 200 1.2ms token=- actor=api
+2026-10-03T15:51:00.723Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 12.5ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:51:00.872Z POST /git/ngit/shop.git/git-receive-pack 200 139.8ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=7093B refs/heads/live:a09aac4..bec77f9,refs/notes/evidence:45af07f..c5f9338
+2026-10-03T15:51:01.004Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 12.8ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:51:01.039Z event #111 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 164ms)
+2026-10-03T15:51:01.081Z GET /git/ngit/shop--att_b07670_1.git/info/refs?service=git-upload-pack 200 15.3ms token=lhu6ghfx80bdd668 scope=write svc=upload-pack
+2026-10-03T15:51:01.096Z POST /git/ngit/shop--att_b07670_1.git/git-upload-pack 200 12.3ms token=lhu6ghfx80bdd668 scope=write svc=upload-pack body=326B
+2026-10-03T15:51:01.134Z event #112 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 95ms)
+2026-10-03T15:51:01.153Z POST /git/ngit/shop--att_b07670_1.git/git-upload-pack 200 51.3ms token=lhu6ghfx80bdd668 scope=write svc=upload-pack body=217B
+2026-10-03T15:51:01.169Z POST /git/ngit/shop.git/git-receive-pack 200 48.3ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=213B refs/heads/verified:97a9e6e..bec77f9
+2026-10-03T15:51:01.229Z event #113 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 56ms)
+2026-10-03T15:51:01.589Z GET /git/ngit/shop--att_b07670_1.git/info/refs?service=git-receive-pack 200 12.1ms token=lhu6ghfx80bdd668 scope=write svc=receive-pack
+2026-10-03T15:51:01.669Z POST /git/ngit/shop--att_b07670_1.git/git-receive-pack 200 67.7ms token=lhu6ghfx80bdd668 scope=write svc=receive-pack body=1428B refs/heads/live:97a9e6e..8a7b917
+2026-10-03T15:51:01.686Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_b07670_1 200 0.2ms token=- actor=api
+2026-10-03T15:51:01.703Z token ufqp6g4lhn7zd016 issued for ngit/shop--att_b07670_1 scope=read ttl=600s
+2026-10-03T15:51:01.704Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.8ms token=- actor=api
+2026-10-03T15:51:01.717Z event #114 cf.artifacts.repo.pushed ngit/shop--att_b07670_1 -> http://127.0.0.1:8788/events delivered (attempt 1, 46ms)
+2026-10-03T15:51:01.752Z GET /git/ngit/shop--att_b07670_1.git/info/refs?service=git-upload-pack 200 6.9ms token=ufqp6g4lhn7zd016 scope=read svc=upload-pack
+2026-10-03T15:51:01.755Z GET /git/ngit/shop--att_b07670_1.git/info/refs?service=git-upload-pack 200 14.7ms token=ufqp6g4lhn7zd016 scope=read svc=upload-pack
+2026-10-03T15:51:01.794Z POST /git/ngit/shop--att_b07670_1.git/git-upload-pack 200 36.2ms token=ufqp6g4lhn7zd016 scope=read svc=upload-pack body=158B
+2026-10-03T15:51:01.865Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_b07670_1 200 0.3ms token=- actor=api
+2026-10-03T15:51:01.903Z token ufqp6g4lhn7zd016 revoked (ngit/shop--att_b07670_1)
+2026-10-03T15:51:01.904Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/ufqp6g4lhn7zd016?repo=shop--att_b07670_1 200 1.3ms token=- actor=api
+2026-10-03T15:51:02.452Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_b07670_1 200 0.4ms token=- actor=api
+2026-10-03T15:51:02.511Z token lhu6ghfx80bdd668 revoked (ngit/shop--att_b07670_1)
+2026-10-03T15:51:02.512Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/lhu6ghfx80bdd668?repo=shop--att_b07670_1 200 4.2ms token=- actor=api
+2026-10-03T15:51:02.755Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop 200 0.3ms token=- actor=api
+2026-10-03T15:51:02.769Z forked ngit/shop -> ngit/shop--att_b07670_2 (default_branch_only=true, objects=101)
+2026-10-03T15:51:02.769Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop/fork 200 5.8ms token=- actor=api
+2026-10-03T15:51:02.781Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_b07670_2 200 0.3ms token=- actor=api
+2026-10-03T15:51:02.810Z token f6roiz01dwlfm3kc issued for ngit/shop--att_b07670_2 scope=write ttl=900s
+2026-10-03T15:51:02.810Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.9ms token=- actor=api
+2026-10-03T15:51:02.845Z token qzwr0irckvsqwx96 revoked (ngit/shop--att_b07670_2)
+2026-10-03T15:51:02.846Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/qzwr0irckvsqwx96?repo=shop--att_b07670_2 200 1.3ms token=- actor=api
+2026-10-03T15:51:02.881Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_b07670_2/log?ref=live&limit=1 200 13.8ms token=- actor=api
+2026-10-03T15:51:03.020Z GET /git/ngit/shop--att_b07670_2.git/info/refs?service=git-upload-pack 200 13.1ms token=f6roiz01dwlfm3kc scope=write svc=upload-pack
+2026-10-03T15:51:03.035Z POST /git/ngit/shop--att_b07670_2.git/git-upload-pack 200 14.7ms token=f6roiz01dwlfm3kc scope=write svc=upload-pack body=326B
+2026-10-03T15:51:03.086Z POST /git/ngit/shop--att_b07670_2.git/git-upload-pack 200 47.6ms token=f6roiz01dwlfm3kc scope=write svc=upload-pack body=217B
+2026-10-03T15:51:03.174Z GET /git/ngit/shop--att_b07670_2.git/info/refs?service=git-receive-pack 200 12.4ms token=f6roiz01dwlfm3kc scope=write svc=receive-pack
+2026-10-03T15:51:03.243Z POST /git/ngit/shop--att_b07670_2.git/git-receive-pack 200 52.1ms token=f6roiz01dwlfm3kc scope=write svc=receive-pack body=1431B refs/heads/live:bec77f9..4625ff1
+2026-10-03T15:51:03.257Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_b07670_2 200 0.2ms token=- actor=api
+2026-10-03T15:51:03.308Z token bx66j7owzflzny94 issued for ngit/shop--att_b07670_2 scope=read ttl=600s
+2026-10-03T15:51:03.308Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 1.0ms token=- actor=api
+2026-10-03T15:51:03.323Z event #116 cf.artifacts.repo.pushed ngit/shop--att_b07670_2 -> http://127.0.0.1:8788/events delivered (attempt 1, 77ms)
+2026-10-03T15:51:03.410Z GET /git/ngit/shop--att_b07670_2.git/info/refs?service=git-upload-pack 200 9.6ms token=bx66j7owzflzny94 scope=read svc=upload-pack
+2026-10-03T15:51:03.438Z GET /git/ngit/shop--att_b07670_2.git/info/refs?service=git-upload-pack 200 6.7ms token=bx66j7owzflzny94 scope=read svc=upload-pack
+2026-10-03T15:51:03.484Z POST /git/ngit/shop--att_b07670_2.git/git-upload-pack 200 14.4ms token=bx66j7owzflzny94 scope=read svc=upload-pack body=158B
+2026-10-03T15:51:03.548Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_b07670_2 200 0.3ms token=- actor=api
+2026-10-03T15:51:03.586Z token bx66j7owzflzny94 revoked (ngit/shop--att_b07670_2)
+2026-10-03T15:51:03.588Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/bx66j7owzflzny94?repo=shop--att_b07670_2 200 2.4ms token=- actor=api
+2026-10-03T15:51:04.089Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_b07670_2 200 0.4ms token=- actor=api
+2026-10-03T15:51:04.113Z token f6roiz01dwlfm3kc revoked (ngit/shop--att_b07670_2)
+2026-10-03T15:51:04.114Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/f6roiz01dwlfm3kc?repo=shop--att_b07670_2 200 1.1ms token=- actor=api
+2026-10-03T15:51:04.268Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 3.5ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:51:04.341Z POST /git/ngit/shop.git/git-receive-pack 200 61.1ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=7109B refs/heads/live:bec77f9..180709b,refs/notes/evidence:c5f9338..1d58ee3
+2026-10-03T15:51:04.384Z event #117 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 39ms)
+2026-10-03T15:51:04.452Z event #118 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 67ms)
+2026-10-03T15:51:08.432Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 6.5ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:51:08.468Z POST /git/ngit/shop.git/git-receive-pack 200 26.2ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=213B refs/heads/verified:bec77f9..180709b
+2026-10-03T15:51:08.487Z event #119 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 17ms)
+2026-10-03T15:51:08.560Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop 200 0.3ms token=- actor=api
+2026-10-03T15:51:08.603Z token s56zkartzh65ho6p issued for ngit/shop scope=read ttl=600s
+2026-10-03T15:51:08.603Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.6ms token=- actor=api
+2026-10-03T15:51:08.648Z GET /git/ngit/shop.git/info/refs?service=git-upload-pack 200 3.9ms token=s56zkartzh65ho6p scope=read svc=upload-pack
+2026-10-03T15:51:08.655Z POST /git/ngit/shop.git/git-upload-pack 200 6.9ms token=s56zkartzh65ho6p scope=read svc=upload-pack body=175B
+2026-10-03T15:51:08.715Z POST /git/ngit/shop.git/git-upload-pack 200 58.3ms token=s56zkartzh65ho6p scope=read svc=upload-pack body=267B
+2026-10-03T15:51:08.748Z GET /git/ngit/shop.git/info/refs?service=git-upload-pack 200 8.8ms token=s56zkartzh65ho6p scope=read svc=upload-pack
+2026-10-03T15:51:08.767Z POST /git/ngit/shop.git/git-upload-pack 200 15.5ms token=s56zkartzh65ho6p scope=read svc=upload-pack body=182B
+2026-10-03T15:51:08.772Z POST /git/ngit/shop.git/git-upload-pack 200 4.5ms token=s56zkartzh65ho6p scope=read svc=upload-pack body=223B
+2026-10-03T15:51:08.823Z POST /git/ngit/shop.git/git-upload-pack 200 50.6ms token=s56zkartzh65ho6p scope=read svc=upload-pack body=232B
+2026-10-03T15:51:08.845Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop 200 0.3ms token=- actor=api
+2026-10-03T15:51:08.853Z token s56zkartzh65ho6p revoked (ngit/shop)
+2026-10-03T15:51:08.853Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/s56zkartzh65ho6p?repo=shop 200 1.3ms token=- actor=api
+2026-10-03T15:51:09.333Z created ngit/crlprobe (default_branch=live, read_only=false)
+2026-10-03T15:51:09.338Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos 200 24.7ms token=- actor=api
+2026-10-03T15:51:09.338Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/crlprobe 200 0.2ms token=- actor=api
+2026-10-03T15:51:09.352Z token hzg9gxmqtaxes2pu revoked (ngit/crlprobe)
+2026-10-03T15:51:09.353Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/hzg9gxmqtaxes2pu?repo=crlprobe 200 1.1ms token=- actor=api
+2026-10-03T15:51:09.379Z created ngit/crlprobe--oracle (default_branch=main, read_only=false)
+2026-10-03T15:51:09.379Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos 200 19.0ms token=- actor=api
+2026-10-03T15:51:09.385Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/crlprobe--oracle 200 0.3ms token=- actor=api
+2026-10-03T15:51:09.393Z token db0baitcaqg8greg revoked (ngit/crlprobe--oracle)
+2026-10-03T15:51:09.394Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/db0baitcaqg8greg?repo=crlprobe--oracle 200 1.3ms token=- actor=api
+2026-10-03T15:51:09.411Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/crlprobe 200 2.5ms token=- actor=api
+2026-10-03T15:51:09.430Z token bxi9n0p8bo3hm3oq issued for ngit/crlprobe scope=write ttl=3600s
+2026-10-03T15:51:09.430Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.6ms token=- actor=api
+2026-10-03T15:51:09.438Z GET /git/ngit/crlprobe.git/info/refs?service=git-receive-pack 200 5.1ms token=bxi9n0p8bo3hm3oq scope=write svc=receive-pack
+2026-10-03T15:51:09.495Z POST /git/ngit/crlprobe.git/git-receive-pack 200 51.0ms token=bxi9n0p8bo3hm3oq scope=write svc=receive-pack body=636B refs/heads/live:0000000..9ad5210
+2026-10-03T15:51:09.504Z GET /git/ngit/crlprobe.git/info/refs?service=git-receive-pack 200 7.1ms token=bxi9n0p8bo3hm3oq scope=write svc=receive-pack
+2026-10-03T15:51:09.513Z event #122 cf.artifacts.repo.pushed ngit/crlprobe -> http://127.0.0.1:8788/events delivered (attempt 1, 8ms)
+2026-10-03T15:51:09.521Z POST /git/ngit/crlprobe.git/git-receive-pack 200 14.4ms token=bxi9n0p8bo3hm3oq scope=write svc=receive-pack body=213B refs/heads/verified:0000000..9ad5210
+2026-10-03T15:51:09.521Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/crlprobe--oracle 200 0.2ms token=- actor=api
+2026-10-03T15:51:09.524Z token z3758vq5qkcbl8lm issued for ngit/crlprobe--oracle scope=write ttl=3600s
+2026-10-03T15:51:09.524Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.3ms token=- actor=api
+2026-10-03T15:51:09.528Z event #123 cf.artifacts.repo.pushed ngit/crlprobe -> http://127.0.0.1:8788/events delivered (attempt 1, 5ms)
+2026-10-03T15:51:09.533Z GET /git/ngit/crlprobe--oracle.git/info/refs?service=git-receive-pack 200 3.1ms token=z3758vq5qkcbl8lm scope=write svc=receive-pack
+2026-10-03T15:51:09.547Z POST /git/ngit/crlprobe--oracle.git/git-receive-pack 200 10.8ms token=z3758vq5qkcbl8lm scope=write svc=receive-pack body=497B refs/heads/main:0000000..d4b0cc5
+2026-10-03T15:51:09.575Z event #124 cf.artifacts.repo.pushed ngit/crlprobe--oracle -> http://127.0.0.1:8788/events delivered (attempt 1, 21ms)
+2026-10-03T15:51:09.581Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/crlprobe 200 0.2ms token=- actor=api
+2026-10-03T15:51:09.588Z forked ngit/crlprobe -> ngit/crlprobe--att_80ed16_1 (default_branch_only=true, objects=6)
+2026-10-03T15:51:09.588Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/crlprobe/fork 200 5.1ms token=- actor=api
+2026-10-03T15:51:09.590Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/crlprobe--att_80ed16_1 200 0.2ms token=- actor=api
+2026-10-03T15:51:09.593Z token 9hur1s1i7iptx64x issued for ngit/crlprobe--att_80ed16_1 scope=write ttl=900s
+2026-10-03T15:51:09.593Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.4ms token=- actor=api
+2026-10-03T15:51:09.597Z token 8bujsmrqu0qskw4s revoked (ngit/crlprobe--att_80ed16_1)
+2026-10-03T15:51:09.597Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/8bujsmrqu0qskw4s?repo=crlprobe--att_80ed16_1 200 1.1ms token=- actor=api
+2026-10-03T15:51:09.602Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/crlprobe--att_80ed16_1/log?ref=live&limit=1 200 3.0ms token=- actor=api
+2026-10-03T15:51:09.628Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/crlprobe--att_80ed16_1 200 0.2ms token=- actor=api
+2026-10-03T15:51:09.631Z token 9hur1s1i7iptx64x revoked (ngit/crlprobe--att_80ed16_1)
+2026-10-03T15:51:09.632Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/9hur1s1i7iptx64x?repo=crlprobe--att_80ed16_1 200 1.3ms token=- actor=api
+2026-10-03T15:51:09.640Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/crlprobe--att_80ed16_1 200 0.2ms token=- actor=api
+2026-10-03T15:51:09.643Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/9hur1s1i7iptx64x?repo=crlprobe--att_80ed16_1 200 0.3ms token=- actor=api
+2026-10-03T15:51:09.715Z GET /git/ngit/crlprobe--att_80ed16_1.git/info/refs?service=git-receive-pack 401 4.9ms token=9hur1s1i7iptx64x svc=receive-pack auth=token-revoked
+2026-10-03T15:51:09.816Z GET /git/ngit/crlprobe.git/info/refs?service=git-receive-pack 200 5.1ms token=bxi9n0p8bo3hm3oq scope=write svc=receive-pack
+2026-10-03T15:51:09.837Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 6.0ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:51:09.874Z POST /git/ngit/crlprobe.git/git-receive-pack 200 10.2ms token=bxi9n0p8bo3hm3oq scope=write svc=receive-pack body=213B
+2026-10-03T15:51:09.916Z POST /git/ngit/shop.git/git-receive-pack 200 16.8ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=7401B refs/heads/live:180709b..6d57186
+2026-10-03T15:51:09.957Z event #126 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 37ms)
+2026-10-03T15:51:09.990Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 3.2ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:51:10.040Z POST /git/ngit/shop.git/git-receive-pack 200 26.3ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=213B refs/heads/verified:180709b..6d57186
+2026-10-03T15:51:10.345Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 3.3ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:51:10.419Z event #127 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 376ms)
+2026-10-03T15:51:10.499Z POST /git/ngit/shop.git/git-receive-pack 200 61.7ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=7218B refs/heads/live:6d57186..e5ec693,refs/notes/evidence:1d58ee3..d28e97e
+2026-10-03T15:51:10.620Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop 200 0.4ms token=- actor=api
+2026-10-03T15:51:10.632Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop 200 0.2ms token=- actor=api
+2026-10-03T15:51:10.674Z event #128 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 163ms)
+2026-10-03T15:51:10.688Z forked ngit/shop -> ngit/shop--att_dae354_2 (default_branch_only=true, objects=115)
+2026-10-03T15:51:10.689Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop/fork 200 8.1ms token=- actor=api
+2026-10-03T15:51:10.714Z event #129 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 39ms)
+2026-10-03T15:51:10.722Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop 200 0.2ms token=- actor=api
+2026-10-03T15:51:10.753Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_dae354_2 200 0.2ms token=- actor=api
+2026-10-03T15:51:10.754Z forked ngit/shop -> ngit/shop--att_d80775_2 (default_branch_only=true, objects=115)
+2026-10-03T15:51:10.754Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop/fork 200 5.1ms token=- actor=api
+2026-10-03T15:51:10.776Z forked ngit/shop -> ngit/shop--att_b07670_3 (default_branch_only=true, objects=115)
+2026-10-03T15:51:10.776Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop/fork 200 4.5ms token=- actor=api
+2026-10-03T15:51:10.801Z token dfr5xvd3wigbmb12 issued for ngit/shop--att_dae354_2 scope=write ttl=900s
+2026-10-03T15:51:10.801Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.4ms token=- actor=api
+2026-10-03T15:51:10.801Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_d80775_2 200 0.1ms token=- actor=api
+2026-10-03T15:51:10.805Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_b07670_3 200 0.2ms token=- actor=api
+2026-10-03T15:51:10.817Z token zvwvxz6zbboyqe0l revoked (ngit/shop--att_dae354_2)
+2026-10-03T15:51:10.817Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/zvwvxz6zbboyqe0l?repo=shop--att_dae354_2 200 1.0ms token=- actor=api
+2026-10-03T15:51:10.818Z token 6tqkph8ehw3cvwnh issued for ngit/shop--att_d80775_2 scope=write ttl=900s
+2026-10-03T15:51:10.818Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.4ms token=- actor=api
+2026-10-03T15:51:10.825Z token 2hn6cbo5mzm7bb4p issued for ngit/shop--att_b07670_3 scope=write ttl=900s
+2026-10-03T15:51:10.825Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.3ms token=- actor=api
+2026-10-03T15:51:10.836Z token 7b567dq953x4mn52 revoked (ngit/shop--att_d80775_2)
+2026-10-03T15:51:10.836Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/7b567dq953x4mn52?repo=shop--att_d80775_2 200 0.9ms token=- actor=api
+2026-10-03T15:51:10.837Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_dae354_2/log?ref=live&limit=1 200 3.4ms token=- actor=api
+2026-10-03T15:51:10.843Z token 7ztk0tn7c52lti3l revoked (ngit/shop--att_b07670_3)
+2026-10-03T15:51:10.843Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/7ztk0tn7c52lti3l?repo=shop--att_b07670_3 200 2.1ms token=- actor=api
+2026-10-03T15:51:10.858Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_d80775_2/log?ref=live&limit=1 200 9.0ms token=- actor=api
+2026-10-03T15:51:10.893Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_b07670_3/log?ref=live&limit=1 200 3.8ms token=- actor=api
+2026-10-03T15:51:10.923Z GET /git/ngit/shop--att_dae354_2.git/info/refs?service=git-upload-pack 200 3.7ms token=dfr5xvd3wigbmb12 scope=write svc=upload-pack
+2026-10-03T15:51:10.927Z POST /git/ngit/shop--att_dae354_2.git/git-upload-pack 200 3.8ms token=dfr5xvd3wigbmb12 scope=write svc=upload-pack body=326B
+2026-10-03T15:51:10.999Z POST /git/ngit/shop--att_dae354_2.git/git-upload-pack 200 60.3ms token=dfr5xvd3wigbmb12 scope=write svc=upload-pack body=217B
+2026-10-03T15:51:10.999Z GET /git/ngit/shop--att_d80775_2.git/info/refs?service=git-upload-pack 200 5.5ms token=6tqkph8ehw3cvwnh scope=write svc=upload-pack
+2026-10-03T15:51:11.034Z POST /git/ngit/shop--att_d80775_2.git/git-upload-pack 200 29.8ms token=6tqkph8ehw3cvwnh scope=write svc=upload-pack body=326B
+2026-10-03T15:51:11.118Z POST /git/ngit/shop--att_d80775_2.git/git-upload-pack 200 81.9ms token=6tqkph8ehw3cvwnh scope=write svc=upload-pack body=217B
+2026-10-03T15:51:11.125Z GET /git/ngit/shop--att_b07670_3.git/info/refs?service=git-upload-pack 200 4.5ms token=2hn6cbo5mzm7bb4p scope=write svc=upload-pack
+2026-10-03T15:51:11.129Z POST /git/ngit/shop--att_b07670_3.git/git-upload-pack 200 4.0ms token=2hn6cbo5mzm7bb4p scope=write svc=upload-pack body=326B
+2026-10-03T15:51:11.163Z POST /git/ngit/shop--att_b07670_3.git/git-upload-pack 200 30.3ms token=2hn6cbo5mzm7bb4p scope=write svc=upload-pack body=217B
+2026-10-03T15:51:11.221Z GET /git/ngit/shop--att_dae354_2.git/info/refs?service=git-receive-pack 200 5.1ms token=dfr5xvd3wigbmb12 scope=write svc=receive-pack
+2026-10-03T15:51:11.292Z GET /git/ngit/shop--att_d80775_2.git/info/refs?service=git-receive-pack 200 16.4ms token=6tqkph8ehw3cvwnh scope=write svc=receive-pack
+2026-10-03T15:51:11.338Z POST /git/ngit/shop--att_dae354_2.git/git-receive-pack 200 72.5ms token=dfr5xvd3wigbmb12 scope=write svc=receive-pack body=1308B refs/heads/live:e5ec693..3201178
+2026-10-03T15:51:11.364Z GET /git/ngit/shop--att_b07670_3.git/info/refs?service=git-receive-pack 200 13.2ms token=2hn6cbo5mzm7bb4p scope=write svc=receive-pack
+2026-10-03T15:51:11.372Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_dae354_2 200 0.2ms token=- actor=api
+2026-10-03T15:51:11.382Z POST /git/ngit/shop--att_d80775_2.git/git-receive-pack 200 61.5ms token=6tqkph8ehw3cvwnh scope=write svc=receive-pack body=1406B refs/heads/live:e5ec693..741e973
+2026-10-03T15:51:11.382Z event #133 cf.artifacts.repo.pushed ngit/shop--att_dae354_2 -> http://127.0.0.1:8788/events delivered (attempt 1, 43ms)
+2026-10-03T15:51:11.405Z token tbwdgvk2hk1rxe6q issued for ngit/shop--att_dae354_2 scope=read ttl=600s
+2026-10-03T15:51:11.405Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.5ms token=- actor=api
+2026-10-03T15:51:11.406Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_dae354_2 200 0.2ms token=- actor=api
+2026-10-03T15:51:11.429Z GET /git/ngit/shop--att_dae354_2.git/info/refs?service=git-upload-pack 200 6.1ms token=tbwdgvk2hk1rxe6q scope=read svc=upload-pack
+2026-10-03T15:51:11.468Z event #134 cf.artifacts.repo.pushed ngit/shop--att_d80775_2 -> http://127.0.0.1:8788/events delivered (attempt 1, 85ms)
+2026-10-03T15:51:11.567Z token 2d1kn01v1rgvmymh issued for ngit/shop--att_dae354_2 scope=read ttl=600s
+2026-10-03T15:51:11.568Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 2.6ms token=- actor=api
+2026-10-03T15:51:11.569Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_d80775_2 200 0.2ms token=- actor=api
+2026-10-03T15:51:11.626Z GET /git/ngit/shop--att_dae354_2.git/info/refs?service=git-upload-pack 200 4.7ms token=2d1kn01v1rgvmymh scope=read svc=upload-pack
+2026-10-03T15:51:11.630Z POST /git/ngit/shop--att_b07670_3.git/git-receive-pack 200 52.2ms token=2hn6cbo5mzm7bb4p scope=write svc=receive-pack body=1429B refs/heads/live:e5ec693..f6985df
+2026-10-03T15:51:11.635Z token sfbtpre7jf43rdc2 issued for ngit/shop--att_d80775_2 scope=read ttl=600s
+2026-10-03T15:51:11.635Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 1.7ms token=- actor=api
+2026-10-03T15:51:11.684Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_b07670_3 200 0.3ms token=- actor=api
+2026-10-03T15:51:11.795Z event #135 cf.artifacts.repo.pushed ngit/shop--att_b07670_3 -> http://127.0.0.1:8788/events delivered (attempt 1, 163ms)
+2026-10-03T15:51:11.805Z token pjhbv02mmi9fdcyl issued for ngit/shop--att_b07670_3 scope=read ttl=600s
+2026-10-03T15:51:11.805Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.6ms token=- actor=api
+2026-10-03T15:51:11.805Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_b07670_3 200 0.2ms token=- actor=api
+2026-10-03T15:51:11.806Z GET /git/ngit/shop--att_d80775_2.git/info/refs?service=git-upload-pack 200 10.1ms token=sfbtpre7jf43rdc2 scope=read svc=upload-pack
+2026-10-03T15:51:11.813Z POST /git/ngit/shop--att_dae354_2.git/git-upload-pack 200 131.3ms token=2d1kn01v1rgvmymh scope=read svc=upload-pack body=158B
+2026-10-03T15:51:11.836Z GET /git/ngit/shop--att_b07670_3.git/info/refs?service=git-upload-pack 200 4.6ms token=pjhbv02mmi9fdcyl scope=read svc=upload-pack
+2026-10-03T15:51:11.843Z POST /git/ngit/shop--att_d80775_2.git/git-upload-pack 200 20.0ms token=sfbtpre7jf43rdc2 scope=read svc=upload-pack body=158B
+2026-10-03T15:51:12.021Z token qdsjvaom6yohx7a3 issued for ngit/shop--att_b07670_3 scope=read ttl=600s
+2026-10-03T15:51:12.021Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 1.3ms token=- actor=api
+2026-10-03T15:51:12.028Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_dae354_2 200 0.2ms token=- actor=api
+2026-10-03T15:51:12.037Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_d80775_2 200 0.2ms token=- actor=api
+2026-10-03T15:51:12.137Z GET /git/ngit/shop--att_b07670_3.git/info/refs?service=git-upload-pack 200 3.5ms token=qdsjvaom6yohx7a3 scope=read svc=upload-pack
+2026-10-03T15:51:12.143Z token 2d1kn01v1rgvmymh revoked (ngit/shop--att_dae354_2)
+2026-10-03T15:51:12.143Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/2d1kn01v1rgvmymh?repo=shop--att_dae354_2 200 3.5ms token=- actor=api
+2026-10-03T15:51:12.154Z token sfbtpre7jf43rdc2 revoked (ngit/shop--att_d80775_2)
+2026-10-03T15:51:12.155Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/sfbtpre7jf43rdc2?repo=shop--att_d80775_2 200 3.3ms token=- actor=api
+2026-10-03T15:51:12.240Z POST /git/ngit/shop--att_b07670_3.git/git-upload-pack 200 33.5ms token=qdsjvaom6yohx7a3 scope=read svc=upload-pack body=158B
+2026-10-03T15:51:12.511Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_b07670_3 200 0.4ms token=- actor=api
+2026-10-03T15:51:12.677Z token qdsjvaom6yohx7a3 revoked (ngit/shop--att_b07670_3)
+2026-10-03T15:51:12.677Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/qdsjvaom6yohx7a3?repo=shop--att_b07670_3 200 2.7ms token=- actor=api
+2026-10-03T15:51:12.793Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_dae354_2 200 0.3ms token=- actor=api
+2026-10-03T15:51:13.008Z token dfr5xvd3wigbmb12 revoked (ngit/shop--att_dae354_2)
+2026-10-03T15:51:13.008Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/dfr5xvd3wigbmb12?repo=shop--att_dae354_2 200 1.1ms token=- actor=api
+2026-10-03T15:51:13.043Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_d80775_2 200 2.9ms token=- actor=api
+2026-10-03T15:51:13.082Z token 6tqkph8ehw3cvwnh revoked (ngit/shop--att_d80775_2)
+2026-10-03T15:51:13.083Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/6tqkph8ehw3cvwnh?repo=shop--att_d80775_2 200 1.1ms token=- actor=api
+2026-10-03T15:51:13.307Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 7.2ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:51:13.430Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop--att_b07670_3 200 0.3ms token=- actor=api
+2026-10-03T15:51:13.507Z POST /git/ngit/shop.git/git-receive-pack 200 69.4ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=5958B refs/heads/live:e5ec693..9ac739e,refs/notes/evidence:d28e97e..391c8df
+2026-10-03T15:51:13.530Z token 2hn6cbo5mzm7bb4p revoked (ngit/shop--att_b07670_3)
+2026-10-03T15:51:13.530Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/2hn6cbo5mzm7bb4p?repo=shop--att_b07670_3 200 1.0ms token=- actor=api
+2026-10-03T15:51:13.570Z event #136 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 58ms)
+2026-10-03T15:51:13.676Z event #137 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 106ms)
+2026-10-03T15:51:13.882Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 8.5ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:51:14.095Z POST /git/ngit/shop.git/git-receive-pack 200 95.2ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=12723B refs/heads/live:9ac739e..a03987c,refs/notes/evidence:391c8df..be6e43c
+2026-10-03T15:51:14.309Z GET /git/ngit/shop.git/info/refs?service=git-receive-pack 200 4.6ms token=049w2zeqek86dq49 scope=write svc=receive-pack
+2026-10-03T15:51:14.360Z event #138 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 262ms)
+2026-10-03T15:51:14.398Z POST /git/ngit/shop.git/git-receive-pack 200 44.6ms token=049w2zeqek86dq49 scope=write svc=receive-pack body=213B refs/heads/verified:6d57186..a03987c
+2026-10-03T15:51:14.398Z event #139 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 38ms)
+2026-10-03T15:51:14.466Z event #140 cf.artifacts.repo.pushed ngit/shop -> http://127.0.0.1:8788/events delivered (attempt 1, 65ms)
+2026-10-03T15:51:19.403Z created ngit/rcptprobe (default_branch=live, read_only=false)
+2026-10-03T15:51:19.403Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos 200 9.5ms token=- actor=api
+2026-10-03T15:51:19.407Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/rcptprobe 200 0.3ms token=- actor=api
+2026-10-03T15:51:19.411Z token o9uzxypxiwk1bc6b revoked (ngit/rcptprobe)
+2026-10-03T15:51:19.411Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/o9uzxypxiwk1bc6b?repo=rcptprobe 200 1.4ms token=- actor=api
+2026-10-03T15:51:19.421Z created ngit/rcptprobe--oracle (default_branch=main, read_only=false)
+2026-10-03T15:51:19.421Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos 200 7.1ms token=- actor=api
+2026-10-03T15:51:19.423Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/rcptprobe--oracle 200 0.2ms token=- actor=api
+2026-10-03T15:51:19.426Z token 4l0p6lalbw2zc8hu revoked (ngit/rcptprobe--oracle)
+2026-10-03T15:51:19.427Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/4l0p6lalbw2zc8hu?repo=rcptprobe--oracle 200 1.1ms token=- actor=api
+2026-10-03T15:51:19.432Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/rcptprobe 200 0.2ms token=- actor=api
+2026-10-03T15:51:19.435Z token 8qdi5iak2n023y2h issued for ngit/rcptprobe scope=write ttl=3600s
+2026-10-03T15:51:19.435Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.4ms token=- actor=api
+2026-10-03T15:51:19.441Z GET /git/ngit/rcptprobe.git/info/refs?service=git-receive-pack 200 3.3ms token=8qdi5iak2n023y2h scope=write svc=receive-pack
+2026-10-03T15:51:19.463Z POST /git/ngit/rcptprobe.git/git-receive-pack 200 18.9ms token=8qdi5iak2n023y2h scope=write svc=receive-pack body=649B refs/heads/live:0000000..77790c9
+2026-10-03T15:51:19.467Z GET /git/ngit/rcptprobe.git/info/refs?service=git-receive-pack 200 3.3ms token=8qdi5iak2n023y2h scope=write svc=receive-pack
+2026-10-03T15:51:19.481Z event #143 cf.artifacts.repo.pushed ngit/rcptprobe -> http://127.0.0.1:8788/events delivered (attempt 1, 13ms)
+2026-10-03T15:51:19.484Z POST /git/ngit/rcptprobe.git/git-receive-pack 200 12.9ms token=8qdi5iak2n023y2h scope=write svc=receive-pack body=213B refs/heads/verified:0000000..77790c9
+2026-10-03T15:51:19.486Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/rcptprobe--oracle 200 0.2ms token=- actor=api
+2026-10-03T15:51:19.488Z token gx7qshzn5vjz4bpf issued for ngit/rcptprobe--oracle scope=write ttl=3600s
+2026-10-03T15:51:19.488Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.3ms token=- actor=api
+2026-10-03T15:51:19.495Z event #144 cf.artifacts.repo.pushed ngit/rcptprobe -> http://127.0.0.1:8788/events delivered (attempt 1, 9ms)
+2026-10-03T15:51:19.497Z GET /git/ngit/rcptprobe--oracle.git/info/refs?service=git-receive-pack 200 3.8ms token=gx7qshzn5vjz4bpf scope=write svc=receive-pack
+2026-10-03T15:51:19.514Z POST /git/ngit/rcptprobe--oracle.git/git-receive-pack 200 12.8ms token=gx7qshzn5vjz4bpf scope=write svc=receive-pack body=497B refs/heads/main:0000000..31e87f3
+2026-10-03T15:51:19.527Z event #145 cf.artifacts.repo.pushed ngit/rcptprobe--oracle -> http://127.0.0.1:8788/events delivered (attempt 1, 10ms)
+2026-10-03T15:51:19.546Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/rcptprobe 200 0.2ms token=- actor=api
+2026-10-03T15:51:19.553Z forked ngit/rcptprobe -> ngit/rcptprobe--att_65513a_1 (default_branch_only=true, objects=6)
+2026-10-03T15:51:19.553Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/rcptprobe/fork 200 4.8ms token=- actor=api
+2026-10-03T15:51:19.555Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/rcptprobe--att_65513a_1 200 0.2ms token=- actor=api
+2026-10-03T15:51:19.558Z token gmkj1w071ddr3v6x issued for ngit/rcptprobe--att_65513a_1 scope=write ttl=900s
+2026-10-03T15:51:19.558Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.4ms token=- actor=api
+2026-10-03T15:51:19.560Z token g7s0933odx1y1cf9 revoked (ngit/rcptprobe--att_65513a_1)
+2026-10-03T15:51:19.561Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/g7s0933odx1y1cf9?repo=rcptprobe--att_65513a_1 200 0.9ms token=- actor=api
+2026-10-03T15:51:19.565Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/rcptprobe--att_65513a_1/log?ref=live&limit=1 200 3.1ms token=- actor=api
+2026-10-03T15:51:19.581Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/rcptprobe--att_65513a_1 200 0.2ms token=- actor=api
+2026-10-03T15:51:19.583Z token sxj7j4d8lj919mj9 issued for ngit/rcptprobe--att_65513a_1 scope=read ttl=600s
+2026-10-03T15:51:19.584Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.3ms token=- actor=api
+2026-10-03T15:51:19.588Z GET /git/ngit/rcptprobe--att_65513a_1.git/info/refs?service=git-upload-pack 200 2.7ms token=sxj7j4d8lj919mj9 scope=read svc=upload-pack
+2026-10-03T15:51:19.847Z GET /git/ngit/rcptprobe--att_65513a_1.git/info/refs?service=git-upload-pack 200 4.5ms token=sxj7j4d8lj919mj9 scope=read svc=upload-pack
+2026-10-03T15:51:20.362Z GET /git/ngit/rcptprobe--att_65513a_1.git/info/refs?service=git-upload-pack 200 9.0ms token=sxj7j4d8lj919mj9 scope=read svc=upload-pack
+2026-10-03T15:51:20.404Z GET /git/ngit/rcptprobe--att_65513a_1.git/info/refs?service=git-upload-pack 200 3.0ms token=gmkj1w071ddr3v6x scope=write svc=upload-pack
+2026-10-03T15:51:20.407Z POST /git/ngit/rcptprobe--att_65513a_1.git/git-upload-pack 200 3.0ms token=gmkj1w071ddr3v6x scope=write svc=upload-pack body=352B
+2026-10-03T15:51:20.418Z POST /git/ngit/rcptprobe--att_65513a_1.git/git-upload-pack 200 9.6ms token=gmkj1w071ddr3v6x scope=write svc=upload-pack body=217B
+2026-10-03T15:51:20.457Z GET /git/ngit/rcptprobe--att_65513a_1.git/info/refs?service=git-receive-pack 200 7.8ms token=gmkj1w071ddr3v6x scope=write svc=receive-pack
+2026-10-03T15:51:20.483Z POST /git/ngit/rcptprobe--att_65513a_1.git/git-receive-pack 200 19.4ms token=gmkj1w071ddr3v6x scope=write svc=receive-pack body=962B refs/heads/live:77790c9..0189722
+2026-10-03T15:51:20.505Z event #147 cf.artifacts.repo.pushed ngit/rcptprobe--att_65513a_1 -> http://127.0.0.1:8788/events delivered (attempt 1, 20ms)
+2026-10-03T15:51:20.517Z GET /git/ngit/rcptprobe--att_65513a_1.git/info/refs?service=git-upload-pack 200 3.9ms token=sxj7j4d8lj919mj9 scope=read svc=upload-pack
+2026-10-03T15:51:20.532Z POST /git/ngit/rcptprobe--att_65513a_1.git/git-upload-pack 200 7.4ms token=sxj7j4d8lj919mj9 scope=read svc=upload-pack body=158B
+2026-10-03T15:51:20.544Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/rcptprobe--att_65513a_1 200 0.2ms token=- actor=api
+2026-10-03T15:51:20.547Z token sxj7j4d8lj919mj9 revoked (ngit/rcptprobe--att_65513a_1)
+2026-10-03T15:51:20.547Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/sxj7j4d8lj919mj9?repo=rcptprobe--att_65513a_1 200 1.0ms token=- actor=api
+2026-10-03T15:51:20.554Z GET /git/ngit/rcptprobe--oracle.git/info/refs?service=git-upload-pack 200 2.9ms token=gx7qshzn5vjz4bpf scope=write svc=upload-pack
+2026-10-03T15:51:20.893Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/rcptprobe--att_65513a_1 200 0.4ms token=- actor=api
+2026-10-03T15:51:20.896Z token gmkj1w071ddr3v6x revoked (ngit/rcptprobe--att_65513a_1)
+2026-10-03T15:51:20.897Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/gmkj1w071ddr3v6x?repo=rcptprobe--att_65513a_1 200 1.1ms token=- actor=api
+2026-10-03T15:51:20.930Z GET /git/ngit/rcptprobe.git/info/refs?service=git-receive-pack 200 2.9ms token=8qdi5iak2n023y2h scope=write svc=receive-pack
+2026-10-03T15:51:20.950Z POST /git/ngit/rcptprobe.git/git-receive-pack 200 15.6ms token=8qdi5iak2n023y2h scope=write svc=receive-pack body=3725B refs/heads/live:77790c9..50a48ba,refs/notes/evidence:0000000..a80c104
+2026-10-03T15:51:20.967Z event #148 cf.artifacts.repo.pushed ngit/rcptprobe -> http://127.0.0.1:8788/events delivered (attempt 1, 15ms)
+2026-10-03T15:51:20.974Z event #149 cf.artifacts.repo.pushed ngit/rcptprobe -> http://127.0.0.1:8788/events delivered (attempt 1, 6ms)
+2026-10-03T15:51:21.352Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop 200 0.3ms token=- actor=api
+2026-10-03T15:51:21.357Z token jyha8n34w5fywlfs issued for ngit/shop scope=read ttl=600s
+2026-10-03T15:51:21.357Z POST /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens 200 0.5ms token=- actor=api
+2026-10-03T15:51:21.390Z GET /git/ngit/shop.git/info/refs?service=git-upload-pack 200 6.4ms token=jyha8n34w5fywlfs scope=read svc=upload-pack
+2026-10-03T15:51:21.393Z POST /git/ngit/shop.git/git-upload-pack 200 3.1ms token=jyha8n34w5fywlfs scope=read svc=upload-pack body=175B
+2026-10-03T15:51:21.440Z POST /git/ngit/shop.git/git-upload-pack 200 45.5ms token=jyha8n34w5fywlfs scope=read svc=upload-pack body=267B
+2026-10-03T15:51:21.469Z GET /git/ngit/shop.git/info/refs?service=git-upload-pack 200 5.9ms token=jyha8n34w5fywlfs scope=read svc=upload-pack
+2026-10-03T15:51:21.473Z POST /git/ngit/shop.git/git-upload-pack 200 3.0ms token=jyha8n34w5fywlfs scope=read svc=upload-pack body=182B
+2026-10-03T15:51:21.477Z POST /git/ngit/shop.git/git-upload-pack 200 4.0ms token=jyha8n34w5fywlfs scope=read svc=upload-pack body=223B
+2026-10-03T15:51:21.517Z POST /git/ngit/shop.git/git-upload-pack 200 39.6ms token=jyha8n34w5fywlfs scope=read svc=upload-pack body=232B
+2026-10-03T15:51:21.534Z GET /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/repos/shop 200 0.2ms token=- actor=api
+2026-10-03T15:51:21.546Z token jyha8n34w5fywlfs revoked (ngit/shop)
+2026-10-03T15:51:21.550Z DELETE /client/v4/accounts/0123456789abcdef0123456789abcdef/artifacts/namespaces/ngit/tokens/jyha8n34w5fywlfs?repo=shop 200 5.5ms token=- actor=api
+2026-10-03T15:51:22.970Z GET /git/ngit/rcptprobe.git/info/refs?service=git-receive-pack 200 3.3ms token=8qdi5iak2n023y2h scope=write svc=receive-pack
+2026-10-03T15:51:22.984Z POST /git/ngit/rcptprobe.git/git-receive-pack 200 11.5ms token=8qdi5iak2n023y2h scope=write svc=receive-pack body=213B refs/heads/verified:77790c9..50a48ba
+2026-10-03T15:51:23.003Z event #150 cf.artifacts.repo.pushed ngit/rcptprobe -> http://127.0.0.1:8788/events delivered (attempt 1, 17ms)
+2026-10-03T15:51:31.200Z received SIGTERM
+2026-10-03T15:51:31.201Z shutting down
+2026-10-03T15:51:31.202Z stopped

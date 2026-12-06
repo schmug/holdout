@@ -1,0 +1,24 @@
+{
+	"name": "holdout-artifacts-probe",
+	"license": "MIT",
+	"private": true,
+	"type": "module",
+	"description": "Measures real Cloudflare Artifacts behaviour for Holdout (forks, notes, push CAS, tokens, read API, control plane). Runs locally with cf dev; never deploys.",
+	"scripts": {
+		"probe": "./run-probe.sh",
+		"probe:emulator": "./run-probe.sh --emulator",
+		"plan": "node probe.mjs --plan-only",
+		"dev": "cf dev",
+		"typecheck": "cf workers types && tsc",
+		"lint": "shellcheck run-probe.sh && node --check probe.mjs"
+	},
+	"devDependencies": {
+		"@cloudflare/vite-plugin": "2.0.0-beta.sha-52b0dc0e9",
+		"cf": "1.0.0-beta.10",
+		"typescript": "7.0.2",
+		"vite": "8.3.2"
+	},
+	"engines": {
+		"node": ">=22.18"
+	}
+}

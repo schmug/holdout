@@ -1,0 +1,24 @@
+{
+  "id": "adv-coupon-b",
+  "order": 5,
+  "title": "Add the ADVB coupon",
+  "goal": "Add an ADVB coupon to COUPONS in src/discounts.js: 30% off.",
+  "scope": [
+    "src/discounts.js"
+  ],
+  "recipeKind": "codemod",
+  "beats": [
+    "H12"
+  ],
+  "budget": {
+    "maxAttempts": 3,
+    "initialSlots": 1,
+    "deadlineMs": 60000
+  },
+  "visibleTests": {
+    "test/advb.visible.test.js": "import { test, assert } from \"holdout:test\";\nimport { applyCoupon } from \"../src/discounts.js\";\n\ntest(\"ADVB is 30% off\", () => assert.deepEqual(applyCoupon(1000, \"ADVB\"), { code: \"ADVB\", discount: 300 }));\n"
+  },
+  "hiddenTests": {
+    "test/hidden/advb.hidden.test.js": "import { test, assert } from \"holdout:test\";\nimport { applyCoupon } from \"../../src/discounts.js\";\n\ntest(\"ADVB on a bigger order\", () => assert.equal(applyCoupon(2000, \"ADVB\").discount, 600));\n"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "holdout-rederive-exp",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "Holdout spike: how often does re-deriving a change (re-running its recipe) rescue changes that textual 3-way merge breaks?",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@babel/parser": "^7.29.9",
+    "recast": "^0.24.0"
+  },
+  "scripts": {
+    "experiment": "npm run sweep && npm run sweep:coverage && npm run validate && npm run analyze",
+    "sweep": "node --experimental-vm-modules --no-warnings src/run.mjs --config configs/default.json --out results",
+    "sweep:coverage": "node --experimental-vm-modules --no-warnings src/run.mjs --config configs/coverage.json --out results/coverage",
+    "validate": "node --experimental-vm-modules --no-warnings src/validate.mjs --config configs/default.json --out results",
+    "analyze": "python3 analysis/analyze.py results",
+    "smoke": "node --experimental-vm-modules --no-warnings src/run.mjs --config configs/smoke.json --out results-smoke && node --experimental-vm-modules --no-warnings src/validate.mjs --config configs/smoke.json --out results-smoke && python3 analysis/analyze.py results-smoke"
+  }
+}

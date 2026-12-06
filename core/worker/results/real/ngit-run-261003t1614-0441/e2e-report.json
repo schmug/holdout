@@ -1,0 +1,53 @@
+{
+  "startedAt": "2026-10-03T16:14:32.030Z",
+  "project": "ngit-run-261003t1614-0441-shop",
+  "events": "receipts",
+  "external": true,
+  "checks": [
+    {
+      "name": "e2e completed without errors",
+      "pass": false,
+      "evidence": "POST /intents -> 500: GET https://<account-id>.artifacts.cloudflare.net/git/default/ngit-run-261003t1614-0441-shop--oracle.git/info/refs?service=git-upload-pack failed: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing git:info-refs"
+    },
+    {
+      "name": "no token values in any log, transcript or event",
+      "pass": true,
+      "evidence": "1 files + transcript + report + 515 events scanned"
+    }
+  ],
+  "beats": [
+    {
+      "beat": "B1+B6",
+      "intents": [
+        "int-loyalty",
+        "int-splitprop"
+      ],
+      "settled": false,
+      "ms": 241430,
+      "states": [
+        "int-loyalty=open(r13)",
+        "int-splitprop=open(r15)"
+      ],
+      "lag": {
+        "commits": 0,
+        "ms": 0
+      }
+    }
+  ],
+  "health": {
+    "ok": true,
+    "version": "ngit-worker/0.1.0",
+    "harness": "ngit-harness/0.2.0",
+    "mode": "real",
+    "namespace": "default",
+    "repoPrefix": "ngit-run-261003t1614-0441-",
+    "pushPollMs": 15000,
+    "queue": false
+  },
+  "finishedAt": "2026-10-03T16:18:58.139Z",
+  "durationMs": 266109,
+  "summary": {
+    "passed": 1,
+    "total": 2
+  }
+}

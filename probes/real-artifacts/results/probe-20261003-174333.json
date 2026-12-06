@@ -1,0 +1,1669 @@
+{
+  "label": "REAL Cloudflare Artifacts (through cf dev with a remote ARTIFACTS binding)",
+  "mode": "remote",
+  "probeVersion": "1.0.0",
+  "runId": "probe-20261003174321-a460",
+  "startedAt": "2026-10-03T17:43:33.972Z",
+  "finishedAt": "2026-10-03T17:47:16.504Z",
+  "environment": {
+    "node": "22.22.3",
+    "git": "2.54.0",
+    "os": "Darwin 25.6.0 arm64",
+    "accountId": "<account-id>",
+    "namespace": "default",
+    "worker": "http://127.0.0.1:8789",
+    "gitOrigin": "https://<account-id>.artifacts.cloudflare.net",
+    "options": {
+      "bigMb": 8,
+      "raceRounds": 2,
+      "samples": 3,
+      "forkSamples": 1,
+      "maxOps": 400,
+      "skip": []
+    },
+    "colo": "RDU",
+    "clockSkewMsEstimate": -66
+  },
+  "plan": {
+    "rows": [
+      {
+        "section": "setup",
+        "what": "list, 4 creates, 4 seed pushes",
+        "expected": 13,
+        "worst": 15
+      },
+      {
+        "section": "notes",
+        "what": "push notes, ls-remote, read token, clone + fetch notes, binding log/readFile",
+        "expected": 18,
+        "worst": 18
+      },
+      {
+        "section": "forks",
+        "what": "5 forks (2 concurrent), readiness polls, ls-remote, 3 clones, deletes",
+        "expected": 59,
+        "worst": 212
+      },
+      {
+        "section": "push",
+        "what": "2 clones, 2 race rounds, raw CAS + atomic, stale/lease/atomic CLI, protocol, delete",
+        "expected": 74,
+        "worst": 78
+      },
+      {
+        "section": "tokens",
+        "what": "read token, unauthenticated, TTL, revocation latency, revoke-after-mint, expiry",
+        "expected": 39,
+        "worst": 159
+      },
+      {
+        "section": "read",
+        "what": "baselines + 24 benchmark calls + walk depth 8 + 4 edge cases",
+        "expected": 46,
+        "worst": 46
+      },
+      {
+        "section": "control",
+        "what": "20 sequential creates, 20 deletes, checks",
+        "expected": 43,
+        "worst": 43
+      },
+      {
+        "section": "cleanup",
+        "what": "revoke remaining tokens, delete remaining repos, verify by listing",
+        "expected": 14,
+        "worst": 40
+      }
+    ],
+    "expected": 306,
+    "worst": 611,
+    "cap": 400
+  },
+  "ops": {
+    "total": 306,
+    "byKind": {
+      "binding": 167,
+      "git": 119,
+      "raw": 20
+    },
+    "bySection": {
+      "setup": 13,
+      "notes": 18,
+      "forks": 61,
+      "push": 73,
+      "tokens": 39,
+      "read": 46,
+      "control": 43,
+      "cleanup": 13
+    }
+  },
+  "sections": {
+    "setup": {
+      "list": {
+        "shape": [
+          "cursor",
+          "repos",
+          "total"
+        ],
+        "total": 15,
+        "clientMs": 8041,
+        "workerMs": 8032
+      },
+      "preexistingProbeRepos": 0,
+      "creates": [
+        {
+          "repo": "probe-20261003174321-a460-small",
+          "clientMs": 1783,
+          "workerMs": 1767,
+          "defaultBranch": "main",
+          "resultKeys": [
+            "defaultBranch",
+            "description",
+            "id",
+            "name",
+            "remote",
+            "token"
+          ]
+        },
+        {
+          "repo": "probe-20261003174321-a460-big",
+          "clientMs": 1495,
+          "workerMs": 1486,
+          "defaultBranch": "main",
+          "resultKeys": [
+            "defaultBranch",
+            "description",
+            "id",
+            "name",
+            "remote",
+            "token"
+          ]
+        },
+        {
+          "repo": "probe-20261003174321-a460-push",
+          "clientMs": 1525,
+          "workerMs": 1516,
+          "defaultBranch": "main",
+          "resultKeys": [
+            "defaultBranch",
+            "description",
+            "id",
+            "name",
+            "remote",
+            "token"
+          ]
+        },
+        {
+          "repo": "probe-20261003174321-a460-hist",
+          "clientMs": 1981,
+          "workerMs": 1974,
+          "defaultBranch": "main",
+          "resultKeys": [
+            "defaultBranch",
+            "description",
+            "id",
+            "name",
+            "remote",
+            "token"
+          ]
+        }
+      ],
+      "createResultKeys": [
+        "defaultBranch",
+        "description",
+        "id",
+        "name",
+        "remote",
+        "token"
+      ],
+      "remoteExample": "https://<account-id>.artifacts.cloudflare.net/git/default/<repo>.git",
+      "smallSeedPush": {
+        "ok": true,
+        "exitCode": 0,
+        "ms": 484,
+        "porcelain": [
+          {
+            "flag": "*",
+            "spec": "refs/heads/main:refs/heads/main",
+            "summary": "[new branch]",
+            "reason": null
+          },
+          {
+            "flag": "*",
+            "spec": "refs/heads/side:refs/heads/side",
+            "summary": "[new branch]",
+            "reason": null
+          },
+          {
+            "flag": "*",
+            "spec": "refs/tags/v1:refs/tags/v1",
+            "summary": "[new tag]",
+            "reason": null
+          },
+          {
+            "flag": "*",
+            "spec": "refs/tags/v1-annotated:refs/tags/v1-annotated",
+            "summary": "[new tag]",
+            "reason": null
+          },
+          {
+            "flag": "*",
+            "spec": "refs/meta/probe:refs/meta/probe",
+            "summary": "[new reference]",
+            "reason": null
+          }
+        ],
+        "rejectedBy": null,
+        "remoteMessages": [],
+        "stderrFirstLine": null
+      },
+      "customRefAccepted": true,
+      "bigPush": {
+        "ok": true,
+        "exitCode": 0,
+        "ms": 2137,
+        "porcelain": [
+          {
+            "flag": "*",
+            "spec": "refs/heads/main:refs/heads/main",
+            "summary": "[new branch]",
+            "reason": null
+          }
+        ],
+        "rejectedBy": null,
+        "remoteMessages": [],
+        "stderrFirstLine": null,
+        "bytes": 8388608,
+        "localObjectsKiB": 8220,
+        "throughputMBps": 3.93
+      },
+      "pushSeed": {
+        "ok": true,
+        "exitCode": 0,
+        "ms": 482,
+        "porcelain": [
+          {
+            "flag": "*",
+            "spec": "refs/heads/main:refs/heads/main",
+            "summary": "[new branch]",
+            "reason": null
+          }
+        ],
+        "rejectedBy": null,
+        "remoteMessages": [],
+        "stderrFirstLine": null
+      },
+      "historyBuildMs": 32,
+      "historyPush": {
+        "ok": true,
+        "exitCode": 0,
+        "ms": 930,
+        "porcelain": [
+          {
+            "flag": "*",
+            "spec": "refs/heads/main:refs/heads/main",
+            "summary": "[new branch]",
+            "reason": null
+          }
+        ],
+        "rejectedBy": null,
+        "remoteMessages": [],
+        "stderrFirstLine": null
+      },
+      "status": "ok",
+      "wallMs": 19364
+    },
+    "notes": {
+      "push": {
+        "ok": true,
+        "exitCode": 0,
+        "ms": 270,
+        "porcelain": [
+          {
+            "flag": "*",
+            "spec": "refs/notes/evidence:refs/notes/evidence",
+            "summary": "[new reference]",
+            "reason": null
+          }
+        ],
+        "rejectedBy": null,
+        "remoteMessages": [],
+        "stderrFirstLine": null
+      },
+      "pushAccepted": true,
+      "lsRemote": {
+        "ok": true,
+        "ms": 211,
+        "refs": [
+          "refs/heads/main",
+          "refs/heads/side",
+          "refs/meta/probe",
+          "refs/notes/evidence",
+          "refs/tags/v1",
+          "refs/tags/v1-annotated"
+        ],
+        "head": "refs/heads/main",
+        "error": null
+      },
+      "advertised": true,
+      "readTokenMint": {
+        "ok": true,
+        "clientMs": 661,
+        "resultKeys": [
+          "expiresAt",
+          "id",
+          "plaintext",
+          "scope"
+        ]
+      },
+      "cloneWithReadToken": {
+        "ok": true,
+        "ms": 391,
+        "error": null
+      },
+      "fetchBack": {
+        "ok": true,
+        "ms": 341,
+        "error": null,
+        "contentMatches": true
+      },
+      "revokeReadToken": {
+        "status": 200,
+        "revoked": true,
+        "returned": true,
+        "by": "id",
+        "clientMs": 489,
+        "workerMs": 103,
+        "error": null,
+        "attempts": 1
+      },
+      "bindingLog": {
+        "status": 200,
+        "count": 0,
+        "firstMatches": false,
+        "workerMs": 98,
+        "error": null
+      },
+      "bindingReadFile": {
+        "status": 404,
+        "matches": false,
+        "workerMs": 85,
+        "error": "No file at 32eb270830a16768a10333cedc0d7d621485621d on refs/notes/evidence."
+      },
+      "status": "ok",
+      "wallMs": 3369
+    },
+    "forks": {
+      "sourceRefs": {
+        "small": [
+          "refs/heads/main",
+          "refs/heads/side",
+          "refs/meta/probe",
+          "refs/notes/evidence",
+          "refs/tags/v1",
+          "refs/tags/v1-annotated"
+        ],
+        "big": [
+          "refs/heads/main"
+        ]
+      },
+      "forks": [
+        {
+          "fork": "probe-20261003174321-a460-sf-dbo1",
+          "source": "small",
+          "defaultBranchOnly": true,
+          "concurrent": false,
+          "forkCall": {
+            "status": 201,
+            "clientMs": 2139,
+            "workerMs": 1988,
+            "getMs": 144
+          },
+          "resultKeys": [
+            "defaultBranch",
+            "description",
+            "id",
+            "name",
+            "remote",
+            "token"
+          ],
+          "resultExtras": {},
+          "ready": {
+            "polls": 1,
+            "codes": [],
+            "ok": true,
+            "msAfterForkReturned": 458
+          },
+          "dataPlane": {
+            "polls": 1,
+            "errors": [],
+            "ok": true,
+            "msAfterForkReturned": 815,
+            "lsRemoteMs": 357,
+            "head": "refs/heads/main"
+          },
+          "refs": {
+            "carried": [
+              "refs/heads/main",
+              "refs/heads/side",
+              "refs/meta/probe",
+              "refs/notes/evidence",
+              "refs/tags/v1",
+              "refs/tags/v1-annotated"
+            ],
+            "differentOid": [],
+            "missing": [],
+            "extra": []
+          },
+          "headMatches": true,
+          "notesCarried": true,
+          "clone": {
+            "ok": true,
+            "ms": 366,
+            "attempts": 1,
+            "msAfterForkReturned": 1182,
+            "error": null,
+            "failedAttempts": [],
+            "headCommitMatches": true
+          },
+          "notesReadableInFork": true,
+          "info": {
+            "source": "artifacts:default/probe-20261003174321-a460-small",
+            "defaultBranch": "main",
+            "readOnly": false,
+            "keys": [
+              "createdAt",
+              "defaultBranch",
+              "description",
+              "id",
+              "lastPushAt",
+              "name",
+              "readOnly",
+              "remote",
+              "source",
+              "updatedAt"
+            ],
+            "undocumented": {}
+          },
+          "delete": {
+            "ok": true,
+            "deleted": true,
+            "status": 200,
+            "clientMs": 1857,
+            "workerMs": 1851,
+            "attempts": 1
+          }
+        },
+        {
+          "fork": "probe-20261003174321-a460-sf-all1",
+          "source": "small",
+          "defaultBranchOnly": false,
+          "concurrent": false,
+          "forkCall": {
+            "status": 201,
+            "clientMs": 2952,
+            "workerMs": 2265,
+            "getMs": 680
+          },
+          "resultKeys": [
+            "defaultBranch",
+            "description",
+            "id",
+            "name",
+            "remote",
+            "token"
+          ],
+          "resultExtras": {},
+          "ready": {
+            "polls": 1,
+            "codes": [],
+            "ok": true,
+            "msAfterForkReturned": 470
+          },
+          "dataPlane": {
+            "polls": 1,
+            "errors": [],
+            "ok": true,
+            "msAfterForkReturned": 916,
+            "lsRemoteMs": 446,
+            "head": "refs/heads/main"
+          },
+          "refs": {
+            "carried": [
+              "refs/heads/main",
+              "refs/heads/side",
+              "refs/meta/probe",
+              "refs/notes/evidence",
+              "refs/tags/v1",
+              "refs/tags/v1-annotated"
+            ],
+            "differentOid": [],
+            "missing": [],
+            "extra": []
+          },
+          "headMatches": true,
+          "notesCarried": true,
+          "clone": {
+            "ok": true,
+            "ms": 598,
+            "attempts": 1,
+            "msAfterForkReturned": 1514,
+            "error": null,
+            "failedAttempts": [],
+            "headCommitMatches": true
+          },
+          "notesReadableInFork": true,
+          "info": {
+            "source": "artifacts:default/probe-20261003174321-a460-small",
+            "defaultBranch": "main",
+            "readOnly": false,
+            "keys": [
+              "createdAt",
+              "defaultBranch",
+              "description",
+              "id",
+              "lastPushAt",
+              "name",
+              "readOnly",
+              "remote",
+              "source",
+              "updatedAt"
+            ],
+            "undocumented": {}
+          },
+          "delete": {
+            "ok": true,
+            "deleted": true,
+            "status": 200,
+            "clientMs": 1972,
+            "workerMs": 1964,
+            "attempts": 1
+          }
+        },
+        {
+          "fork": "probe-20261003174321-a460-sf-c1",
+          "source": "small",
+          "defaultBranchOnly": true,
+          "concurrent": true,
+          "forkCall": {
+            "status": 201,
+            "clientMs": 3378,
+            "workerMs": 2725,
+            "getMs": 645
+          },
+          "resultKeys": [
+            "defaultBranch",
+            "description",
+            "id",
+            "name",
+            "remote",
+            "token"
+          ],
+          "resultExtras": {},
+          "ready": {
+            "polls": 1,
+            "codes": [],
+            "ok": true,
+            "msAfterForkReturned": 655
+          },
+          "dataPlane": {
+            "polls": 1,
+            "errors": [],
+            "ok": true,
+            "msAfterForkReturned": 1081,
+            "lsRemoteMs": 426,
+            "head": "refs/heads/main"
+          },
+          "refs": {
+            "carried": [
+              "refs/heads/main",
+              "refs/heads/side",
+              "refs/meta/probe",
+              "refs/notes/evidence",
+              "refs/tags/v1",
+              "refs/tags/v1-annotated"
+            ],
+            "differentOid": [],
+            "missing": [],
+            "extra": []
+          },
+          "headMatches": true,
+          "notesCarried": true,
+          "delete": {
+            "ok": true,
+            "deleted": true,
+            "status": 200,
+            "clientMs": 2870,
+            "workerMs": 2859,
+            "attempts": 1
+          }
+        },
+        {
+          "fork": "probe-20261003174321-a460-sf-c2",
+          "source": "small",
+          "defaultBranchOnly": true,
+          "concurrent": true,
+          "forkCall": {
+            "status": 201,
+            "clientMs": 3376,
+            "workerMs": 2924,
+            "getMs": 443
+          },
+          "resultKeys": [
+            "defaultBranch",
+            "description",
+            "id",
+            "name",
+            "remote",
+            "token"
+          ],
+          "resultExtras": {},
+          "ready": {
+            "polls": 1,
+            "codes": [],
+            "ok": true,
+            "msAfterForkReturned": 393
+          },
+          "dataPlane": {
+            "polls": 1,
+            "errors": [],
+            "ok": true,
+            "msAfterForkReturned": 811,
+            "lsRemoteMs": 418,
+            "head": "refs/heads/main"
+          },
+          "refs": {
+            "carried": [
+              "refs/heads/main",
+              "refs/heads/side",
+              "refs/meta/probe",
+              "refs/notes/evidence",
+              "refs/tags/v1",
+              "refs/tags/v1-annotated"
+            ],
+            "differentOid": [],
+            "missing": [],
+            "extra": []
+          },
+          "headMatches": true,
+          "notesCarried": true,
+          "delete": {
+            "ok": true,
+            "deleted": true,
+            "status": 200,
+            "clientMs": 2187,
+            "workerMs": 2178,
+            "attempts": 1
+          }
+        },
+        {
+          "fork": "probe-20261003174321-a460-bf-dbo1",
+          "source": "big",
+          "defaultBranchOnly": true,
+          "concurrent": false,
+          "forkCall": {
+            "status": 201,
+            "clientMs": 3468,
+            "workerMs": 3093,
+            "getMs": 360
+          },
+          "resultKeys": [
+            "defaultBranch",
+            "description",
+            "id",
+            "name",
+            "remote",
+            "token"
+          ],
+          "resultExtras": {},
+          "ready": {
+            "polls": 1,
+            "codes": [],
+            "ok": true,
+            "msAfterForkReturned": 782
+          },
+          "dataPlane": {
+            "polls": 1,
+            "errors": [],
+            "ok": true,
+            "msAfterForkReturned": 1173,
+            "lsRemoteMs": 391,
+            "head": "refs/heads/main"
+          },
+          "refs": {
+            "carried": [
+              "refs/heads/main"
+            ],
+            "differentOid": [],
+            "missing": [],
+            "extra": []
+          },
+          "headMatches": false,
+          "notesCarried": false,
+          "clone": {
+            "ok": true,
+            "ms": 884,
+            "attempts": 1,
+            "msAfterForkReturned": 2057,
+            "error": null,
+            "failedAttempts": [],
+            "headCommitMatches": true
+          },
+          "info": {
+            "source": "artifacts:default/probe-20261003174321-a460-big",
+            "defaultBranch": "main",
+            "readOnly": false,
+            "keys": [
+              "createdAt",
+              "defaultBranch",
+              "description",
+              "id",
+              "lastPushAt",
+              "name",
+              "readOnly",
+              "remote",
+              "source",
+              "updatedAt"
+            ],
+            "undocumented": {}
+          },
+          "delete": {
+            "ok": true,
+            "deleted": true,
+            "status": 200,
+            "clientMs": 2930,
+            "workerMs": 2925,
+            "attempts": 1
+          }
+        }
+      ],
+      "concurrentPairWallMs": 7889,
+      "status": "ok",
+      "wallMs": 32243
+    },
+    "push": {
+      "races": [
+        {
+          "round": 1,
+          "sameBase": true,
+          "winners": [
+            "A"
+          ],
+          "exactlyOneWinner": true,
+          "loserRejectedBy": "server",
+          "loserPorcelain": [
+            {
+              "flag": "!",
+              "spec": "refs/heads/main:refs/heads/main",
+              "summary": "[remote rejected] (stale ref)",
+              "reason": "stale ref"
+            }
+          ],
+          "loserRemoteMessages": [],
+          "loserStderr": "error: failed to push some refs to 'https://<account-id>.artifacts.cloudflare.net/git/default/probe-20261003174321-a460-push.git'\n",
+          "pushMs": [
+            281,
+            310
+          ],
+          "remoteHeadIsWinner": true
+        },
+        {
+          "round": 2,
+          "sameBase": true,
+          "winners": [
+            "A"
+          ],
+          "exactlyOneWinner": true,
+          "loserRejectedBy": "server",
+          "loserPorcelain": [
+            {
+              "flag": "!",
+              "spec": "refs/heads/main:refs/heads/main",
+              "summary": "[remote rejected] (stale ref)",
+              "reason": "stale ref"
+            }
+          ],
+          "loserRemoteMessages": [],
+          "loserStderr": "error: failed to push some refs to 'https://<account-id>.artifacts.cloudflare.net/git/default/probe-20261003174321-a460-push.git'\n",
+          "pushMs": [
+            261,
+            286
+          ],
+          "remoteHeadIsWinner": true
+        }
+      ],
+      "receivePackAdvert": {
+        "status": 200,
+        "ms": 110,
+        "contentType": "application/x-git-receive-pack-advertisement",
+        "colo": "RDU",
+        "version": 0,
+        "caps": [
+          "report-status",
+          "delete-refs",
+          "ofs-delta",
+          "side-band-64k",
+          "symref=HEAD:refs/heads/main"
+        ],
+        "error": null
+      },
+      "serverAgent": null,
+      "rawStalePush": {
+        "status": 200,
+        "ms": 113,
+        "contentType": "application/x-git-receive-pack-result",
+        "unpack": "unpack ok",
+        "refLines": [
+          "ng refs/heads/main stale ref"
+        ],
+        "lines": [
+          "unpack ok",
+          "ng refs/heads/main stale ref"
+        ],
+        "error": null,
+        "rejected": true,
+        "reason": "stale ref",
+        "branchUnchanged": true
+      },
+      "atomicAdvertised": false,
+      "advanceForStaleTest": {
+        "ok": true
+      },
+      "staleWithoutFetch": {
+        "ok": false,
+        "exitCode": 1,
+        "ms": 109,
+        "porcelain": [
+          {
+            "flag": "!",
+            "spec": "refs/heads/main:refs/heads/main",
+            "summary": "[rejected] (fetch first)",
+            "reason": "fetch first"
+          }
+        ],
+        "rejectedBy": "client",
+        "remoteMessages": [],
+        "stderrFirstLine": "error: failed to push some refs to 'https://<account-id>.artifacts.cloudflare.net/git/default/probe-20261003174321-a460-push.git'",
+        "stderr": "error: failed to push some refs to 'https://<account-id>.artifacts.cloudflare.net/git/default/probe-20261003174321-a460-push.git'\nhint: Updates were rejected because the remote contains work that you do not\nhint: have locally. This is usually caused by another repository pushing to\nhint: the same ref. If you want to integrate the remote changes, use\nhint: 'git pull' before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details.\n"
+      },
+      "staleAfterFetch": {
+        "ok": false,
+        "exitCode": 1,
+        "ms": 124,
+        "porcelain": [
+          {
+            "flag": "!",
+            "spec": "refs/heads/main:refs/heads/main",
+            "summary": "[rejected] (non-fast-forward)",
+            "reason": "non-fast-forward"
+          }
+        ],
+        "rejectedBy": "client",
+        "remoteMessages": [],
+        "stderrFirstLine": "error: failed to push some refs to 'https://<account-id>.artifacts.cloudflare.net/git/default/probe-20261003174321-a460-push.git'",
+        "stderr": "error: failed to push some refs to 'https://<account-id>.artifacts.cloudflare.net/git/default/probe-20261003174321-a460-push.git'\nhint: Updates were rejected because the tip of your current branch is behind\nhint: its remote counterpart. If you want to integrate the remote changes,\nhint: use 'git pull' before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details.\n"
+      },
+      "leaseWithStaleExpectation": {
+        "ok": false,
+        "exitCode": 1,
+        "ms": 123,
+        "porcelain": [
+          {
+            "flag": "!",
+            "spec": "refs/heads/main:refs/heads/main",
+            "summary": "[rejected] (stale info)",
+            "reason": "stale info"
+          }
+        ],
+        "rejectedBy": "client",
+        "remoteMessages": [],
+        "stderrFirstLine": "error: failed to push some refs to 'https://<account-id>.artifacts.cloudflare.net/git/default/probe-20261003174321-a460-push.git'",
+        "stderr": "error: failed to push some refs to 'https://<account-id>.artifacts.cloudflare.net/git/default/probe-20261003174321-a460-push.git'\n"
+      },
+      "leaseWithCurrentExpectation": {
+        "ok": true,
+        "exitCode": 0,
+        "ms": 264,
+        "porcelain": [
+          {
+            "flag": "+",
+            "spec": "refs/heads/main:refs/heads/main",
+            "summary": "e278f32...fd38e3e (forced update)",
+            "reason": "forced update"
+          }
+        ],
+        "rejectedBy": null,
+        "remoteMessages": [],
+        "stderrFirstLine": null,
+        "note": "non-fast-forward rewrite with a correct lease: shows whether the server accepts force pushes"
+      },
+      "leaseRace": {
+        "sameBase": true,
+        "winners": 1,
+        "loserRejectedBy": "server",
+        "loserPorcelain": [
+          {
+            "flag": "!",
+            "spec": "refs/heads/main:refs/heads/main",
+            "summary": "[remote rejected] (stale ref)",
+            "reason": "stale ref"
+          }
+        ],
+        "exactlyOneWinner": true
+      },
+      "atomicCli": {
+        "ok": false,
+        "exitCode": 1,
+        "ms": 128,
+        "porcelain": [
+          {
+            "flag": "!",
+            "spec": "d522f97e70cacb394f08a9a9c4b6d7f6df34a2f9:refs/heads/main",
+            "summary": "[rejected] (fetch first)",
+            "reason": "fetch first"
+          }
+        ],
+        "rejectedBy": "client",
+        "remoteMessages": [],
+        "stderrFirstLine": "fatal: the receiving end does not support --atomic push",
+        "stderr": "fatal: the receiving end does not support --atomic push\nfatal: the remote end hung up unexpectedly\nerror: failed to push some refs to 'https://<account-id>.artifacts.cloudflare.net/git/default/probe-20261003174321-a460-push.git'\nhint: Updates were rejected because the remote contains work that you do not\nhint: have locally. This is usually caused by another repository pushing to\nhint: the same ref. If you want to integrate the remote changes, use\nhint: 'git pull' before pushing again.\nhint: See the 'Note about fast-forwards' in 'git push --help' for details.\n"
+      },
+      "adverts": {
+        "receivePackV0": {
+          "status": 200,
+          "version": 0
+        },
+        "receivePackV1": {
+          "status": 200,
+          "version": 0,
+          "serviceLine": true,
+          "caps": [
+            "report-status",
+            "delete-refs",
+            "ofs-delta",
+            "side-band-64k",
+            "symref=HEAD:refs/heads/main"
+          ]
+        },
+        "receivePackV2": {
+          "status": 200,
+          "version": 2,
+          "serviceLine": true,
+          "caps": [
+            "agent=gitty/1.0",
+            "ls-refs=unborn",
+            "fetch=shallow",
+            "server-option",
+            "object-format=sha1"
+          ]
+        },
+        "uploadPackV2": {
+          "status": 200,
+          "version": 2,
+          "serviceLine": true,
+          "caps": [
+            "agent=gitty/1.0",
+            "ls-refs=unborn",
+            "fetch=shallow filter sideband-all",
+            "object-format=sha1"
+          ]
+        }
+      },
+      "protocolPushes": {
+        "v1": {
+          "ok": true,
+          "exitCode": 0,
+          "ms": 265,
+          "porcelain": [
+            {
+              "flag": "*",
+              "spec": "refs/heads/proto-v1:refs/heads/proto-v1",
+              "summary": "[new branch]",
+              "reason": null
+            }
+          ],
+          "rejectedBy": null,
+          "remoteMessages": [],
+          "stderrFirstLine": null
+        },
+        "v2": {
+          "ok": true,
+          "exitCode": 0,
+          "ms": 244,
+          "porcelain": [
+            {
+              "flag": "*",
+              "spec": "refs/heads/proto-v2:refs/heads/proto-v2",
+              "summary": "[new branch]",
+              "reason": null
+            }
+          ],
+          "rejectedBy": null,
+          "remoteMessages": [],
+          "stderrFirstLine": null
+        }
+      },
+      "branchDeletion": {
+        "ok": true,
+        "exitCode": 0,
+        "ms": 240,
+        "porcelain": [
+          {
+            "flag": "-",
+            "spec": ":refs/heads/proto-v1",
+            "summary": "[deleted]",
+            "reason": null
+          }
+        ],
+        "rejectedBy": null,
+        "remoteMessages": [],
+        "stderrFirstLine": null
+      },
+      "status": "ok",
+      "wallMs": 6648
+    },
+    "tokens": {
+      "ttl60": {
+        "minted": true,
+        "clientMs": 779,
+        "expiresAt": "2026-10-03T17:45:36.379Z",
+        "expiresAtFromToken": "2026-10-03T17:45:36.000Z",
+        "worksImmediately": {
+          "status": 200,
+          "ms": 78
+        },
+        "fiveSecondsBefore": {
+          "status": 200,
+          "ms": 139
+        },
+        "clockSkewMsEstimate": -58,
+        "deniedAfterExpiryMs": 579,
+        "polls": [
+          {
+            "msAfterExpiry": 579,
+            "status": 403
+          }
+        ],
+        "pushAfterExpiry": {
+          "ok": false,
+          "exitCode": 128,
+          "ms": 120,
+          "porcelain": [],
+          "rejectedBy": null,
+          "remoteMessages": [
+            "remote: Invalid or expired token"
+          ],
+          "stderrFirstLine": "remote: Invalid or expired token",
+          "stderr": "remote: Invalid or expired token\nfatal: unable to access 'https://<account-id>.artifacts.cloudflare.net/git/default/probe-20261003174321-a460-push.git/': The requested URL returned error: 403\n"
+        },
+        "revokeAfterExpiry": {
+          "status": 200,
+          "revoked": true,
+          "returned": true,
+          "by": "id",
+          "clientMs": 2348,
+          "workerMs": 72,
+          "error": null,
+          "attempts": 1
+        }
+      },
+      "readTokenPush": {
+        "ok": false,
+        "exitCode": 128,
+        "ms": 96,
+        "porcelain": [],
+        "rejectedBy": null,
+        "remoteMessages": [
+          "remote: Insufficient permissions"
+        ],
+        "stderrFirstLine": "remote: Insufficient permissions",
+        "stderr": "remote: Insufficient permissions\nfatal: unable to access 'https://<account-id>.artifacts.cloudflare.net/git/default/probe-20261003174321-a460-push.git/': The requested URL returned error: 403\n"
+      },
+      "readTokenReceivePack": {
+        "status": 403,
+        "ms": 57,
+        "text": "Insufficient permissions"
+      },
+      "readTokenLsRemote": {
+        "ok": true,
+        "error": null
+      },
+      "noToken": {
+        "status": 401,
+        "ms": 12,
+        "text": "Authentication required",
+        "wwwAuthenticate": "Basic realm=\"artifacts\""
+      },
+      "unknownToken": {
+        "status": 403,
+        "ms": 77,
+        "text": "Invalid or expired token"
+      },
+      "otherRepoToken": {
+        "status": 403,
+        "ms": 71,
+        "text": "Invalid or expired token"
+      },
+      "ttl59": {
+        "status": 502,
+        "code": null,
+        "error": "Artifacts call failed. (ArtifactsError: Invalid TTL 59: must be between 60 and 31536000 seconds.)"
+      },
+      "revocation": {
+        "preStatus": 200,
+        "revokeCall": {
+          "status": 200,
+          "revoked": true,
+          "returned": true,
+          "by": "token",
+          "clientMs": 405,
+          "workerMs": 70,
+          "error": null
+        },
+        "deniedAfterMs": 45,
+        "polls": 1,
+        "firstDeniedStatus": 403,
+        "otherStatuses": [],
+        "pollLog": [
+          {
+            "atMs": 45,
+            "status": 403
+          }
+        ],
+        "pushAfter": {
+          "ok": false,
+          "exitCode": 128,
+          "ms": 84,
+          "porcelain": [],
+          "rejectedBy": null,
+          "remoteMessages": [
+            "remote: Invalid or expired token"
+          ],
+          "stderrFirstLine": "remote: Invalid or expired token",
+          "stderr": "remote: Invalid or expired token\nfatal: unable to access 'https://<account-id>.artifacts.cloudflare.net/git/default/probe-20261003174321-a460-push.git/': The requested URL returned error: 403\n"
+        },
+        "uploadPackAfter": {
+          "status": 403,
+          "ms": 78,
+          "text": "Invalid or expired token"
+        }
+      },
+      "revokeByIdRightAfterMint": {
+        "firstTryReturned": true,
+        "tries": [
+          {
+            "atMs": 0,
+            "returned": true,
+            "status": 200
+          }
+        ],
+        "revoked": true,
+        "statusAfter": {
+          "status": 403,
+          "ms": 54,
+          "text": "Invalid or expired token"
+        }
+      },
+      "listTokens": {
+        "shape": [
+          "tokens",
+          "total"
+        ],
+        "total": 3,
+        "count": 3,
+        "keys": [
+          "createdAt",
+          "expiresAt",
+          "id",
+          "scope",
+          "state"
+        ],
+        "states": {
+          "ttl60": "active",
+          "read": "active",
+          "revokedByToken": "not listed",
+          "revokedById": "not listed"
+        },
+        "workerMs": 140
+      },
+      "revokeReadToken": {
+        "status": 200,
+        "revoked": true,
+        "returned": true,
+        "by": "id",
+        "clientMs": 177,
+        "workerMs": 60,
+        "error": null,
+        "attempts": 1
+      },
+      "status": "ok",
+      "wallMs": 63640
+    },
+    "read": {
+      "baselines": {
+        "bindingGetMs": {
+          "n": 3,
+          "min": 114,
+          "p50": 543,
+          "p95": 696,
+          "max": 696,
+          "mean": 451
+        },
+        "gitInfoRefsMs": {
+          "n": 3,
+          "min": 72,
+          "p50": 119,
+          "p95": 158,
+          "max": 158,
+          "mean": 116
+        }
+      },
+      "latency": {
+        "log limit=1": {
+          "n": 3,
+          "min": 24,
+          "p50": 33,
+          "p95": 248,
+          "max": 248,
+          "mean": 102,
+          "errors": []
+        },
+        "log limit=200": {
+          "n": 3,
+          "min": 46,
+          "p50": 48,
+          "p95": 59,
+          "max": 59,
+          "mean": 51,
+          "errors": []
+        },
+        "log offset=150 limit=50": {
+          "n": 3,
+          "min": 33,
+          "p50": 36,
+          "p95": 51,
+          "max": 51,
+          "mean": 40,
+          "errors": []
+        },
+        "readFile README.md @branch": {
+          "n": 3,
+          "min": 27,
+          "p50": 29,
+          "p95": 34,
+          "max": 34,
+          "mean": 30,
+          "errors": []
+        },
+        "readFile log.txt @150 commits back": {
+          "n": 3,
+          "min": 30,
+          "p50": 30,
+          "p95": 31,
+          "max": 31,
+          "mean": 30,
+          "errors": []
+        },
+        "readFile 256 KiB @branch": {
+          "n": 3,
+          "min": 57,
+          "p50": 73,
+          "p95": 84,
+          "max": 84,
+          "mean": 71,
+          "errors": []
+        },
+        "readCommit head": {
+          "n": 3,
+          "min": 23,
+          "p50": 24,
+          "p95": 28,
+          "max": 28,
+          "mean": 25,
+          "errors": []
+        },
+        "readTree root": {
+          "n": 3,
+          "min": 24,
+          "p50": 24,
+          "p95": 26,
+          "max": 26,
+          "mean": 25,
+          "errors": []
+        }
+      },
+      "correctness": {
+        "log200Count": 200,
+        "log200FirstIsHead": true,
+        "log200LastIsRoot": true,
+        "logOffsetFirstMatches": true,
+        "logOffsetCount": 50,
+        "logEntryKeys": [
+          "author",
+          "authoredAt",
+          "committedAt",
+          "committer",
+          "hash",
+          "message",
+          "parents",
+          "treeHash"
+        ],
+        "logTimestampType": "number",
+        "readFileReadmeMatches": true,
+        "readFileOldMatches": true,
+        "readFile256Matches": true,
+        "readFileContentType": "text/plain;charset=utf-8",
+        "readCommitTreeMatches": true,
+        "readCommitKeys": [
+          "author",
+          "authoredAt",
+          "committedAt",
+          "committer",
+          "hash",
+          "message",
+          "parents",
+          "treeHash"
+        ],
+        "readTreeShape": "array",
+        "readTreeNamesMatch": true,
+        "readTreeImmediateChildrenOnly": true,
+        "readTreeModes": [
+          "100644",
+          "40000"
+        ]
+      },
+      "walk": {
+        "path": "deep/l1/l2/l3/l4/l5/l6/leaf.txt",
+        "totalMs": 294,
+        "found": true,
+        "hashMatches": true,
+        "readTreeCalls": 8,
+        "perLevelMs": [
+          78,
+          27,
+          28,
+          26,
+          25,
+          27,
+          29,
+          25
+        ],
+        "error": null
+      },
+      "edgeCases": {
+        "readTree(commit hash)": {
+          "threw": "Error",
+          "message": "ArtifactsError: An internal error occurred."
+        },
+        "readFile(missing path)": {
+          "null": true
+        },
+        "log(unknown ref)": {
+          "shape": "array",
+          "count": 0,
+          "first": null,
+          "last": null,
+          "keys": [],
+          "authoredAtType": null
+        },
+        "readCommit(unknown hash)": {
+          "null": true
+        }
+      },
+      "status": "ok",
+      "wallMs": 4810
+    },
+    "control": {
+      "creates": {
+        "clientMs": {
+          "n": 20,
+          "min": 1153,
+          "p50": 1990,
+          "p95": 2558,
+          "max": 2564,
+          "mean": 1957
+        },
+        "workerMs": {
+          "n": 20,
+          "min": 1145,
+          "p50": 1982,
+          "p95": 2550,
+          "max": 2554,
+          "mean": 1947
+        },
+        "wallMs": 39146,
+        "perSecond": 0.51
+      },
+      "deletes": {
+        "clientMs": {
+          "n": 20,
+          "min": 1483,
+          "p50": 2025,
+          "p95": 2822,
+          "max": 3012,
+          "mean": 2111
+        },
+        "workerMs": {
+          "n": 20,
+          "min": 1463,
+          "p50": 2017,
+          "p95": 2812,
+          "max": 3006,
+          "mean": 2101
+        },
+        "wallMs": 42232,
+        "perSecond": 0.47
+      },
+      "tokenOfDeletedRepo": {
+        "status": 403,
+        "ms": 157,
+        "text": "Invalid or expired token"
+      },
+      "getAfterDelete": {
+        "status": 502,
+        "code": null
+      },
+      "list": {
+        "clientMs": 442,
+        "workerMs": 434,
+        "leftoverControlRepos": 0
+      },
+      "status": "ok",
+      "wallMs": 82102
+    }
+  },
+  "answers": [
+    {
+      "id": "1a",
+      "question": "Fork latency, small repo",
+      "answer": "p50 2952 ms (min 2139, max 3378, n=4) for the fork() call as seen from this machine; binding time p50 2265 ms",
+      "evidence": null
+    },
+    {
+      "id": "1b",
+      "question": "Fork latency, ~8 MiB repo",
+      "answer": "p50 3468 ms (n=1); clone of the fork took 884 ms",
+      "evidence": null
+    },
+    {
+      "id": "1c",
+      "question": "Does defaultBranchOnly: true copy only the default branch?",
+      "answer": "No: it also carried the branches refs/heads/side, tags refs/tags/v1, refs/tags/v1-annotated, notes refs/notes/evidence, other refs refs/meta/probe.",
+      "evidence": {
+        "defaultBranchOnly": {
+          "carried": [
+            "refs/heads/main",
+            "refs/heads/side",
+            "refs/meta/probe",
+            "refs/notes/evidence",
+            "refs/tags/v1",
+            "refs/tags/v1-annotated"
+          ],
+          "differentOid": [],
+          "missing": [],
+          "extra": []
+        },
+        "full": {
+          "carried": [
+            "refs/heads/main",
+            "refs/heads/side",
+            "refs/meta/probe",
+            "refs/notes/evidence",
+            "refs/tags/v1",
+            "refs/tags/v1-annotated"
+          ],
+          "differentOid": [],
+          "missing": [],
+          "extra": []
+        }
+      }
+    },
+    {
+      "id": "1d",
+      "question": "Which refs does a full fork carry?",
+      "answer": "carried: refs/heads/main, refs/heads/side, refs/meta/probe, refs/notes/evidence, refs/tags/v1, refs/tags/v1-annotated; missing: none; extra: none",
+      "evidence": null
+    },
+    {
+      "id": "1e",
+      "question": "Is a fork usable as soon as fork() returns?",
+      "answer": "get() succeeded on the first try for 5/5 forks (0 reported FORK_IN_PROGRESS first); git ls-remote saw the default branch on the first try for 5/5; slowest data-plane readiness 1173 ms after fork() returned; clones worked on the first attempt for 3/3.",
+      "evidence": null
+    },
+    {
+      "id": "1f",
+      "question": "Can two forks of the same source run at the same time?",
+      "answer": "Yes: both succeeded (3378 ms and 3376 ms; pair wall time 7889 ms).",
+      "evidence": null
+    },
+    {
+      "id": "2a",
+      "question": "Can refs/notes/evidence be pushed and fetched back?",
+      "answer": "push accepted; advertised: yes; fetched back with a read token: yes, content identical",
+      "evidence": null
+    },
+    {
+      "id": "2b",
+      "question": "Do notes survive a fork?",
+      "answer": "full fork (1): notes carried in 1, content readable; defaultBranchOnly forks (3): notes carried in 3, content readable",
+      "evidence": null
+    },
+    {
+      "id": "2c",
+      "question": "Can the binding read the notes ref?",
+      "answer": "log(ref=refs/notes/evidence): 0 commit(s); readFile(refs/notes/evidence, <commit>): No file at 32eb270830a16768a10333cedc0d7d621485621d on refs/notes/evidence.",
+      "evidence": null
+    },
+    {
+      "id": "3a",
+      "question": "Two concurrent pushes from the same base: exactly one wins?",
+      "answer": "2/2 rounds had exactly one winner; losers rejected by: server, server; lease race: one winner",
+      "evidence": null
+    },
+    {
+      "id": "3b",
+      "question": "Exact rejection text for a stale push",
+      "answer": "server (raw receive-pack, stale old-oid): \"ng refs/heads/... stale ref\"; git without fetching: \"[rejected] (fetch first)\"; after fetching: \"[rejected] (non-fast-forward)\"; race loser: \"[remote rejected] (stale ref)\"",
+      "evidence": null
+    },
+    {
+      "id": "3c",
+      "question": "--force-with-lease behaviour",
+      "answer": "stale lease: \"[rejected] (stale info)\"; correct lease on a non-fast-forward: accepted (force pushes allowed)",
+      "evidence": null
+    },
+    {
+      "id": "3d",
+      "question": "--atomic behaviour",
+      "answer": "atomic advertised: no; git push --atomic (one ref stale, checked by git itself): \"[rejected] (fetch first)\", \"fatal: the receiving end does not support --atomic push\"",
+      "evidence": null
+    },
+    {
+      "id": "3e",
+      "question": "Does a protocol v2 push fail?",
+      "answer": "push with protocol.version=2: works (git falls back to v0 for receive-pack); protocol.version=1: works; info/refs for receive-pack with Git-Protocol: version=2 answers with protocol v2 (HTTP 200); upload-pack with version=2 answers v2",
+      "evidence": null
+    },
+    {
+      "id": "4a",
+      "question": "Read token used for a push",
+      "answer": "info/refs?service=git-receive-pack: HTTP 403 \"Insufficient permissions\"; git push exit 128: \"remote: Insufficient permissions\"",
+      "evidence": null
+    },
+    {
+      "id": "4b",
+      "question": "Revoked token: time until pushes fail",
+      "answer": "refused 45 ms after revokeToken() returned (HTTP 403; 1 poll(s) at 200 ms); revokeToken took 405 ms",
+      "evidence": null
+    },
+    {
+      "id": "4c",
+      "question": "Expired token behaviour (60 s TTL)",
+      "answer": "valid 5 s before expiry: HTTP 200; refused 579 ms after the nominal expiry (clock skew estimate -58 ms, 1 s resolution)",
+      "evidence": null
+    },
+    {
+      "id": "4d",
+      "question": "Unauthenticated and wrong-token requests",
+      "answer": "no token: HTTP 401 (WWW-Authenticate: Basic realm=\"artifacts\"); unknown token: HTTP 403; another repo's token: HTTP 403",
+      "evidence": null
+    },
+    {
+      "id": "4e",
+      "question": "revokeToken(id) right after createToken",
+      "answer": "first try returned true; revoked after 1 attempt(s); token then gets HTTP 403",
+      "evidence": null
+    },
+    {
+      "id": "4f",
+      "question": "TTL below 60 s",
+      "answer": "createToken(ttl=59): HTTP 502",
+      "evidence": null
+    },
+    {
+      "id": "5a",
+      "question": "Read API latency (p50, ms, binding time via cf dev)",
+      "answer": "log 1: 33; log 200: 48; log offset 150: 36; readFile small: 29; readFile old commit: 30; readFile 256 KiB: 73; readCommit: 24; readTree root: 24; baseline get(): 543",
+      "evidence": null
+    },
+    {
+      "id": "5b",
+      "question": "readTree depth",
+      "answer": "immediate children only: true; resolving an 8-level path took 8 readTree calls and 294 ms (78/27/28/26/25/27/29/25); readTree(<commit hash>): throws Error (\"ArtifactsError: An internal error occurred.\")",
+      "evidence": null
+    },
+    {
+      "id": "5c",
+      "question": "Edge cases the emulator guessed",
+      "answer": "readFile(missing path): returns null; log(unknown ref): returns an empty array; readCommit(unknown hash): returns null; log timestamps are numbers",
+      "evidence": null
+    },
+    {
+      "id": "6",
+      "question": "Control plane: 20 sequential creates and deletes",
+      "answer": "create p50 1990 ms (max 2564), 0.51/s; delete p50 2025 ms, 0.47/s; a deleted repo's token then gets HTTP 403",
+      "evidence": null
+    },
+    {
+      "id": "7",
+      "question": "Events",
+      "answer": "Not measured: event subscriptions need a consumer. See README.md, \"Testing events later\".",
+      "evidence": null
+    },
+    {
+      "id": "8",
+      "question": "Cleanup",
+      "answer": "clean: 29 repos deleted, 14 tokens revoked explicitly, 20 removed with their repo, no probe repo left",
+      "evidence": null
+    }
+  ],
+  "errors": [],
+  "cleanup": {
+    "revoked": [
+      {
+        "repo": "probe-20261003174321-a460-small",
+        "source": "create",
+        "revoked": true,
+        "attempts": 1
+      },
+      {
+        "repo": "probe-20261003174321-a460-big",
+        "source": "create",
+        "revoked": true,
+        "attempts": 1
+      },
+      {
+        "repo": "probe-20261003174321-a460-push",
+        "source": "create",
+        "revoked": true,
+        "attempts": 1
+      },
+      {
+        "repo": "probe-20261003174321-a460-hist",
+        "source": "create",
+        "revoked": true,
+        "attempts": 1
+      }
+    ],
+    "revokeMisses": [],
+    "deleted": [
+      "probe-20261003174321-a460-small",
+      "probe-20261003174321-a460-big",
+      "probe-20261003174321-a460-push",
+      "probe-20261003174321-a460-hist"
+    ],
+    "failures": [],
+    "leftovers": [],
+    "verified": true,
+    "tokensHeld": 34,
+    "tokensRevokedExplicitly": 14,
+    "tokensRemovedWithTheirRepo": 20,
+    "tokensUnaccounted": 0,
+    "clean": true
+  },
+  "audit": {
+    "clean": true,
+    "filesChecked": 334,
+    "hits": []
+  }
+}

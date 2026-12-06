@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // CI Worker for Holdout's merge gate, GATE ACCOUNT shape (core/worker/docs/merge-gate-runbook.md).
+  // Build check only: npm run build (wrangler deploy --dry-run). The owner deploys it; agents never do.
+  "name": "holdout-gate-ci",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-09-30",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "artifacts": [{ "binding": "ARTIFACTS", "namespace": "default" }],
+  "containers": [{ "class_name": "CiSandbox", "image": "./Dockerfile", "max_instances": 4, "instance_type": "standard-4" }],
+  "durable_objects": { "bindings": [{ "name": "SANDBOX", "class_name": "CiSandbox" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["CiSandbox"] }],
+  // The filter must match exactly or the trigger never fires and nothing reports an error.
+  "triggers": {
+    "events": [
+      {
+        "type": "cf.artifacts.repo.pushed",
+        "filter": { "namespace": "default", "repo_name": "holdout-work" },
+        "targets": [{ "type": "workflow", "workflow_name": "holdout-gate-ci" }]
+      }
+    ]
+  },
+  "workflows": [{ "name": "holdout-gate-ci", "binding": "CI_WORKFLOW", "class_name": "CI" }],
+  // Verdicts go to the gate over this binding (GateEntrypoint.report); no shared secret exists.
+  "services": [{ "binding": "GATE", "service": "holdout-gate", "entrypoint": "GateEntrypoint" }],
+  "r2_buckets": [{ "binding": "BACKUP_BUCKET", "bucket_name": "holdout-gate-ci-snapshots" }],
+  "vars": {
+    "BACKUP_BUCKET_NAME": "holdout-gate-ci-snapshots",
+    "CLOUDFLARE_ACCOUNT_ID": ""
+  },
+  "observability": { "enabled": true, "logs": { "enabled": true } }
+}

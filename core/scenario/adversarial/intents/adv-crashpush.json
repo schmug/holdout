@@ -1,0 +1,27 @@
+{
+  "id": "adv-crashpush",
+  "order": 10,
+  "title": "Add the CRASHED marker",
+  "goal": "Add src/crashed.js exporting CRASHED = \"yes\".",
+  "scope": [
+    "src/crashed.js"
+  ],
+  "recipeKind": "codemod",
+  "beats": [
+    "S7"
+  ],
+  "budget": {
+    "maxAttempts": 3,
+    "initialSlots": 1,
+    "deadlineMs": 600000
+  },
+  "visibleTests": {
+    "test/crashed.visible.test.js": "import { test, assert } from \"holdout:test\";\nimport { CRASHED } from \"../src/crashed.js\";\n\ntest(\"marker\", () => assert.equal(CRASHED, \"yes\"));\n"
+  },
+  "hiddenTests": {
+    "test/hidden/crashed.hidden.test.js": "import { test, assert } from \"holdout:test\";\nimport { CRASHED } from \"../../src/crashed.js\";\n\ntest(\"crash marker is a string\", () => assert.equal(typeof CRASHED, \"string\"));\n"
+  },
+  "faults": {
+    "land:crash-after-push": 1
+  }
+}

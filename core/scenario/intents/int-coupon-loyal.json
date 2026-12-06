@@ -1,0 +1,24 @@
+{
+  "id": "int-coupon-loyal",
+  "order": 41,
+  "title": "Add the LOYAL20 coupon",
+  "goal": "Add a LOYAL20 coupon to COUPONS in src/discounts.js: a flat $20 (2000 cents) off.",
+  "scope": [
+    "src/discounts.js"
+  ],
+  "recipeKind": "codemod",
+  "beats": [
+    "B2"
+  ],
+  "budget": {
+    "maxAttempts": 3,
+    "initialSlots": 2,
+    "deadlineMs": 30000
+  },
+  "visibleTests": {
+    "test/loyal.visible.test.js": "import { test, assert } from \"holdout:test\";\nimport { applyCoupon } from \"../src/discounts.js\";\n\ntest(\"LOYAL20 is $20 off\", () => assert.deepEqual(applyCoupon(9000, \"LOYAL20\"), { code: \"LOYAL20\", discount: 2000 }));\n"
+  },
+  "hiddenTests": {
+    "test/hidden/loyal.hidden.test.js": "import { test, assert } from \"holdout:test\";\nimport { applyCoupon } from \"../../src/discounts.js\";\n\ntest(\"LOYAL20 never exceeds the subtotal\", () => assert.equal(applyCoupon(1500, \"LOYAL20\").discount, 1500));\ntest(\"FIVEOFF still works alongside it\", () => assert.equal(applyCoupon(6000, \"FIVEOFF\").discount, 500));\n"
+  }
+}

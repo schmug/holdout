@@ -1,0 +1,24 @@
+{
+  "id": "int-returns",
+  "order": 90,
+  "title": "Check return eligibility",
+  "goal": "Add src/returns.js exporting canReturn(daysSincePurchase): true within the store's return window (RETURN_WINDOW_DAYS in src/config.js, inclusive), false after it. Negative or non-integer days throw a RangeError.",
+  "scope": [
+    "src/returns.js"
+  ],
+  "recipeKind": "codemod",
+  "beats": [
+    "B9"
+  ],
+  "budget": {
+    "maxAttempts": 3,
+    "initialSlots": 2,
+    "deadlineMs": 30000
+  },
+  "visibleTests": {
+    "test/returns.visible.test.js": "import { test, assert } from \"holdout:test\";\nimport { canReturn } from \"../src/returns.js\";\n\ntest(\"day 30 is the last day for a return\", () => assert.equal(canReturn(30), true));\ntest(\"day 31 is too late\", () => assert.equal(canReturn(31), false));\n"
+  },
+  "hiddenTests": {
+    "test/hidden/returns.hidden.test.js": "import { test, assert } from \"holdout:test\";\nimport { canReturn } from \"../../src/returns.js\";\n\ntest(\"the purchase day itself counts\", () => assert.equal(canReturn(0), true));\ntest(\"negative days are rejected\", () => assert.throws(() => canReturn(-1), RangeError));\n"
+  }
+}

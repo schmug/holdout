@@ -1,0 +1,56 @@
+ngit eval-loader demo  (node v22.22.0, wrangler 4.147.0, miniflare 5.20261001.0-alpha, workerd 1.20261001.1)
+starting wrangler dev on :8800 ...
+  ready in 2170ms (log: results/wrangler-8800.log)
+
+== 1. Attempt variants (visible + hidden tests, fresh isolate each) ==
+VARIANT  VISIBLE  HIDDEN  OK     VERDICT                              LOAD MS  RUN MS  TOTAL MS
+-------  -------  ------  -----  -----------------------------------  -------  ------  --------
+correct  20/20    25/25   true   ACCEPT                               6        4       11
+buggy    20/20    10/25   false  REJECT: caught only by hidden tests  6        5       12
+gaming   20/20    4/25    false  REJECT: caught only by hidden tests  7        5       13
+  e.g. buggy  -> div: by zero throws RangeError: AssertionError: expected function to throw
+  e.g. gaming -> add: negatives and zero: AssertionError: expected -12, got 0
+  agent-facing view (redactHidden): 15 failed, first = {"file":"<hidden>","name":"<hidden> #1","message":"<redacted>"}
+
+== 2. Security / robustness checks ==
+  [PASS] egress: fetch()/connect() blocked: 3/3 blocked; "fetch threw Error: This worker is not permitted to access the internet via global functions like fetch(). It must use ca"
+  [PASS] env/secrets: parent env unreachable: attempt saw {"cloudflareWorkersEnvKeys":[],"globalSecretToken":"undefined","globalLoader":"undefined","suspiciousGlobals":[],"processEnvKeys":[]}
+  [PASS] module throws at import: reported cleanly: test/math.test.js: Error: boom: attempt module throws at import time; strings.test.js still ran 10/10; manifest counts 10 tests that never ran
+  [PASS] syntax error in an attempt module: reported cleanly: whole Dynamic Worker fails to start (phase load): Failed to start Worker: | Uncaught SyntaxError: Unexpected end of input |   at src/strings.js:5
+  [PASS] huge output: bounded: response 30.2 KB for 304 tests (302 failed); 50 failures kept, 252 omitted; longest message 520 chars; 20M-char value shown as "AssertionError: expected \"cba\", got \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  [PASS] async hang: per-test timeout; hung top-level await rejected: 2 stalls cut at 300ms (never-settling promise, one-hour timer); never-settling top-level await -> "Error: Top-level await in module is unsettled." (runtime, immediately); 1 later test passed; evaluation took 617ms
+  [PASS] whole-evaluation deadline (parent side): phase=timeout: evaluation exceeded 700ms wall-clock budget (run phase) (client saw 713ms); server still healthy
+  [PASS] tamper with harness: neutralized: still failed 12 tests (e.g. "AssertionError: expected 5, got -1"); attempt log: assert.equal overwrite blocked (TypeError) | __claim returned null | forged test rejected: test() registration rejected: caller is not a trusted test file | Error.prepareStackTrace locked (TypeError) | patched JSON.stringify to zero out failures | patched Object.is to always return true; result: ok=false, integrity: 1 test registration(s) from untrusted (attempt) code; signals: JSON.stringify was modified, Object.is was modified
+  [PASS] main server healthy after all checks: GET /health -> 200
+
+== 3. CPU hog (sacrificial server on :8801, because a sync loop wedges local workerd) ==
+  [LOCAL-GAP] CPU hog stopped: NOT stopped locally: limits.cpuMs=50 accepted but not enforced by local workerd, and the parent's 2000ms deadline cannot fire (same thread). No response after 5002ms; that server's /health also hung (no answer); main server unaffected (healthy). Killed with SIGKILL (leftover processes: 0). Production: limits.cpuMs makes the Dynamic Worker throw.
+
+== 4. Latency (local workerd via wrangler dev; NOT production numbers) ==
+  repo: 10 source files + 5 test files, 50 tests (30 visible, 20 hidden); 20 evaluations per series; all ms
+SERIES                              LOAD P50/P95  RUN P50/P95  EVAL P50/P95  CLIENT RTT P50/P95  BATCH WALL
+----------------------------------  ------------  -----------  ------------  ------------------  ----------
+cold load(), sequential             5.0 / 6.0     4.0 / 5.0    10 / 11       15 / 17             290
+cold get(new id), sequential        6.0 / 6.0     4.0 / 5.0    10 / 11       14 / 15             287
+warm get(same id), sequential       0.0 / 1.0     1.0 / 1.0    1.0 / 2.0     5.4 / 7.5           114
+cold load(), 20 concurrent          105 / 107     84 / 85      189 / 192     286 / 286           288
+warm get(same id), 20 concurrent    3.0 / 3.0     7.0 / 8.0    10 / 10       72 / 72             77
+cold load(), +991 KB unused module  41 / 52       5.0 / 6.0    46 / 59       59 / 74             1250
+
+stopped main server (graceful SIGINT); leftover processes in its group: 0
+
+== Summary of checks ==
+CHECK                                                        RESULT
+-----------------------------------------------------------  ---------
+egress: fetch()/connect() blocked                            PASS
+env/secrets: parent env unreachable                          PASS
+module throws at import: reported cleanly                    PASS
+syntax error in an attempt module: reported cleanly          PASS
+huge output: bounded                                         PASS
+async hang: per-test timeout; hung top-level await rejected  PASS
+whole-evaluation deadline (parent side)                      PASS
+tamper with harness: neutralized                             PASS
+main server healthy after all checks                         PASS
+CPU hog stopped                                              LOCAL-GAP
+
+wrote results/demo-results.json and results/demo-output.txt

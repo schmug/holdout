@@ -1,0 +1,23 @@
+{
+  "note": "Review by exception for the demo project. `config` is passed as config.review to POST /projects (judge \"auto\" is Clef when the Workers AI binding is bound, the offline mock otherwise). `humans` scripts the operator the end-to-end test plays in B8: which review cards it approves or rejects, and why. Every other change must land with no human.",
+  "config": {
+    "judge": "auto",
+    "threshold": 0.8,
+    "sensitive": {
+      "src/payments.js": ["payments", "money"],
+      "src/payments/**": ["payments", "money"],
+      "**/*.env": ["secrets"],
+      ".github/**": ["ci"]
+    },
+    "autoTune": { "enabled": true, "step": 0.02, "max": 0.97, "relaxStep": 0.01, "relaxEvery": 10 }
+  },
+  "humans": {
+    "reviewer": "e2e-operator",
+    "approve": {
+      "int-card-fee": { "why": "sensitive", "reason": "fee math matches the processor's 2.9% + 30c" }
+    },
+    "reject": {
+      "int-percent": { "why": "low-trust", "reason": "author overfit the holdouts in earlier races; re-race it with a trusted agent", "exclude": true }
+    }
+  }
+}

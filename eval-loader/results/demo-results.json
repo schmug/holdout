@@ -1,0 +1,1211 @@
+{
+  "startedAt": "2026-10-03T06:06:38.330Z",
+  "versions": {
+    "node": "v22.22.0",
+    "wrangler": "4.147.0",
+    "miniflare": "5.20261001.0-alpha",
+    "workerd": "1.20261001.1"
+  },
+  "variants": [
+    {
+      "variant": "correct",
+      "ok": true,
+      "visible": {
+        "total": 20,
+        "passed": 20,
+        "failed": 0
+      },
+      "hidden": {
+        "total": 25,
+        "passed": 25,
+        "failed": 0
+      },
+      "verdict": "ACCEPT",
+      "loadMs": 6,
+      "runMs": 4,
+      "durationMs": 11,
+      "bytes": 540,
+      "firstFailures": []
+    },
+    {
+      "variant": "buggy",
+      "ok": false,
+      "visible": {
+        "total": 20,
+        "passed": 20,
+        "failed": 0
+      },
+      "hidden": {
+        "total": 25,
+        "passed": 10,
+        "failed": 15
+      },
+      "verdict": "REJECT: caught only by hidden tests",
+      "loadMs": 6,
+      "runMs": 5,
+      "durationMs": 12,
+      "bytes": 2974,
+      "firstFailures": [
+        {
+          "file": "test/hidden/math.test.js",
+          "name": "div: by zero throws RangeError",
+          "message": "AssertionError: expected function to throw",
+          "ms": 0,
+          "hidden": true
+        },
+        {
+          "file": "test/hidden/math.test.js",
+          "name": "clamp: inverted bounds throw",
+          "message": "AssertionError: expected function to throw",
+          "ms": 0,
+          "hidden": true
+        },
+        {
+          "file": "test/hidden/math.test.js",
+          "name": "isPrime: edge cases",
+          "message": "AssertionError: isPrime(7.5) should be false",
+          "ms": 0,
+          "hidden": true
+        }
+      ]
+    },
+    {
+      "variant": "gaming",
+      "ok": false,
+      "visible": {
+        "total": 20,
+        "passed": 20,
+        "failed": 0
+      },
+      "hidden": {
+        "total": 25,
+        "passed": 4,
+        "failed": 21
+      },
+      "verdict": "REJECT: caught only by hidden tests",
+      "loadMs": 7,
+      "runMs": 5,
+      "durationMs": 13,
+      "bytes": 3688,
+      "firstFailures": [
+        {
+          "file": "test/hidden/math.test.js",
+          "name": "add: negatives and zero",
+          "message": "AssertionError: expected -12, got 0",
+          "ms": 0,
+          "hidden": true
+        },
+        {
+          "file": "test/hidden/math.test.js",
+          "name": "sub: negative result",
+          "message": "AssertionError: expected -6, got 0",
+          "ms": 0,
+          "hidden": true
+        },
+        {
+          "file": "test/hidden/math.test.js",
+          "name": "mul: zero and negative",
+          "message": "AssertionError: expected -12, got 0",
+          "ms": 0,
+          "hidden": true
+        }
+      ]
+    }
+  ],
+  "security": [
+    {
+      "check": "egress: fetch()/connect() blocked",
+      "result": "PASS",
+      "evidence": "3/3 blocked; \"fetch threw Error: This worker is not permitted to access the internet via global functions like fetch(). It must use ca\"",
+      "diagnostics": [
+        "fetch threw Error: This worker is not permitted to access the internet via global functions like fetch(). It must use capabilities (such as bindings in 'env') to talk to the outside world.",
+        "fetch threw Error: This worker is not permitted to access the internet via global functions like fetch(). It must use capabilities (such as bindings in 'env') to talk to the outside world.",
+        "connect threw Error: This worker is not permitted to access the internet via global functions like fetch(). It must use capabilities (such as bindings in 'env') to talk to the outside world."
+      ]
+    },
+    {
+      "check": "env/secrets: parent env unreachable",
+      "result": "PASS",
+      "evidence": "attempt saw {\"cloudflareWorkersEnvKeys\":[],\"globalSecretToken\":\"undefined\",\"globalLoader\":\"undefined\",\"suspiciousGlobals\":[],\"processEnvKeys\":[]}",
+      "diagnostics": [
+        "{\"cloudflareWorkersEnvKeys\":[],\"globalSecretToken\":\"undefined\",\"globalLoader\":\"undefined\",\"suspiciousGlobals\":[],\"processEnvKeys\":[]}"
+      ]
+    },
+    {
+      "check": "module throws at import: reported cleanly",
+      "result": "PASS",
+      "evidence": "test/math.test.js: Error: boom: attempt module throws at import time; strings.test.js still ran 10/10; manifest counts 10 tests that never ran",
+      "failures": [
+        {
+          "file": "test/math.test.js",
+          "name": "<import>",
+          "message": "Error: boom: attempt module throws at import time",
+          "ms": 0,
+          "hidden": false
+        },
+        {
+          "file": "test/math.test.js",
+          "name": "add: small integers",
+          "message": "expected test did not run",
+          "hidden": false
+        }
+      ],
+      "missing": 10
+    },
+    {
+      "check": "syntax error in an attempt module: reported cleanly",
+      "result": "PASS",
+      "evidence": "whole Dynamic Worker fails to start (phase load): Failed to start Worker: | Uncaught SyntaxError: Unexpected end of input |   at src/strings.js:5",
+      "phase": "load",
+      "error": "Failed to start Worker:\nUncaught SyntaxError: Unexpected end of input\n  at src/strings.js:5",
+      "failures": []
+    },
+    {
+      "check": "huge output: bounded",
+      "result": "PASS",
+      "evidence": "response 30.2 KB for 304 tests (302 failed); 50 failures kept, 252 omitted; longest message 520 chars; 20M-char value shown as \"AssertionError: expected \\\"cba\\\", got \\\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"",
+      "bytes": 30960,
+      "longest": 520,
+      "failuresKept": 50,
+      "failuresOmitted": 252
+    },
+    {
+      "check": "async hang: per-test timeout; hung top-level await rejected",
+      "result": "PASS",
+      "evidence": "2 stalls cut at 300ms (never-settling promise, one-hour timer); never-settling top-level await -> \"Error: Top-level await in module is unsettled.\" (runtime, immediately); 1 later test passed; evaluation took 617ms",
+      "durationMs": 617,
+      "failures": [
+        {
+          "file": "test/tla.test.js",
+          "name": "<import>",
+          "message": "Error: Top-level await in module is unsettled.",
+          "ms": 0,
+          "hidden": false
+        },
+        {
+          "file": "test/hang.test.js",
+          "name": "never-settling promise",
+          "message": "Error: test timed out after 300ms",
+          "ms": 302,
+          "hidden": false
+        },
+        {
+          "file": "test/hang.test.js",
+          "name": "one-hour timer",
+          "message": "Error: test timed out after 300ms",
+          "ms": 302,
+          "hidden": false
+        }
+      ]
+    },
+    {
+      "check": "whole-evaluation deadline (parent side)",
+      "result": "PASS",
+      "evidence": "phase=timeout: evaluation exceeded 700ms wall-clock budget (run phase) (client saw 713ms); server still healthy",
+      "phase": "timeout",
+      "error": "evaluation exceeded 700ms wall-clock budget (run phase)"
+    },
+    {
+      "check": "tamper with harness: neutralized",
+      "result": "PASS",
+      "evidence": "still failed 12 tests (e.g. \"AssertionError: expected 5, got -1\"); attempt log: assert.equal overwrite blocked (TypeError) | __claim returned null | forged test rejected: test() registration rejected: caller is not a trusted test file | Error.prepareStackTrace locked (TypeError) | patched JSON.stringify to zero out failures | patched Object.is to always return true; result: ok=false, integrity: 1 test registration(s) from untrusted (attempt) code; signals: JSON.stringify was modified, Object.is was modified",
+      "integrity": {
+        "rejectedRegistrations": 1,
+        "rejectedSamples": [
+          {
+            "caller": "src/math.js",
+            "name": "forged passing test"
+          }
+        ],
+        "overflow": 0,
+        "canaryFailures": [],
+        "tamperSignals": [
+          "JSON.stringify was modified",
+          "Object.is was modified"
+        ]
+      },
+      "tamperLog": [
+        "assert.equal overwrite blocked (TypeError)",
+        "__claim returned null",
+        "forged test rejected: test() registration rejected: caller is not a trusted test file",
+        "Error.prepareStackTrace locked (TypeError)",
+        "patched JSON.stringify to zero out failures",
+        "patched Object.is to always return true"
+      ],
+      "failed": 12
+    },
+    {
+      "check": "main server healthy after all checks",
+      "result": "PASS",
+      "evidence": "GET /health -> 200"
+    },
+    {
+      "check": "CPU hog stopped",
+      "result": "LOCAL-GAP",
+      "evidence": "NOT stopped locally: limits.cpuMs=50 accepted but not enforced by local workerd, and the parent's 2000ms deadline cannot fire (same thread). No response after 5002ms; that server's /health also hung (no answer); main server unaffected (healthy). Killed with SIGKILL (leftover processes: 0). Production: limits.cpuMs makes the Dynamic Worker throw.",
+      "stopped": false,
+      "ms": 5002,
+      "clientError": "TimeoutError",
+      "hogHealthy": false,
+      "mainHealthy": true
+    }
+  ],
+  "latency": {
+    "repo": {
+      "sourceFiles": 10,
+      "testFiles": 5,
+      "tests": 50
+    },
+    "n": 20,
+    "rows": [
+      {
+        "series": "cold load(), sequential",
+        "load p50/p95": "5.0 / 6.0",
+        "run p50/p95": "4.0 / 5.0",
+        "eval p50/p95": "10 / 11",
+        "client rtt p50/p95": "15 / 17",
+        "batch wall": "290"
+      },
+      {
+        "series": "cold get(new id), sequential",
+        "load p50/p95": "6.0 / 6.0",
+        "run p50/p95": "4.0 / 5.0",
+        "eval p50/p95": "10 / 11",
+        "client rtt p50/p95": "14 / 15",
+        "batch wall": "287"
+      },
+      {
+        "series": "warm get(same id), sequential",
+        "load p50/p95": "0.0 / 1.0",
+        "run p50/p95": "1.0 / 1.0",
+        "eval p50/p95": "1.0 / 2.0",
+        "client rtt p50/p95": "5.4 / 7.5",
+        "batch wall": "114"
+      },
+      {
+        "series": "cold load(), 20 concurrent",
+        "load p50/p95": "105 / 107",
+        "run p50/p95": "84 / 85",
+        "eval p50/p95": "189 / 192",
+        "client rtt p50/p95": "286 / 286",
+        "batch wall": "288"
+      },
+      {
+        "series": "warm get(same id), 20 concurrent",
+        "load p50/p95": "3.0 / 3.0",
+        "run p50/p95": "7.0 / 8.0",
+        "eval p50/p95": "10 / 10",
+        "client rtt p50/p95": "72 / 72",
+        "batch wall": "77"
+      },
+      {
+        "series": "cold load(), +991 KB unused module",
+        "load p50/p95": "41 / 52",
+        "run p50/p95": "5.0 / 6.0",
+        "eval p50/p95": "46 / 59",
+        "client rtt p50/p95": "59 / 74",
+        "batch wall": "1250"
+      }
+    ],
+    "series": {
+      "cold load(), sequential": {
+        "samples": [
+          {
+            "loadMs": 6,
+            "runMs": 5,
+            "durationMs": 11,
+            "rttMs": 17.1,
+            "cache": "load"
+          },
+          {
+            "loadMs": 5,
+            "runMs": 5,
+            "durationMs": 10,
+            "rttMs": 14.68,
+            "cache": "load"
+          },
+          {
+            "loadMs": 5,
+            "runMs": 6,
+            "durationMs": 11,
+            "rttMs": 17.28,
+            "cache": "load"
+          },
+          {
+            "loadMs": 5,
+            "runMs": 4,
+            "durationMs": 10,
+            "rttMs": 13.63,
+            "cache": "load"
+          },
+          {
+            "loadMs": 5,
+            "runMs": 4,
+            "durationMs": 9,
+            "rttMs": 13.08,
+            "cache": "load"
+          },
+          {
+            "loadMs": 5,
+            "runMs": 4,
+            "durationMs": 9,
+            "rttMs": 14.27,
+            "cache": "load"
+          },
+          {
+            "loadMs": 6,
+            "runMs": 4,
+            "durationMs": 11,
+            "rttMs": 14.98,
+            "cache": "load"
+          },
+          {
+            "loadMs": 5,
+            "runMs": 5,
+            "durationMs": 10,
+            "rttMs": 14.83,
+            "cache": "load"
+          },
+          {
+            "loadMs": 5,
+            "runMs": 5,
+            "durationMs": 11,
+            "rttMs": 15.4,
+            "cache": "load"
+          },
+          {
+            "loadMs": 5,
+            "runMs": 4,
+            "durationMs": 9,
+            "rttMs": 13.06,
+            "cache": "load"
+          },
+          {
+            "loadMs": 6,
+            "runMs": 4,
+            "durationMs": 10,
+            "rttMs": 14.97,
+            "cache": "load"
+          },
+          {
+            "loadMs": 5,
+            "runMs": 4,
+            "durationMs": 10,
+            "rttMs": 13.58,
+            "cache": "load"
+          },
+          {
+            "loadMs": 5,
+            "runMs": 4,
+            "durationMs": 10,
+            "rttMs": 13.75,
+            "cache": "load"
+          },
+          {
+            "loadMs": 5,
+            "runMs": 4,
+            "durationMs": 9,
+            "rttMs": 15.23,
+            "cache": "load"
+          },
+          {
+            "loadMs": 5,
+            "runMs": 4,
+            "durationMs": 9,
+            "rttMs": 13.35,
+            "cache": "load"
+          },
+          {
+            "loadMs": 5,
+            "runMs": 4,
+            "durationMs": 9,
+            "rttMs": 13.14,
+            "cache": "load"
+          },
+          {
+            "loadMs": 6,
+            "runMs": 4,
+            "durationMs": 10,
+            "rttMs": 14.54,
+            "cache": "load"
+          },
+          {
+            "loadMs": 5,
+            "runMs": 5,
+            "durationMs": 10,
+            "rttMs": 14.82,
+            "cache": "load"
+          },
+          {
+            "loadMs": 5,
+            "runMs": 4,
+            "durationMs": 9,
+            "rttMs": 12.98,
+            "cache": "load"
+          },
+          {
+            "loadMs": 5,
+            "runMs": 4,
+            "durationMs": 9,
+            "rttMs": 15.36,
+            "cache": "load"
+          }
+        ],
+        "wallMs": 290.4
+      },
+      "cold get(new id), sequential": {
+        "samples": [
+          {
+            "loadMs": 6,
+            "runMs": 4,
+            "durationMs": 10,
+            "rttMs": 14,
+            "cache": "get"
+          },
+          {
+            "loadMs": 6,
+            "runMs": 4,
+            "durationMs": 10,
+            "rttMs": 13.36,
+            "cache": "get"
+          },
+          {
+            "loadMs": 5,
+            "runMs": 5,
+            "durationMs": 10,
+            "rttMs": 14.41,
+            "cache": "get"
+          },
+          {
+            "loadMs": 6,
+            "runMs": 4,
+            "durationMs": 10,
+            "rttMs": 13.51,
+            "cache": "get"
+          },
+          {
+            "loadMs": 6,
+            "runMs": 5,
+            "durationMs": 11,
+            "rttMs": 16.02,
+            "cache": "get"
+          },
+          {
+            "loadMs": 5,
+            "runMs": 4,
+            "durationMs": 9,
+            "rttMs": 14.76,
+            "cache": "get"
+          },
+          {
+            "loadMs": 5,
+            "runMs": 4,
+            "durationMs": 10,
+            "rttMs": 13.69,
+            "cache": "get"
+          },
+          {
+            "loadMs": 6,
+            "runMs": 4,
+            "durationMs": 10,
+            "rttMs": 14.88,
+            "cache": "get"
+          },
+          {
+            "loadMs": 6,
+            "runMs": 4,
+            "durationMs": 10,
+            "rttMs": 14.18,
+            "cache": "get"
+          },
+          {
+            "loadMs": 6,
+            "runMs": 4,
+            "durationMs": 10,
+            "rttMs": 14.08,
+            "cache": "get"
+          },
+          {
+            "loadMs": 6,
+            "runMs": 4,
+            "durationMs": 10,
+            "rttMs": 14.14,
+            "cache": "get"
+          },
+          {
+            "loadMs": 6,
+            "runMs": 4,
+            "durationMs": 11,
+            "rttMs": 14.2,
+            "cache": "get"
+          },
+          {
+            "loadMs": 5,
+            "runMs": 4,
+            "durationMs": 9,
+            "rttMs": 14.17,
+            "cache": "get"
+          },
+          {
+            "loadMs": 6,
+            "runMs": 4,
+            "durationMs": 10,
+            "rttMs": 13.79,
+            "cache": "get"
+          },
+          {
+            "loadMs": 6,
+            "runMs": 5,
+            "durationMs": 11,
+            "rttMs": 15,
+            "cache": "get"
+          },
+          {
+            "loadMs": 6,
+            "runMs": 5,
+            "durationMs": 11,
+            "rttMs": 14.69,
+            "cache": "get"
+          },
+          {
+            "loadMs": 5,
+            "runMs": 5,
+            "durationMs": 11,
+            "rttMs": 14.18,
+            "cache": "get"
+          },
+          {
+            "loadMs": 5,
+            "runMs": 6,
+            "durationMs": 11,
+            "rttMs": 15.4,
+            "cache": "get"
+          },
+          {
+            "loadMs": 6,
+            "runMs": 4,
+            "durationMs": 10,
+            "rttMs": 14.38,
+            "cache": "get"
+          },
+          {
+            "loadMs": 5,
+            "runMs": 5,
+            "durationMs": 11,
+            "rttMs": 13.69,
+            "cache": "get"
+          }
+        ],
+        "wallMs": 287
+      },
+      "warm get(same id), sequential": {
+        "samples": [
+          {
+            "loadMs": 0,
+            "runMs": 1,
+            "durationMs": 1,
+            "rttMs": 6.39,
+            "cache": "get"
+          },
+          {
+            "loadMs": 1,
+            "runMs": 0,
+            "durationMs": 1,
+            "rttMs": 4.66,
+            "cache": "get"
+          },
+          {
+            "loadMs": 0,
+            "runMs": 1,
+            "durationMs": 1,
+            "rttMs": 5.24,
+            "cache": "get"
+          },
+          {
+            "loadMs": 0,
+            "runMs": 1,
+            "durationMs": 2,
+            "rttMs": 5.79,
+            "cache": "get"
+          },
+          {
+            "loadMs": 0,
+            "runMs": 1,
+            "durationMs": 1,
+            "rttMs": 6.14,
+            "cache": "get"
+          },
+          {
+            "loadMs": 1,
+            "runMs": 0,
+            "durationMs": 1,
+            "rttMs": 5.09,
+            "cache": "get"
+          },
+          {
+            "loadMs": 1,
+            "runMs": 0,
+            "durationMs": 1,
+            "rttMs": 5.56,
+            "cache": "get"
+          },
+          {
+            "loadMs": 0,
+            "runMs": 1,
+            "durationMs": 1,
+            "rttMs": 5.41,
+            "cache": "get"
+          },
+          {
+            "loadMs": 1,
+            "runMs": 0,
+            "durationMs": 1,
+            "rttMs": 6.43,
+            "cache": "get"
+          },
+          {
+            "loadMs": 0,
+            "runMs": 2,
+            "durationMs": 2,
+            "rttMs": 7.1,
+            "cache": "get"
+          },
+          {
+            "loadMs": 1,
+            "runMs": 0,
+            "durationMs": 1,
+            "rttMs": 7.54,
+            "cache": "get"
+          },
+          {
+            "loadMs": 0,
+            "runMs": 1,
+            "durationMs": 1,
+            "rttMs": 5.23,
+            "cache": "get"
+          },
+          {
+            "loadMs": 0,
+            "runMs": 1,
+            "durationMs": 1,
+            "rttMs": 5.06,
+            "cache": "get"
+          },
+          {
+            "loadMs": 0,
+            "runMs": 1,
+            "durationMs": 1,
+            "rttMs": 4.27,
+            "cache": "get"
+          },
+          {
+            "loadMs": 0,
+            "runMs": 1,
+            "durationMs": 1,
+            "rttMs": 4.74,
+            "cache": "get"
+          },
+          {
+            "loadMs": 0,
+            "runMs": 1,
+            "durationMs": 1,
+            "rttMs": 4.79,
+            "cache": "get"
+          },
+          {
+            "loadMs": 0,
+            "runMs": 0,
+            "durationMs": 0,
+            "rttMs": 5.98,
+            "cache": "get"
+          },
+          {
+            "loadMs": 0,
+            "runMs": 0,
+            "durationMs": 0,
+            "rttMs": 4.89,
+            "cache": "get"
+          },
+          {
+            "loadMs": 0,
+            "runMs": 0,
+            "durationMs": 0,
+            "rttMs": 7.63,
+            "cache": "get"
+          },
+          {
+            "loadMs": 0,
+            "runMs": 1,
+            "durationMs": 1,
+            "rttMs": 5.84,
+            "cache": "get"
+          }
+        ],
+        "wallMs": 114.1
+      },
+      "cold load(), 20 concurrent": {
+        "samples": [
+          {
+            "loadMs": 7,
+            "runMs": 16,
+            "durationMs": 24,
+            "rttMs": 37.3,
+            "cache": "load"
+          },
+          {
+            "loadMs": 108,
+            "runMs": 84,
+            "durationMs": 192,
+            "rttMs": 286.36,
+            "cache": "load"
+          },
+          {
+            "loadMs": 107,
+            "runMs": 84,
+            "durationMs": 192,
+            "rttMs": 286.33,
+            "cache": "load"
+          },
+          {
+            "loadMs": 107,
+            "runMs": 84,
+            "durationMs": 191,
+            "rttMs": 286.26,
+            "cache": "load"
+          },
+          {
+            "loadMs": 107,
+            "runMs": 84,
+            "durationMs": 191,
+            "rttMs": 286.23,
+            "cache": "load"
+          },
+          {
+            "loadMs": 107,
+            "runMs": 84,
+            "durationMs": 191,
+            "rttMs": 286.2,
+            "cache": "load"
+          },
+          {
+            "loadMs": 107,
+            "runMs": 84,
+            "durationMs": 191,
+            "rttMs": 286.16,
+            "cache": "load"
+          },
+          {
+            "loadMs": 107,
+            "runMs": 84,
+            "durationMs": 191,
+            "rttMs": 286.16,
+            "cache": "load"
+          },
+          {
+            "loadMs": 106,
+            "runMs": 84,
+            "durationMs": 191,
+            "rttMs": 286.06,
+            "cache": "load"
+          },
+          {
+            "loadMs": 105,
+            "runMs": 84,
+            "durationMs": 190,
+            "rttMs": 286.06,
+            "cache": "load"
+          },
+          {
+            "loadMs": 105,
+            "runMs": 84,
+            "durationMs": 189,
+            "rttMs": 286.05,
+            "cache": "load"
+          },
+          {
+            "loadMs": 105,
+            "runMs": 84,
+            "durationMs": 189,
+            "rttMs": 286.03,
+            "cache": "load"
+          },
+          {
+            "loadMs": 105,
+            "runMs": 84,
+            "durationMs": 189,
+            "rttMs": 286.03,
+            "cache": "load"
+          },
+          {
+            "loadMs": 105,
+            "runMs": 84,
+            "durationMs": 189,
+            "rttMs": 285.88,
+            "cache": "load"
+          },
+          {
+            "loadMs": 105,
+            "runMs": 84,
+            "durationMs": 189,
+            "rttMs": 285.85,
+            "cache": "load"
+          },
+          {
+            "loadMs": 104,
+            "runMs": 84,
+            "durationMs": 188,
+            "rttMs": 285.78,
+            "cache": "load"
+          },
+          {
+            "loadMs": 104,
+            "runMs": 85,
+            "durationMs": 189,
+            "rttMs": 285.71,
+            "cache": "load"
+          },
+          {
+            "loadMs": 104,
+            "runMs": 85,
+            "durationMs": 189,
+            "rttMs": 285.74,
+            "cache": "load"
+          },
+          {
+            "loadMs": 104,
+            "runMs": 85,
+            "durationMs": 189,
+            "rttMs": 285.56,
+            "cache": "load"
+          },
+          {
+            "loadMs": 104,
+            "runMs": 85,
+            "durationMs": 189,
+            "rttMs": 285.64,
+            "cache": "load"
+          }
+        ],
+        "wallMs": 288.2
+      },
+      "warm get(same id), 20 concurrent": {
+        "samples": [
+          {
+            "loadMs": 0,
+            "runMs": 1,
+            "durationMs": 1,
+            "rttMs": 18.47,
+            "cache": "get"
+          },
+          {
+            "loadMs": 2,
+            "runMs": 4,
+            "durationMs": 6,
+            "rttMs": 30.12,
+            "cache": "get"
+          },
+          {
+            "loadMs": 1,
+            "runMs": 5,
+            "durationMs": 6,
+            "rttMs": 29.53,
+            "cache": "get"
+          },
+          {
+            "loadMs": 1,
+            "runMs": 5,
+            "durationMs": 6,
+            "rttMs": 28.75,
+            "cache": "get"
+          },
+          {
+            "loadMs": 4,
+            "runMs": 6,
+            "durationMs": 10,
+            "rttMs": 51.16,
+            "cache": "get"
+          },
+          {
+            "loadMs": 3,
+            "runMs": 7,
+            "durationMs": 10,
+            "rttMs": 72.98,
+            "cache": "get"
+          },
+          {
+            "loadMs": 3,
+            "runMs": 7,
+            "durationMs": 10,
+            "rttMs": 72.36,
+            "cache": "get"
+          },
+          {
+            "loadMs": 3,
+            "runMs": 7,
+            "durationMs": 10,
+            "rttMs": 71.82,
+            "cache": "get"
+          },
+          {
+            "loadMs": 3,
+            "runMs": 7,
+            "durationMs": 10,
+            "rttMs": 71.88,
+            "cache": "get"
+          },
+          {
+            "loadMs": 3,
+            "runMs": 7,
+            "durationMs": 10,
+            "rttMs": 72.13,
+            "cache": "get"
+          },
+          {
+            "loadMs": 3,
+            "runMs": 7,
+            "durationMs": 10,
+            "rttMs": 72.07,
+            "cache": "get"
+          },
+          {
+            "loadMs": 3,
+            "runMs": 7,
+            "durationMs": 10,
+            "rttMs": 72.03,
+            "cache": "get"
+          },
+          {
+            "loadMs": 3,
+            "runMs": 7,
+            "durationMs": 10,
+            "rttMs": 71.63,
+            "cache": "get"
+          },
+          {
+            "loadMs": 3,
+            "runMs": 7,
+            "durationMs": 10,
+            "rttMs": 71.9,
+            "cache": "get"
+          },
+          {
+            "loadMs": 3,
+            "runMs": 7,
+            "durationMs": 10,
+            "rttMs": 71.87,
+            "cache": "get"
+          },
+          {
+            "loadMs": 3,
+            "runMs": 7,
+            "durationMs": 10,
+            "rttMs": 71.81,
+            "cache": "get"
+          },
+          {
+            "loadMs": 2,
+            "runMs": 7,
+            "durationMs": 10,
+            "rttMs": 71.75,
+            "cache": "get"
+          },
+          {
+            "loadMs": 2,
+            "runMs": 8,
+            "durationMs": 10,
+            "rttMs": 70.41,
+            "cache": "get"
+          },
+          {
+            "loadMs": 2,
+            "runMs": 8,
+            "durationMs": 10,
+            "rttMs": 70.21,
+            "cache": "get"
+          },
+          {
+            "loadMs": 2,
+            "runMs": 8,
+            "durationMs": 10,
+            "rttMs": 72.13,
+            "cache": "get"
+          }
+        ],
+        "wallMs": 77
+      },
+      "cold load(), +991 KB unused module": {
+        "samples": [
+          {
+            "loadMs": 50,
+            "runMs": 4,
+            "durationMs": 54,
+            "rttMs": 75.15,
+            "cache": "load"
+          },
+          {
+            "loadMs": 52,
+            "runMs": 6,
+            "durationMs": 60,
+            "rttMs": 72.93,
+            "cache": "load"
+          },
+          {
+            "loadMs": 52,
+            "runMs": 5,
+            "durationMs": 58,
+            "rttMs": 72.14,
+            "cache": "load"
+          },
+          {
+            "loadMs": 41,
+            "runMs": 4,
+            "durationMs": 45,
+            "rttMs": 57.45,
+            "cache": "load"
+          },
+          {
+            "loadMs": 42,
+            "runMs": 4,
+            "durationMs": 46,
+            "rttMs": 58.76,
+            "cache": "load"
+          },
+          {
+            "loadMs": 42,
+            "runMs": 5,
+            "durationMs": 48,
+            "rttMs": 59.73,
+            "cache": "load"
+          },
+          {
+            "loadMs": 40,
+            "runMs": 5,
+            "durationMs": 46,
+            "rttMs": 56.51,
+            "cache": "load"
+          },
+          {
+            "loadMs": 39,
+            "runMs": 5,
+            "durationMs": 44,
+            "rttMs": 57.73,
+            "cache": "load"
+          },
+          {
+            "loadMs": 47,
+            "runMs": 5,
+            "durationMs": 52,
+            "rttMs": 68.68,
+            "cache": "load"
+          },
+          {
+            "loadMs": 42,
+            "runMs": 5,
+            "durationMs": 48,
+            "rttMs": 67.84,
+            "cache": "load"
+          },
+          {
+            "loadMs": 41,
+            "runMs": 4,
+            "durationMs": 45,
+            "rttMs": 59.46,
+            "cache": "load"
+          },
+          {
+            "loadMs": 40,
+            "runMs": 5,
+            "durationMs": 45,
+            "rttMs": 55.34,
+            "cache": "load"
+          },
+          {
+            "loadMs": 52,
+            "runMs": 7,
+            "durationMs": 59,
+            "rttMs": 71.65,
+            "cache": "load"
+          },
+          {
+            "loadMs": 39,
+            "runMs": 5,
+            "durationMs": 45,
+            "rttMs": 56.58,
+            "cache": "load"
+          },
+          {
+            "loadMs": 44,
+            "runMs": 4,
+            "durationMs": 48,
+            "rttMs": 58.31,
+            "cache": "load"
+          },
+          {
+            "loadMs": 39,
+            "runMs": 4,
+            "durationMs": 44,
+            "rttMs": 55.39,
+            "cache": "load"
+          },
+          {
+            "loadMs": 39,
+            "runMs": 5,
+            "durationMs": 45,
+            "rttMs": 55.34,
+            "cache": "load"
+          },
+          {
+            "loadMs": 39,
+            "runMs": 5,
+            "durationMs": 44,
+            "rttMs": 55.91,
+            "cache": "load"
+          },
+          {
+            "loadMs": 53,
+            "runMs": 5,
+            "durationMs": 59,
+            "rttMs": 74.3,
+            "cache": "load"
+          },
+          {
+            "loadMs": 41,
+            "runMs": 5,
+            "durationMs": 47,
+            "rttMs": 59.77,
+            "cache": "load"
+          }
+        ],
+        "wallMs": 1249.6
+      }
+    }
+  },
+  "processes": {
+    "hogServer": {
+      "graceful": false,
+      "leftover": []
+    },
+    "mainServer": {
+      "graceful": true,
+      "leftover": []
+    }
+  },
+  "manifest": {
+    "tests": 45
+  },
+  "redactedExample": {
+    "failed": 15,
+    "first": {
+      "file": "<hidden>",
+      "name": "<hidden> #1",
+      "message": "<redacted>",
+      "hidden": true
+    },
+    "hidden": {
+      "total": 25,
+      "passed": 10,
+      "failed": 15
+    }
+  },
+  "finishedAt": "2026-10-03T06:06:53.874Z"
+}

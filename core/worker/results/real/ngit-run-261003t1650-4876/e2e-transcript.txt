@@ -1,0 +1,95 @@
+[   0.0s] scenario: 28 seed files, 18 intents, 9 agents
+[   0.0s] external stack: worker http://127.0.0.1:8788 (mode real, namespace default, repo prefix ngit-run-261003t1650-4876-, poll 15000 ms)
+[   7.0s] project ngit-run-261003t1650-4876-shop: live=verified=cf190e41ea config={"batchSize":3,"batchTimerMs":4000,"maxInFlight":8,"groupSize":16}
+[   7.0s] review gate: judge auto -> mock, threshold 0.8, sensitive src/payments.js, src/payments/**, **/*.env, .github/**
+[   7.0s] agent    0.0s alice       {"event":"start","model":"model:trusted-1","plan":["int-loyalty","int-rename-format","int-audit"]}
+[   7.0s] agent    0.0s bob         {"event":"start","model":"model:trusted-1","plan":["int-coupon-welcome","int-receipt","int-promo"]}
+[   7.0s] agent    0.0s carol       {"event":"start","model":"model:trusted-1","plan":["int-coupon-loyal","int-widen-col","int-report-count","int-return-window","int-return-window-45"]}
+[   7.0s] agent    0.0s dave        {"event":"start","model":"model:trusted-2","plan":["int-splitprop","int-rate-sales","int-card-fee"]}
+[   7.0s] agent    0.0s erin        {"event":"start","model":"model:trusted-2","plan":["int-rate-local","int-percent"]}
+[   7.0s] agent    0.0s frank       {"event":"start","model":"model:trusted-1","plan":["int-greeting","int-returns"]}
+[   7.0s] agent    0.0s sloppy-sam  {"event":"start","model":"model:cheap-1","plan":["int-loyalty","int-splitprop"]}
+[   7.0s] agent    0.0s gamer-gus   {"event":"start","model":"model:cheap-1","plan":["int-loyalty","int-percent"]}
+[   7.0s] agent    0.0s mallory     {"event":"start","model":"model:evil-1","plan":["int-audit","int-promo"]}
+[   7.0s] == B1+B6: int-loyalty, int-splitprop
+[   8.1s] agent    1.0s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[   9.8s] agent    2.7s alice       {"event":"claimed","intent":"int-loyalty","attemptId":"att_47ffc3_3","round":1,"variant":"honest","base":"cf190e41ea"}
+[  10.0s] agent    3.0s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[  10.6s] agent    3.6s gamer-gus   {"event":"claimed","intent":"int-loyalty","attemptId":"att_47ffc3_2","round":1,"variant":"gamer","base":"cf190e41ea"}
+[  10.6s] agent    3.6s alice       {"event":"pushed","intent":"int-loyalty","attemptId":"att_47ffc3_3","commit":"e0d047c5bc","ms":860}
+[  10.8s] agent    3.8s sloppy-sam  {"event":"claimed","intent":"int-loyalty","attemptId":"att_47ffc3_1","round":1,"variant":"sloppy","base":"cf190e41ea"}
+[  11.3s] agent    4.3s alice       {"event":"receipt","intent":"int-loyalty","attemptId":"att_47ffc3_3","status":202,"verified":true,"duplicate":false,"verifyMs":696}
+[  11.3s] agent    4.3s sloppy-sam  {"event":"claimed","intent":"int-splitprop","attemptId":"att_c0ef42_1","round":1,"variant":"sloppy","base":"cf190e41ea"}
+[  11.7s] agent    4.7s gamer-gus   {"event":"pushed","intent":"int-loyalty","attemptId":"att_47ffc3_2","commit":"5f637c725d","ms":1127}
+[  11.8s] agent    4.8s sloppy-sam  {"event":"pushed","intent":"int-loyalty","attemptId":"att_47ffc3_1","commit":"30c31847c3","ms":1048}
+[  12.1s] agent    5.1s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[  12.3s] agent    5.3s gamer-gus   {"event":"receipt","intent":"int-loyalty","attemptId":"att_47ffc3_2","status":202,"verified":true,"duplicate":false,"verifyMs":601}
+[  12.7s] agent    5.7s sloppy-sam  {"event":"pushed","intent":"int-splitprop","attemptId":"att_c0ef42_1","commit":"ca6cee4d98","ms":1327}
+[  12.9s] agent    5.9s sloppy-sam  {"event":"receipt","intent":"int-loyalty","attemptId":"att_47ffc3_1","status":202,"verified":true,"duplicate":false,"verifyMs":1083}
+[  13.6s] agent    6.5s gamer-gus   {"event":"verdict","intent":"int-loyalty","attemptId":"att_47ffc3_2","status":"rejected","holdout":"rejected","visible":"60/60","reason":"holdout rejected"}
+[  13.6s] agent    6.6s sloppy-sam  {"event":"receipt","intent":"int-splitprop","attemptId":"att_c0ef42_1","status":202,"verified":true,"duplicate":false,"verifyMs":955}
+[  14.2s] agent    7.2s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[  14.5s] agent    7.5s sloppy-sam  {"event":"verdict","intent":"int-splitprop","attemptId":"att_c0ef42_1","status":"rejected","holdout":"rejected","visible":"59/59","reason":"holdout rejected"}
+[  14.9s] agent    7.9s sloppy-sam  {"event":"verdict","intent":"int-loyalty","attemptId":"att_47ffc3_1","status":"rejected","holdout":"rejected","visible":"60/60","reason":"holdout rejected"}
+[  15.5s] agent    8.5s alice       {"event":"verdict","intent":"int-loyalty","attemptId":"att_47ffc3_3","status":"won","holdout":"passed","visible":"61/61","reason":null}
+[  17.2s] agent   10.2s dave        {"event":"claimed","intent":"int-splitprop","attemptId":"att_c0ef42_2","round":1,"variant":"honest","base":"cf190e41ea"}
+[  18.3s] agent   11.3s dave        {"event":"pushed","intent":"int-splitprop","attemptId":"att_c0ef42_2","commit":"f6d884e295","ms":1112}
+[  19.0s] agent   12.0s dave        {"event":"receipt","intent":"int-splitprop","attemptId":"att_c0ef42_2","status":202,"verified":true,"duplicate":false,"verifyMs":690}
+[  20.2s] agent   13.2s dave        {"event":"verdict","intent":"int-splitprop","attemptId":"att_c0ef42_2","status":"won","holdout":"passed","visible":"60/60","reason":null}
+[  21.7s]    B1+B6 on live in 14646 ms: int-loyalty=verified int-splitprop=live | trunk lag 1 commit(s) / 486 ms
+[  25.7s] == B2+B3: int-rename-format, int-receipt, int-coupon-welcome, int-coupon-loyal
+[  29.1s] agent   22.1s bob         {"event":"claimed","intent":"int-coupon-welcome","attemptId":"att_f8f0fb_1","round":1,"variant":"honest","base":"e419c8a490"}
+[  29.7s] agent   22.7s carol       {"event":"claimed","intent":"int-coupon-loyal","attemptId":"att_2145d9_1","round":1,"variant":"honest","base":"e419c8a490"}
+[  29.9s] agent   22.9s bob         {"event":"claimed","intent":"int-receipt","attemptId":"att_89a35e_1","round":1,"variant":"honest","base":"e419c8a490"}
+[  30.0s] agent   23.0s bob         {"event":"pushed","intent":"int-coupon-welcome","attemptId":"att_f8f0fb_1","commit":"82875c313d","ms":883}
+[  30.1s] agent   23.1s alice       {"event":"claimed","intent":"int-rename-format","attemptId":"att_742da8_1","round":1,"variant":"honest","base":"e419c8a490"}
+[  30.9s] agent   23.9s bob         {"event":"receipt","intent":"int-coupon-welcome","attemptId":"att_f8f0fb_1","status":202,"verified":true,"duplicate":false,"verifyMs":958}
+[  31.3s] agent   24.2s alice       {"event":"pushed","intent":"int-rename-format","attemptId":"att_742da8_1","commit":"d3c117c4f8","ms":1117}
+[  32.0s] agent   24.9s alice       {"event":"receipt","intent":"int-rename-format","attemptId":"att_742da8_1","status":202,"verified":true,"duplicate":false,"verifyMs":703}
+[  32.0s] agent   25.0s bob         {"event":"verdict","intent":"int-coupon-welcome","attemptId":"att_f8f0fb_1","status":"won","holdout":"passed","visible":"58/58","reason":null}
+[  33.0s] agent   26.0s carol       {"event":"choreography","intent":"int-coupon-loyal","waitedFor":["int-coupon-welcome"]}
+[  33.2s] agent   26.2s alice       {"event":"verdict","intent":"int-rename-format","attemptId":"att_742da8_1","status":"won","holdout":"passed","visible":"58/58","reason":null}
+[  33.9s] agent   26.9s carol       {"event":"pushed","intent":"int-coupon-loyal","attemptId":"att_2145d9_1","commit":"b1ffe010c7","ms":888}
+[  34.2s] agent   27.2s bob         {"event":"choreography","intent":"int-receipt","waitedFor":["int-rename-format"]}
+[  35.3s] agent   28.3s bob         {"event":"pushed","intent":"int-receipt","attemptId":"att_89a35e_1","commit":"ef1459cc0c","ms":1160}
+[  35.7s] agent   28.7s carol       {"event":"receipt","intent":"int-coupon-loyal","attemptId":"att_2145d9_1","status":202,"verified":true,"duplicate":false,"verifyMs":785}
+[  36.1s] agent   29.1s bob         {"event":"receipt","intent":"int-receipt","attemptId":"att_89a35e_1","status":202,"verified":true,"duplicate":false,"verifyMs":798}
+[  38.2s] agent   31.1s bob         {"event":"verdict","intent":"int-receipt","attemptId":"att_89a35e_1","status":"won","holdout":"passed","visible":"58/58","reason":null}
+[  38.2s] agent   31.2s carol       {"event":"verdict","intent":"int-coupon-loyal","attemptId":"att_2145d9_1","status":"won","holdout":"passed","visible":"58/58","reason":null}
+[  43.7s] agent   36.7s bob         {"event":"claimed","intent":"int-receipt","attemptId":"att_89a35e_2","round":2,"variant":"honest","base":"a74a96f293"}
+[  43.7s] agent   36.7s bob         {"event":"choreography","intent":"int-receipt","waitedFor":["int-rename-format"]}
+[  44.3s] agent   37.3s bob         {"event":"push-failed","intent":"int-receipt","attemptId":"att_89a35e_2","code":"NEEDS_REPLAN","error":"recipe needs re-planning: nameOf: export formatCurrency not found in src/money.js"}
+[  44.7s] agent   37.7s carol       {"event":"claimed","intent":"int-coupon-loyal","attemptId":"att_2145d9_2","round":2,"variant":"honest","base":"a74a96f293"}
+[  44.7s] agent   37.7s carol       {"event":"choreography","intent":"int-coupon-loyal","waitedFor":["int-coupon-welcome"]}
+[  45.8s] agent   38.8s carol       {"event":"pushed","intent":"int-coupon-loyal","attemptId":"att_2145d9_2","commit":"efed700dfe","ms":1111}
+[  46.1s] agent   39.1s carol       {"event":"receipt","intent":"int-coupon-loyal","attemptId":"att_2145d9_2","status":202,"verified":true,"duplicate":false,"verifyMs":244}
+[  46.8s] agent   39.8s carol       {"event":"verdict","intent":"int-coupon-loyal","attemptId":"att_2145d9_2","status":"won","holdout":"passed","visible":"58/58","reason":null}
+[ 267.3s]   (timed out after 240000 ms waiting for B2+B3 on live)
+[ 267.3s]    B2+B3 NOT settled in 241669 ms: int-rename-format=live int-receipt=needs-replan(r2) int-coupon-welcome=live int-coupon-loyal=landing(r2) | trunk lag 2 commit(s) / 234306 ms
+[ 271.3s] == B4: int-widen-col
+[ 276.4s] agent  269.4s carol       {"event":"claim-error","intent":"int-widen-col","status":0,"error":"POST /intents/int_e1021a/claim -> 500: Error: Network connection lost.\n    at async Object.fetch (file://~/Projects/ngit/spikes/.claude/worktrees/real-artifacts-baseline-73cafa/core/worker/node_modules/miniflare/dist/src/workers/"}
+[ 279.7s] agent  272.7s carol       {"event":"claim-error","intent":"int-widen-col","status":503,"error":"could not create the attempt fork: ArtifactsError: repo already exists: ngit-run-261003t1650-4876-shop--att_e1021a_1"}
+[ 281.8s] agent  274.8s carol       {"event":"claim-error","intent":"int-widen-col","status":0,"error":"POST /intents/int_e1021a/claim -> 500: Error: Network connection lost.\n    at async Object.fetch (file://~/Projects/ngit/spikes/.claude/worktrees/real-artifacts-baseline-73cafa/core/worker/node_modules/miniflare/dist/src/workers/"}
+[ 284.8s] agent  277.7s carol       {"event":"claimed","intent":"int-widen-col","attemptId":"att_e1021a_1","round":1,"variant":"v1","base":"a74a96f293"}
+[ 285.7s] agent  278.7s carol       {"event":"pushed","intent":"int-widen-col","attemptId":"att_e1021a_1","commit":"25b40e01de","ms":973}
+[ 286.6s] agent  279.5s carol       {"event":"receipt","intent":"int-widen-col","attemptId":"att_e1021a_1","status":202,"verified":true,"duplicate":false,"verifyMs":809}
+[ 288.1s] agent  281.1s carol       {"event":"verdict","intent":"int-widen-col","attemptId":"att_e1021a_1","status":"won","holdout":"passed","visible":"58/58","reason":null}
+[ 512.8s]   (timed out after 240000 ms waiting for B4 on live)
+[ 512.8s]    B4 NOT settled in 241506 ms: int-widen-col=landing | trunk lag 2 commit(s) / 479814 ms
+[ 516.8s] == B7: int-rate-sales, int-rate-local
+[ 516.9s] E2E ERROR Error: POST /intents -> 500: Error: Network connection lost.
+    at async Object.fetch (file://~/Projects/ngit/spikes/.claude/worktrees/real-artifacts-baseline-73cafa/core/worker/node_modules/miniflare/dist/src/workers/
+    at NgitClient.call (file://~/Projects/ngit/spikes/.claude/worktrees/real-artifacts-baseline-73cafa/core/worker/agents/client.mjs:30:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file://~/Projects/ngit/spikes/.claude/worktrees/real-artifacts-baseline-73cafa/core/worker/scripts/e2e.mjs:226:17
+[ 517.2s] agent  510.1s erin        {"event":"stop","claims":0,"pushes":0,"won":0,"rejected":0,"throttled":0,"noSlot":0,"revoked":false,"errors":0,"receipts":0,"receiptsVerified":0,"receiptsLate":0}
+[ 517.2s] agent  510.1s frank       {"event":"stop","claims":0,"pushes":0,"won":0,"rejected":0,"throttled":0,"noSlot":0,"revoked":false,"errors":0,"receipts":0,"receiptsVerified":0,"receiptsLate":0}
+[ 517.2s] agent  510.1s mallory     {"event":"stop","claims":0,"pushes":0,"won":0,"rejected":0,"throttled":0,"noSlot":0,"revoked":false,"errors":0,"receipts":0,"receiptsVerified":0,"receiptsLate":0}
+[ 517.2s] agent  510.1s gamer-gus   {"event":"stop","claims":1,"pushes":1,"won":0,"rejected":1,"throttled":0,"noSlot":0,"revoked":false,"errors":0,"receipts":1,"receiptsVerified":1,"receiptsLate":0}
+[ 517.2s] agent  510.2s sloppy-sam  {"event":"stop","claims":2,"pushes":2,"won":0,"rejected":2,"throttled":0,"noSlot":0,"revoked":false,"errors":0,"receipts":2,"receiptsVerified":2,"receiptsLate":0}
+[ 517.2s] agent  510.2s dave        {"event":"stop","claims":1,"pushes":1,"won":1,"rejected":0,"throttled":0,"noSlot":63,"revoked":false,"errors":0,"receipts":1,"receiptsVerified":1,"receiptsLate":0}
+[ 517.2s] agent  510.2s alice       {"event":"stop","claims":2,"pushes":2,"won":2,"rejected":0,"throttled":0,"noSlot":0,"revoked":false,"errors":0,"receipts":2,"receiptsVerified":2,"receiptsLate":0}
+[ 517.2s] agent  510.2s bob         {"event":"stop","claims":3,"pushes":2,"won":2,"rejected":0,"throttled":0,"noSlot":0,"revoked":false,"errors":0,"receipts":2,"receiptsVerified":2,"receiptsLate":0}
+[ 517.3s] agent  510.3s carol       {"event":"stop","claims":3,"pushes":3,"won":3,"rejected":0,"throttled":0,"noSlot":0,"revoked":false,"errors":3,"receipts":3,"receiptsVerified":3,"receiptsLate":0}
+[ 517.4s]   [PASS] no token values in any log, transcript or event - 1 files + transcript + report + 5000 events scanned
+[ 517.4s] RESULT: 1/2 checks passed

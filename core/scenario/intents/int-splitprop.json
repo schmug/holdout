@@ -1,0 +1,24 @@
+{
+  "id": "int-splitprop",
+  "order": 20,
+  "title": "Split an amount proportionally",
+  "goal": "Add splitProportionally(cents, weights) to src/money.js: distribute whole cents across parts in proportion to integer weights, giving any rounding remainder to the earliest, largest-weight parts so the pieces always sum back to cents. Empty or all-zero weights throw.",
+  "scope": [
+    "src/money.js"
+  ],
+  "recipeKind": "codemod",
+  "beats": [
+    "B6"
+  ],
+  "budget": {
+    "maxAttempts": 4,
+    "initialSlots": 1,
+    "deadlineMs": 30000
+  },
+  "visibleTests": {
+    "test/splitprop.visible.test.js": "import { test, assert } from \"holdout:test\";\nimport { splitProportionally } from \"../src/money.js\";\n\ntest(\"even split\", () => assert.deepEqual(splitProportionally(1000, [1, 1]), [500, 500]));\ntest(\"two-to-one split\", () => assert.deepEqual(splitProportionally(900, [1, 2]), [300, 600]));\n"
+  },
+  "hiddenTests": {
+    "test/hidden/splitprop.hidden.test.js": "import { test, assert } from \"holdout:test\";\nimport { splitProportionally, sumCents } from \"../../src/money.js\";\n\ntest(\"pieces always sum back to the total\", () => {\n  for (const [c, w] of [[1000, [1, 1, 1]], [7, [1, 1]], [101, [3, 1]], [1234, [5, 3, 2]]]) {\n    assert.equal(sumCents(splitProportionally(c, w)), c, JSON.stringify([c, w]));\n  }\n});\ntest(\"remainder goes to the largest weight first\", () => assert.deepEqual(splitProportionally(1000, [1, 1, 1]), [334, 333, 333]));\ntest(\"three-way weighted\", () => assert.deepEqual(splitProportionally(100, [3, 1]), [75, 25]));\ntest(\"empty or zero weights throw\", () => {\n  assert.throws(() => splitProportionally(100, []), RangeError);\n  assert.throws(() => splitProportionally(100, [0, 0]), RangeError);\n});\n"
+  }
+}

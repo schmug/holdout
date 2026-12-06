@@ -1,0 +1,24 @@
+{
+  "id": "int-rate-local",
+  "order": 71,
+  "title": "Raise the default tax rate to 8%",
+  "goal": "Set DEFAULT_RATE in src/pricing.js to 0.08.",
+  "scope": [
+    "src/pricing.js"
+  ],
+  "recipeKind": "codemod",
+  "beats": [
+    "B7"
+  ],
+  "budget": {
+    "maxAttempts": 2,
+    "initialSlots": 2,
+    "deadlineMs": 30000
+  },
+  "visibleTests": {
+    "test/rate-local.visible.test.js": "import { test, assert } from \"holdout:test\";\nimport { DEFAULT_RATE, taxFor } from \"../src/pricing.js\";\n\ntest(\"rate is 8%\", () => assert.equal(DEFAULT_RATE, 0.08));\ntest(\"tax uses the new rate\", () => assert.equal(taxFor(10000), 800));\n"
+  },
+  "hiddenTests": {
+    "test/hidden/rate-local.hidden.test.js": "import { test, assert } from \"holdout:test\";\nimport { taxFor } from \"../../src/pricing.js\";\n\ntest(\"rounds at the new rate\", () => assert.equal(taxFor(1250), 100));\n"
+  }
+}

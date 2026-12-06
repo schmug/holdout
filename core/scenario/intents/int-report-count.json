@@ -1,0 +1,24 @@
+{
+  "id": "int-report-count",
+  "order": 62,
+  "title": "Show the order count in the report header",
+  "goal": "Append the order count to the salesReport header in src/report.js, e.g. 'Sales report: $148.89 total (3 orders)'.",
+  "scope": [
+    "src/report.js"
+  ],
+  "recipeKind": "codemod",
+  "beats": [
+    "B5"
+  ],
+  "budget": {
+    "maxAttempts": 3,
+    "initialSlots": 2,
+    "deadlineMs": 30000
+  },
+  "visibleTests": {
+    "test/count.visible.test.js": "import { test, assert } from \"holdout:test\";\nimport { salesReport } from \"../src/report.js\";\n\ntest(\"header shows the order count\", () => {\n  const out = salesReport([{ id: \"A-1\", lines: [], total: 1000 }, { id: \"A-2\", lines: [], total: 2000 }]);\n  assert.ok(out.split(\"\\n\")[0].endsWith(\"$30.00 total (2 orders)\"));\n});\n"
+  },
+  "hiddenTests": {
+    "test/hidden/count.hidden.test.js": "import { test, assert } from \"holdout:test\";\nimport { salesReport } from \"../../src/report.js\";\n\ntest(\"singular is fine too (count is numeric)\", () => {\n  const out = salesReport([{ id: \"A-1\", lines: [], total: 500 }]);\n  assert.ok(out.split(\"\\n\")[0].endsWith(\"$5.00 total (1 orders)\"));\n});\n"
+  }
+}

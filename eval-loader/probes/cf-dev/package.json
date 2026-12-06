@@ -1,0 +1,17 @@
+{
+  "name": "holdout-eval-loader-cf-dev-probe",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "Probe: does the cf CLI (cloudflare.config.ts + Cloudflare Vite plugin) support the Worker Loader binding locally? Reuses ../../src/index.ts.",
+  "scripts": {
+    "dev": "DO_NOT_TRACK=1 CF_SEND_TELEMETRY=false WRANGLER_SEND_METRICS=false CLOUDFLARE_CF_FETCH_ENABLED=false cf dev",
+    "probe": "python3 ../../scripts/reap.py node probe.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2.0.0-beta.sha-52b0dc0e9",
+    "cf": "1.0.0-beta.10",
+    "typescript": "^7.0.2",
+    "vite": "8.3.2"
+  }
+}

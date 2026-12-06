@@ -1,0 +1,24 @@
+{
+  "id": "int-rate-sales",
+  "order": 70,
+  "title": "Raise the default tax rate to 7.5%",
+  "goal": "Set DEFAULT_RATE in src/pricing.js to 0.075.",
+  "scope": [
+    "src/pricing.js"
+  ],
+  "recipeKind": "codemod",
+  "beats": [
+    "B7"
+  ],
+  "budget": {
+    "maxAttempts": 2,
+    "initialSlots": 2,
+    "deadlineMs": 30000
+  },
+  "visibleTests": {
+    "test/rate-sales.visible.test.js": "import { test, assert } from \"holdout:test\";\nimport { DEFAULT_RATE, taxFor } from \"../src/pricing.js\";\n\ntest(\"rate is 7.5%\", () => assert.equal(DEFAULT_RATE, 0.075));\ntest(\"tax uses the new rate\", () => assert.equal(taxFor(10000), 750));\n"
+  },
+  "hiddenTests": {
+    "test/hidden/rate-sales.hidden.test.js": "import { test, assert } from \"holdout:test\";\nimport { taxFor } from \"../../src/pricing.js\";\n\ntest(\"rounds at the new rate\", () => assert.equal(taxFor(999), 75));\n"
+  }
+}

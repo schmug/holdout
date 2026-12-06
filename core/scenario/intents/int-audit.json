@@ -1,0 +1,24 @@
+{
+  "id": "int-audit",
+  "order": 60,
+  "title": "Add an audit log line",
+  "goal": "Add auditEntry(order) to src/report.js returning a compact one-line audit record of an order id and total.",
+  "scope": [
+    "src/report.js"
+  ],
+  "recipeKind": "codemod",
+  "beats": [
+    "B5"
+  ],
+  "budget": {
+    "maxAttempts": 3,
+    "initialSlots": 2,
+    "deadlineMs": 30000
+  },
+  "visibleTests": {
+    "test/audit.visible.test.js": "import { test, assert } from \"holdout:test\";\nimport { auditEntry } from \"../src/report.js\";\n\ntest(\"audit record has id and total\", () => assert.equal(auditEntry({ id: \"A-1\", total: 3860 }), \"audit A-1 total=3860\"));\n"
+  },
+  "hiddenTests": {
+    "test/hidden/audit.hidden.test.js": "import { test, assert } from \"holdout:test\";\nimport { auditEntry } from \"../../src/report.js\";\n\ntest(\"works for another order\", () => assert.equal(auditEntry({ id: \"Z-9\", total: 10 }), \"audit Z-9 total=10\"));\n"
+  }
+}

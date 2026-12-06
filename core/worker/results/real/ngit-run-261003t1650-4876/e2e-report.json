@@ -1,0 +1,89 @@
+{
+  "startedAt": "2026-10-03T16:50:36.926Z",
+  "project": "ngit-run-261003t1650-4876-shop",
+  "events": "receipts",
+  "external": true,
+  "checks": [
+    {
+      "name": "e2e completed without errors",
+      "pass": false,
+      "evidence": "POST /intents -> 500: Error: Network connection lost.\n    at async Object.fetch (file://~/Projects/ngit/spikes/.claude/worktrees/real-artifacts-baseline-73cafa/core/worker/node_modules/miniflare/dist/src/workers/"
+    },
+    {
+      "name": "no token values in any log, transcript or event",
+      "pass": true,
+      "evidence": "1 files + transcript + report + 5000 events scanned"
+    }
+  ],
+  "beats": [
+    {
+      "beat": "B1+B6",
+      "intents": [
+        "int-loyalty",
+        "int-splitprop"
+      ],
+      "settled": true,
+      "ms": 14646,
+      "states": [
+        "int-loyalty=verified",
+        "int-splitprop=live"
+      ],
+      "lag": {
+        "commits": 1,
+        "ms": 486
+      }
+    },
+    {
+      "beat": "B2+B3",
+      "intents": [
+        "int-rename-format",
+        "int-receipt",
+        "int-coupon-welcome",
+        "int-coupon-loyal"
+      ],
+      "settled": false,
+      "ms": 241669,
+      "states": [
+        "int-rename-format=live",
+        "int-receipt=needs-replan(r2)",
+        "int-coupon-welcome=live",
+        "int-coupon-loyal=landing(r2)"
+      ],
+      "lag": {
+        "commits": 2,
+        "ms": 234306
+      }
+    },
+    {
+      "beat": "B4",
+      "intents": [
+        "int-widen-col"
+      ],
+      "settled": false,
+      "ms": 241506,
+      "states": [
+        "int-widen-col=landing"
+      ],
+      "lag": {
+        "commits": 2,
+        "ms": 479814
+      }
+    }
+  ],
+  "health": {
+    "ok": true,
+    "version": "ngit-worker/0.1.0",
+    "harness": "ngit-harness/0.2.0",
+    "mode": "real",
+    "namespace": "default",
+    "repoPrefix": "ngit-run-261003t1650-4876-",
+    "pushPollMs": 15000,
+    "queue": false
+  },
+  "finishedAt": "2026-10-03T16:59:14.282Z",
+  "durationMs": 517356,
+  "summary": {
+    "passed": 1,
+    "total": 2
+  }
+}

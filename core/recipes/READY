@@ -1,0 +1,62 @@
+@holdout/recipes — READY
+Date: 2026-10-03
+
+STATUS: complete. All tests pass; dist bundle built and committed.
+
+COMMANDS AND RESULTS
+  npm run build         -> dist/edit-lib.bundle.mjs (~152 KB, acorn bundled), dist/edit-lib.source.mjs (bundle as a string + sha256), dist/edit-lib.source.d.mts
+  npm test              -> node --test: 28/28 pass (edit-lib on BOTH src and the shipped bundle; run-node; performAttempt vs the Artifacts emulator)
+  npm run test:workerd  -> Dynamic Worker runner in workerd (wrangler 4.147.0, :8815/:8816, under scripts/reap.py): 20/20 pass; no leftover processes
+  npm run typecheck     -> tsc clean (src/runner.ts + test worker)
+
+EXPORTED API
+  holdout:edit  (src/edit-lib.mjs; shipped as dist/edit-lib.bundle.mjs)
+    edit(files: Record<path,string>, ctx?) -> Editor   // ctx: { symbols:{resolve(id)}, intent, base }
+    Editor (chainable; all symbol ids resolved through ctx.symbols.resolve):
+      renameExport(id, newName)                  // def + local refs + importers (aliases) + namespace member access + barrels (transitive); records renames
+      setConst(id, value, {expectOld})           // literal const CAS; NeedsReplan on mismatch
+      addToModule(path, source, {after?})        // append top-level code; merges imports; after = export name or symbol id
+      replaceInFunction(id, from, to, {expectCount?})
+      replaceText(path, from, to, {expectCount?})
+      addParam(id, paramSource)                  // e.g. "opts = {}"
+      insertImport(path, names, from)            // names may be "a as b" or symbol ids (then from derived, follows renames)
+      createFile(path, source, {overwrite?}) / deleteFile(path)
+      resolve/has/nameOf/pathOf/read/paths/files // queries
+      result() -> { changed: Record<path,string>, deleted: string[], renames: {from,to}[], alreadyApplied?: boolean, ops[] }
+    class NeedsReplan(reason, details?)  (.reason, .needsReplan=true);  isNeedsReplan(e)
+    makeContext({symbols,intent,base}); makeResolver(symbols); normalizeResult(out, inputFiles)
+    parseSymbolId, symbolId, serializeLiteral, resolveSpecifier, relativeSpecifier, normalizePath, isValidIdentifier
+    Reserved paths: .holdout/ and .git/ (TypeError if targeted)
+
+  run-node (src/run-node.mjs)
+    runRecipeNode({ recipeSource, files, ctx={symbols?,intent?,base?} })
+      -> { ok:true, changed, deleted, renames, alreadyApplied?, ops, ms }
+       | { ok:false, needsReplan?|error?, phase?, changed:{}, deleted:[], renames:[], ms }
+    rewriteEditImport(source, target); loadRecipe(source); loadEditLib(); recipeMeta(source)
+
+  runner (src/runner.ts)   <- core/worker imports this via relative path
+    runRecipeInWorker(loader /*env.LOADER*/, { recipeSource, files, symbols?, intent?, base?, timeoutMs?=10000, cpuMs?=2000 })
+      -> { ok, changed, deleted, renames, alreadyApplied?, ops?, needsReplan?, error?, phase?, ms, cacheId }
+    recipeCacheId(recipeSource, compatDate?, flags?)  // content hash of CODE only -> LOADER.get(id)
+    recipeWorkerCode(recipeSource, ...)  // WorkerCode: globalOutbound:null, env:{}, Math.random disabled
+    Verified: byte-identical to runRecipeNode; fetch() and Math.random() throw inside the recipe; NeedsReplan -> needsReplan; syntax error -> phase "load"; hang -> deadline; get(id) warm-isolate reuse (files in the request body, not the module).
+
+  perform-attempt (src/perform-attempt.mjs)
+    performAttempt({ remote, token, base, intent, recipePath|recipeSource, postPath?|postSource?, agent:{agentId,model,keyId}, attemptId, recipeKind="codemod", summary, workdir, gitEnv, symbols?, branch="live" })
+      -> { commit, recipeHash, ms, base, changed, deleted, renames, dir }
+    class AttemptError(code, message)  code in NEEDS_REPLAN | RECIPE_ERROR | NO_CHANGE | GIT | INPUT
+    withBearer(gitEnv, token); snapshotTextFiles(dir, env); commitMessage(...); sha256Hex(s); TRAILER_KEYS
+    Clones fork, runs recipe (runRecipeNode), applies changes, writes .holdout/{recipe.mjs,post.test.js?,meta.json}, commits with trailers Intent-Id/Attempt-Id/Agent-Id/Model/Key-Id, pushes live. Token only via git env (http.extraHeader) — never in URLs, config files or error text (asserted).
+
+NOTES FOR THE CONTROL PLANE (core/worker)
+  - Import the runner by relative path: import { runRecipeInWorker } from "../../recipes/src/runner.ts".
+    It needs ../dist/edit-lib.source.mjs (committed); wrangler/esbuild bundles it. The Worker needs a worker_loaders LOADER binding.
+  - For re-derive: pass the ledger's rename map (from->to, null=deleted) as `symbols`; the recipe's symbol-addressed ops follow it.
+  - needsReplan (missing target / failed expectOld) => reopen/needs-replan; never land. alreadyApplied => identical change already present (no-op).
+  - cacheId is keyed by CODE only; reuse get(cacheId) across trees for the same recipe.
+
+KNOWN GAPS
+  - Node runner has no sandbox (agent side only); the platform replays only in Dynamic Workers.
+  - renameExport handles named exports (incl. aliases, namespaces, export-* barrels); it refuses default and namespace re-export renames with NeedsReplan. No cross-file renames of non-exported bindings.
+  - replaceInFunction/replaceText/addToaModule "already applied" is heuristic (checks target text present + source gone); keep from/to distinctive.
+  - limits.cpuMs is enforced in production only (local workerd does not enforce it) — same gap documented in eval-loader/FINDINGS.md; local hangs are caught by the parent deadline / workerd hang detection.

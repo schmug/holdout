@@ -1,0 +1,1476 @@
+{
+ "runs": 160,
+ "changes_per_strategy": 3000,
+ "seeds_per_cell": 10,
+ "headline": {
+  "A": {
+   "landed": [
+    0.632667,
+    0.618667,
+    0.647008,
+    1898,
+    3000
+   ],
+   "correct": [
+    0.632333,
+    0.618667,
+    0.645667,
+    1897,
+    3000
+   ],
+   "silent": [
+    0.000333,
+    0.0,
+    0.001,
+    1,
+    3000
+   ],
+   "landed-merge": [
+    0.632667,
+    0.619333,
+    0.647,
+    1898,
+    3000
+   ],
+   "landed-rederive": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    3000
+   ],
+   "textual-conflict": [
+    0.314333,
+    0.299,
+    0.329333,
+    943,
+    3000
+   ],
+   "semantic-conflict": [
+    0.053,
+    0.044667,
+    0.061667,
+    159,
+    3000
+   ],
+   "needs-replan": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    3000
+   ],
+   "still-failing": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    3000
+   ],
+   "postcheck-rejected": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    3000
+   ]
+  },
+  "B": {
+   "landed": [
+    0.848333,
+    0.834333,
+    0.862667,
+    2545,
+    3000
+   ],
+   "correct": [
+    0.848,
+    0.833667,
+    0.862667,
+    2544,
+    3000
+   ],
+   "silent": [
+    0.000333,
+    0.0,
+    0.001,
+    1,
+    3000
+   ],
+   "landed-merge": [
+    0.541333,
+    0.524333,
+    0.558667,
+    1624,
+    3000
+   ],
+   "landed-rederive": [
+    0.307,
+    0.286992,
+    0.325333,
+    921,
+    3000
+   ],
+   "textual-conflict": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    3000
+   ],
+   "semantic-conflict": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    3000
+   ],
+   "needs-replan": [
+    0.151667,
+    0.136667,
+    0.165333,
+    455,
+    3000
+   ],
+   "still-failing": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    3000
+   ],
+   "postcheck-rejected": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    3000
+   ]
+  },
+  "Bsym": {
+   "landed": [
+    0.939,
+    0.93,
+    0.947667,
+    2817,
+    3000
+   ],
+   "correct": [
+    0.938667,
+    0.929333,
+    0.947008,
+    2816,
+    3000
+   ],
+   "silent": [
+    0.000333,
+    0.0,
+    0.001,
+    1,
+    3000
+   ],
+   "landed-merge": [
+    0.537667,
+    0.519667,
+    0.554,
+    1613,
+    3000
+   ],
+   "landed-rederive": [
+    0.401333,
+    0.384,
+    0.418333,
+    1204,
+    3000
+   ],
+   "textual-conflict": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    3000
+   ],
+   "semantic-conflict": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    3000
+   ],
+   "needs-replan": [
+    0.061,
+    0.052658,
+    0.07,
+    183,
+    3000
+   ],
+   "still-failing": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    3000
+   ],
+   "postcheck-rejected": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    3000
+   ]
+  },
+  "C": {
+   "landed": [
+    0.847667,
+    0.834,
+    0.862,
+    2543,
+    3000
+   ],
+   "correct": [
+    0.847667,
+    0.833333,
+    0.861333,
+    2543,
+    3000
+   ],
+   "silent": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    3000
+   ],
+   "landed-merge": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    3000
+   ],
+   "landed-rederive": [
+    0.847667,
+    0.833667,
+    0.861342,
+    2543,
+    3000
+   ],
+   "textual-conflict": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    3000
+   ],
+   "semantic-conflict": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    3000
+   ],
+   "needs-replan": [
+    0.152333,
+    0.138333,
+    0.166667,
+    457,
+    3000
+   ],
+   "still-failing": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    3000
+   ],
+   "postcheck-rejected": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    3000
+   ]
+  },
+  "Csym": {
+   "landed": [
+    0.939,
+    0.929667,
+    0.947667,
+    2817,
+    3000
+   ],
+   "correct": [
+    0.939,
+    0.930658,
+    0.947667,
+    2817,
+    3000
+   ],
+   "silent": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    3000
+   ],
+   "landed-merge": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    3000
+   ],
+   "landed-rederive": [
+    0.939,
+    0.930333,
+    0.947667,
+    2817,
+    3000
+   ],
+   "textual-conflict": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    3000
+   ],
+   "semantic-conflict": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    3000
+   ],
+   "needs-replan": [
+    0.061,
+    0.052333,
+    0.07,
+    183,
+    3000
+   ],
+   "still-failing": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    3000
+   ],
+   "postcheck-rejected": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    3000
+   ]
+  },
+  "Bnoisy": {
+   "landed": [
+    0.897333,
+    0.888,
+    0.906,
+    2692,
+    3000
+   ],
+   "correct": [
+    0.855667,
+    0.845325,
+    0.865667,
+    2567,
+    3000
+   ],
+   "silent": [
+    0.041667,
+    0.035992,
+    0.048333,
+    125,
+    3000
+   ],
+   "landed-merge": [
+    0.552,
+    0.535667,
+    0.567667,
+    1656,
+    3000
+   ],
+   "landed-rederive": [
+    0.345333,
+    0.329333,
+    0.361333,
+    1036,
+    3000
+   ],
+   "textual-conflict": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    3000
+   ],
+   "semantic-conflict": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    3000
+   ],
+   "needs-replan": [
+    0.058667,
+    0.05,
+    0.067667,
+    176,
+    3000
+   ],
+   "still-failing": [
+    0.044,
+    0.037333,
+    0.051,
+    132,
+    3000
+   ],
+   "postcheck-rejected": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    3000
+   ]
+  },
+  "BnoisyPost": {
+   "landed": [
+    0.853,
+    0.842667,
+    0.863675,
+    2559,
+    3000
+   ],
+   "correct": [
+    0.853,
+    0.842333,
+    0.863333,
+    2559,
+    3000
+   ],
+   "silent": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    3000
+   ],
+   "landed-merge": [
+    0.561667,
+    0.545,
+    0.578,
+    1685,
+    3000
+   ],
+   "landed-rederive": [
+    0.291333,
+    0.276333,
+    0.306333,
+    874,
+    3000
+   ],
+   "textual-conflict": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    3000
+   ],
+   "semantic-conflict": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    3000
+   ],
+   "needs-replan": [
+    0.054667,
+    0.046,
+    0.063,
+    164,
+    3000
+   ],
+   "still-failing": [
+    0.042667,
+    0.036,
+    0.049667,
+    128,
+    3000
+   ],
+   "postcheck-rejected": [
+    0.049667,
+    0.042667,
+    0.056667,
+    149,
+    3000
+   ]
+  }
+ },
+ "rescue": {
+  "B": {
+   "textual": {
+    "landed": [
+     0.651741,
+     0.620567,
+     0.682528,
+     786,
+     1206
+    ],
+    "landed_correct": [
+     0.651741,
+     0.621724,
+     0.683471,
+     786,
+     1206
+    ],
+    "needs_replan": [
+     0.348259,
+     0.315917,
+     0.378865,
+     420,
+     1206
+    ],
+    "still_failing": [
+     0.0,
+     0.0,
+     0.0,
+     0,
+     1206
+    ],
+    "postcheck_rejected": [
+     0.0,
+     0.0,
+     0.0,
+     0,
+     1206
+    ]
+   },
+   "semantic": {
+    "landed": [
+     0.794118,
+     0.72726,
+     0.853113,
+     135,
+     170
+    ],
+    "landed_correct": [
+     0.794118,
+     0.728324,
+     0.853271,
+     135,
+     170
+    ],
+    "needs_replan": [
+     0.205882,
+     0.145157,
+     0.266333,
+     35,
+     170
+    ],
+    "still_failing": [
+     0.0,
+     0.0,
+     0.0,
+     0,
+     170
+    ],
+    "postcheck_rejected": [
+     0.0,
+     0.0,
+     0.0,
+     0,
+     170
+    ]
+   },
+   "any": {
+    "landed": [
+     0.669331,
+     0.638944,
+     0.697994,
+     921,
+     1376
+    ],
+    "landed_correct": [
+     0.669331,
+     0.637219,
+     0.698552,
+     921,
+     1376
+    ],
+    "needs_replan": [
+     0.330669,
+     0.301217,
+     0.360968,
+     455,
+     1376
+    ],
+    "still_failing": [
+     0.0,
+     0.0,
+     0.0,
+     0,
+     1376
+    ],
+    "postcheck_rejected": [
+     0.0,
+     0.0,
+     0.0,
+     0,
+     1376
+    ]
+   }
+  },
+  "Bsym": {
+   "textual": {
+    "landed": [
+     0.85,
+     0.829782,
+     0.869419,
+     1037,
+     1220
+    ],
+    "landed_correct": [
+     0.85,
+     0.829268,
+     0.868763,
+     1037,
+     1220
+    ],
+    "needs_replan": [
+     0.15,
+     0.131106,
+     0.169049,
+     183,
+     1220
+    ],
+    "still_failing": [
+     0.0,
+     0.0,
+     0.0,
+     0,
+     1220
+    ],
+    "postcheck_rejected": [
+     0.0,
+     0.0,
+     0.0,
+     0,
+     1220
+    ]
+   },
+   "semantic": {
+    "landed": [
+     1.0,
+     1.0,
+     1.0,
+     167,
+     167
+    ],
+    "landed_correct": [
+     1.0,
+     1.0,
+     1.0,
+     167,
+     167
+    ],
+    "needs_replan": [
+     0.0,
+     0.0,
+     0.0,
+     0,
+     167
+    ],
+    "still_failing": [
+     0.0,
+     0.0,
+     0.0,
+     0,
+     167
+    ],
+    "postcheck_rejected": [
+     0.0,
+     0.0,
+     0.0,
+     0,
+     167
+    ]
+   },
+   "any": {
+    "landed": [
+     0.868061,
+     0.848785,
+     0.885495,
+     1204,
+     1387
+    ],
+    "landed_correct": [
+     0.868061,
+     0.849482,
+     0.886383,
+     1204,
+     1387
+    ],
+    "needs_replan": [
+     0.131939,
+     0.113651,
+     0.15111,
+     183,
+     1387
+    ],
+    "still_failing": [
+     0.0,
+     0.0,
+     0.0,
+     0,
+     1387
+    ],
+    "postcheck_rejected": [
+     0.0,
+     0.0,
+     0.0,
+     0,
+     1387
+    ]
+   }
+  },
+  "Bnoisy": {
+   "textual": {
+    "landed": [
+     0.755912,
+     0.732775,
+     0.777021,
+     895,
+     1184
+    ],
+    "landed_correct": [
+     0.669764,
+     0.645622,
+     0.694446,
+     793,
+     1184
+    ],
+    "needs_replan": [
+     0.148649,
+     0.128892,
+     0.169828,
+     176,
+     1184
+    ],
+    "still_failing": [
+     0.095439,
+     0.078526,
+     0.112728,
+     113,
+     1184
+    ],
+    "postcheck_rejected": [
+     0.0,
+     0.0,
+     0.0,
+     0,
+     1184
+    ]
+   },
+   "semantic": {
+    "landed": [
+     0.88125,
+     0.842416,
+     0.919759,
+     141,
+     160
+    ],
+    "landed_correct": [
+     0.74375,
+     0.676618,
+     0.804741,
+     119,
+     160
+    ],
+    "needs_replan": [
+     0.0,
+     0.0,
+     0.0,
+     0,
+     160
+    ],
+    "still_failing": [
+     0.11875,
+     0.078565,
+     0.161075,
+     19,
+     160
+    ],
+    "postcheck_rejected": [
+     0.0,
+     0.0,
+     0.0,
+     0,
+     160
+    ]
+   },
+   "any": {
+    "landed": [
+     0.770833,
+     0.750565,
+     0.789552,
+     1036,
+     1344
+    ],
+    "landed_correct": [
+     0.678571,
+     0.656928,
+     0.700293,
+     912,
+     1344
+    ],
+    "needs_replan": [
+     0.130952,
+     0.112973,
+     0.149521,
+     176,
+     1344
+    ],
+    "still_failing": [
+     0.098214,
+     0.082466,
+     0.113723,
+     132,
+     1344
+    ],
+    "postcheck_rejected": [
+     0.0,
+     0.0,
+     0.0,
+     0,
+     1344
+    ]
+   }
+  },
+  "BnoisyPost": {
+   "textual": {
+    "landed": [
+     0.653448,
+     0.627296,
+     0.678142,
+     758,
+     1160
+    ],
+    "landed_correct": [
+     0.653448,
+     0.627906,
+     0.678899,
+     758,
+     1160
+    ],
+    "needs_replan": [
+     0.141379,
+     0.122411,
+     0.162212,
+     164,
+     1160
+    ],
+    "still_failing": [
+     0.094828,
+     0.077445,
+     0.112617,
+     110,
+     1160
+    ],
+    "postcheck_rejected": [
+     0.110345,
+     0.093281,
+     0.126604,
+     128,
+     1160
+    ]
+   },
+   "semantic": {
+    "landed": [
+     0.746753,
+     0.681155,
+     0.810655,
+     115,
+     154
+    ],
+    "landed_correct": [
+     0.746753,
+     0.682432,
+     0.811698,
+     115,
+     154
+    ],
+    "needs_replan": [
+     0.0,
+     0.0,
+     0.0,
+     0,
+     154
+    ],
+    "still_failing": [
+     0.116883,
+     0.078568,
+     0.160223,
+     18,
+     154
+    ],
+    "postcheck_rejected": [
+     0.136364,
+     0.087247,
+     0.188,
+     21,
+     154
+    ]
+   },
+   "any": {
+    "landed": [
+     0.664384,
+     0.64048,
+     0.687501,
+     873,
+     1314
+    ],
+    "landed_correct": [
+     0.664384,
+     0.641026,
+     0.686219,
+     873,
+     1314
+    ],
+    "needs_replan": [
+     0.12481,
+     0.106512,
+     0.144225,
+     164,
+     1314
+    ],
+    "still_failing": [
+     0.097412,
+     0.08189,
+     0.114287,
+     128,
+     1314
+    ],
+    "postcheck_rejected": [
+     0.113394,
+     0.098068,
+     0.128755,
+     149,
+     1314
+    ]
+   }
+  }
+ },
+ "semantic": {
+  "changes": 3000,
+  "clean_merges": 2057,
+  "caught_by_tests": 159,
+  "slipped_through_silent": 1,
+  "landed_merge": 1898,
+  "oracle_unverifiable": 0,
+  "postcheck_fail_on_landed_merge": 2,
+  "postcheck_fail_and_silent": 1,
+  "B_silent_merges": 1,
+  "B_postcheck_fail_on_landed_merge": 2,
+  "Bsym_silent_merges": 1,
+  "Bsym_postcheck_fail_on_landed_merge": 2
+ },
+ "conflict_location": {
+  "A": {
+   "src": {
+    "n": 457,
+    "landed_rederive": null
+   },
+   "src+test": {
+    "n": 221,
+    "landed_rederive": null
+   },
+   "test": {
+    "n": 265,
+    "landed_rederive": null
+   }
+  },
+  "Bsym": {
+   "src": {
+    "n": 524,
+    "landed_rederive": 0.910305
+   },
+   "src+test": {
+    "n": 404,
+    "landed_rederive": 0.663366
+   },
+   "test": {
+    "n": 292,
+    "landed_rederive": 1.0
+   }
+  }
+ },
+ "needs_replan_reasons": {
+  "B": {
+   "target gone (renamed/removed)": 331,
+   "value changed concurrently (CAS)": 111,
+   "target changed shape": 13
+  },
+  "Bsym": {
+   "value changed concurrently (CAS)": 113,
+   "rename intent conflict": 56,
+   "target changed shape": 14
+  },
+  "C": {
+   "target gone (renamed/removed)": 333,
+   "value changed concurrently (CAS)": 111,
+   "target changed shape": 13
+  },
+  "Csym": {
+   "value changed concurrently (CAS)": 113,
+   "rename intent conflict": 56,
+   "target changed shape": 14
+  }
+ },
+ "per_type": [
+  {
+   "type": "rename_function",
+   "n": 395,
+   "A_textual": 0.458228,
+   "A_semantic": 0.027848,
+   "A_landed": 0.513924,
+   "B_landed": 0.858228,
+   "B_rescue": 0.734597,
+   "B_failed_merges": 211,
+   "B_replan": 0.141772,
+   "Bsym_landed": 0.858228,
+   "Bsym_rescue": 0.735849,
+   "Bsym_failed_merges": 212,
+   "Bsym_replan": 0.141772,
+   "C_landed": 0.858228,
+   "C_replan": 0.141772,
+   "Csym_landed": 0.858228,
+   "Csym_replan": 0.141772
+  },
+  {
+   "type": "change_constant",
+   "n": 350,
+   "A_textual": 0.411429,
+   "A_semantic": 0.102857,
+   "A_landed": 0.485714,
+   "B_landed": 0.811429,
+   "B_rescue": 0.668342,
+   "B_failed_merges": 199,
+   "B_replan": 0.188571,
+   "Bsym_landed": 0.811429,
+   "Bsym_rescue": 0.67,
+   "Bsym_failed_merges": 200,
+   "Bsym_replan": 0.188571,
+   "C_landed": 0.811429,
+   "C_replan": 0.188571,
+   "Csym_landed": 0.811429,
+   "Csym_replan": 0.188571
+  },
+  {
+   "type": "change_logic",
+   "n": 307,
+   "A_textual": 0.371336,
+   "A_semantic": 0.081433,
+   "A_landed": 0.547231,
+   "B_landed": 0.824104,
+   "B_rescue": 0.658228,
+   "B_failed_merges": 158,
+   "B_replan": 0.175896,
+   "Bsym_landed": 1.0,
+   "Bsym_rescue": 1.0,
+   "Bsym_failed_merges": 159,
+   "Bsym_replan": 0.0,
+   "C_landed": 0.81759,
+   "C_replan": 0.18241,
+   "Csym_landed": 1.0,
+   "Csym_replan": 0.0
+  },
+  {
+   "type": "add_parameter",
+   "n": 276,
+   "A_textual": 0.32971,
+   "A_semantic": 0.057971,
+   "A_landed": 0.612319,
+   "B_landed": 0.826087,
+   "B_rescue": 0.649635,
+   "B_failed_merges": 137,
+   "B_replan": 0.173913,
+   "Bsym_landed": 1.0,
+   "Bsym_rescue": 1.0,
+   "Bsym_failed_merges": 138,
+   "Bsym_replan": 0.0,
+   "C_landed": 0.826087,
+   "C_replan": 0.173913,
+   "Csym_landed": 1.0,
+   "Csym_replan": 0.0
+  },
+  {
+   "type": "add_function",
+   "n": 409,
+   "A_textual": 0.327628,
+   "A_semantic": 0.161369,
+   "A_landed": 0.511002,
+   "B_landed": 0.716381,
+   "B_rescue": 0.528455,
+   "B_failed_merges": 246,
+   "B_replan": 0.283619,
+   "Bsym_landed": 1.0,
+   "Bsym_rescue": 1.0,
+   "Bsym_failed_merges": 246,
+   "Bsym_replan": 0.0,
+   "C_landed": 0.716381,
+   "C_replan": 0.283619,
+   "Csym_landed": 1.0,
+   "Csym_replan": 0.0
+  },
+  {
+   "type": "change_message",
+   "n": 311,
+   "A_textual": 0.308682,
+   "A_semantic": 0.0,
+   "A_landed": 0.691318,
+   "B_landed": 0.836013,
+   "B_rescue": 0.622222,
+   "B_failed_merges": 135,
+   "B_replan": 0.163987,
+   "Bsym_landed": 0.848875,
+   "Bsym_rescue": 0.654412,
+   "Bsym_failed_merges": 136,
+   "Bsym_replan": 0.151125,
+   "C_landed": 0.836013,
+   "C_replan": 0.163987,
+   "Csym_landed": 0.848875,
+   "Csym_replan": 0.151125
+  },
+  {
+   "type": "sort_imports",
+   "n": 209,
+   "A_textual": 0.23445,
+   "A_semantic": 0.0,
+   "A_landed": 0.76555,
+   "B_landed": 1.0,
+   "B_rescue": 1.0,
+   "B_failed_merges": 77,
+   "B_replan": 0.0,
+   "Bsym_landed": 1.0,
+   "Bsym_rescue": 1.0,
+   "Bsym_failed_merges": 80,
+   "Bsym_replan": 0.0,
+   "C_landed": 1.0,
+   "C_replan": 0.0,
+   "Csym_landed": 1.0,
+   "Csym_replan": 0.0
+  },
+  {
+   "type": "inline_constant",
+   "n": 243,
+   "A_textual": 0.218107,
+   "A_semantic": 0.020576,
+   "A_landed": 0.761317,
+   "B_landed": 1.0,
+   "B_rescue": 1.0,
+   "B_failed_merges": 93,
+   "B_replan": 0.0,
+   "Bsym_landed": 1.0,
+   "Bsym_rescue": 1.0,
+   "Bsym_failed_merges": 93,
+   "Bsym_replan": 0.0,
+   "C_landed": 1.0,
+   "C_replan": 0.0,
+   "Csym_landed": 1.0,
+   "Csym_replan": 0.0
+  },
+  {
+   "type": "reformat_function",
+   "n": 220,
+   "A_textual": 0.177273,
+   "A_semantic": 0.0,
+   "A_landed": 0.822727,
+   "B_landed": 0.818182,
+   "B_rescue": 0.384615,
+   "B_failed_merges": 65,
+   "B_replan": 0.181818,
+   "Bsym_landed": 1.0,
+   "Bsym_rescue": 1.0,
+   "Bsym_failed_merges": 65,
+   "Bsym_replan": 0.0,
+   "C_landed": 0.818182,
+   "C_replan": 0.181818,
+   "Csym_landed": 1.0,
+   "Csym_replan": 0.0
+  },
+  {
+   "type": "extract_helper",
+   "n": 280,
+   "A_textual": 0.15,
+   "A_semantic": 0.0,
+   "A_landed": 0.85,
+   "B_landed": 0.914286,
+   "B_rescue": 0.563636,
+   "B_failed_merges": 55,
+   "B_replan": 0.085714,
+   "Bsym_landed": 0.95,
+   "Bsym_rescue": 0.758621,
+   "Bsym_failed_merges": 58,
+   "Bsym_replan": 0.05,
+   "C_landed": 0.914286,
+   "C_replan": 0.085714,
+   "Csym_landed": 0.95,
+   "Csym_replan": 0.05
+  }
+ ],
+ "cost": {
+  "A": {
+   "mean_ms": 18.721052,
+   "median_ms": 16.0875,
+   "p90_ms": 32.2111,
+   "merge_ms": 10.471219,
+   "rederive_ms": 0.0,
+   "test_ms": 8.249823,
+   "post_ms": 0.0,
+   "rederive_calls": 0,
+   "merge_calls": 3000,
+   "per_size": {
+    "small": 13.687987,
+    "medium": 23.754117
+   },
+   "test_runs": 0.685667,
+   "replays": 0.0,
+   "projected_real_ms": 693.395219,
+   "projected_real_ms_per_landed": 1095.988229
+  },
+  "B": {
+   "mean_ms": 27.481468,
+   "median_ms": 19.7005,
+   "p90_ms": 51.7636,
+   "merge_ms": 10.706485,
+   "rederive_ms": 5.61235,
+   "test_ms": 11.16263,
+   "post_ms": 0.0,
+   "rederive_calls": 1376,
+   "merge_calls": 3000,
+   "per_size": {
+    "small": 20.138338,
+    "medium": 34.824599
+   },
+   "test_runs": 0.905,
+   "replays": 0.458667,
+   "projected_real_ms": 917.698835,
+   "projected_real_ms_per_landed": 1081.766799
+  },
+  "Bsym": {
+   "mean_ms": 29.947447,
+   "median_ms": 21.4185,
+   "p90_ms": 55.3468,
+   "merge_ms": 10.752151,
+   "rederive_ms": 6.876282,
+   "test_ms": 12.319019,
+   "post_ms": 0.0,
+   "rederive_calls": 1387,
+   "merge_calls": 3000,
+   "per_size": {
+    "small": 21.747713,
+    "medium": 38.147181
+   },
+   "test_runs": 0.994667,
+   "replays": 0.462333,
+   "projected_real_ms": 1008.316433,
+   "projected_real_ms_per_landed": 1073.819417
+  },
+  "C": {
+   "mean_ms": 19.731891,
+   "median_ms": 14.26,
+   "p90_ms": 40.1904,
+   "merge_ms": 0.0,
+   "rederive_ms": 9.228217,
+   "test_ms": 10.503677,
+   "post_ms": 0.0,
+   "rederive_calls": 3000,
+   "merge_calls": 0,
+   "per_size": {
+    "small": 12.623256,
+    "medium": 26.840525
+   },
+   "test_runs": 0.847667,
+   "replays": 1.0,
+   "projected_real_ms": 853.504217,
+   "projected_real_ms_per_landed": 1006.88661
+  },
+  "Csym": {
+   "mean_ms": 22.128009,
+   "median_ms": 15.679,
+   "p90_ms": 43.1728,
+   "merge_ms": 0.0,
+   "rederive_ms": 10.473665,
+   "test_ms": 11.654352,
+   "post_ms": 0.0,
+   "rederive_calls": 3000,
+   "merge_calls": 0,
+   "per_size": {
+    "small": 14.238785,
+    "medium": 30.017234
+   },
+   "test_runs": 0.939,
+   "replays": 1.0,
+   "projected_real_ms": 945.717665,
+   "projected_real_ms_per_landed": 1007.154063
+  },
+  "Bnoisy": {
+   "mean_ms": 30.0191,
+   "median_ms": 21.4,
+   "p90_ms": 55.4364,
+   "merge_ms": 10.819355,
+   "rederive_ms": 6.612093,
+   "test_ms": 12.587647,
+   "post_ms": 0.0,
+   "rederive_calls": 1344,
+   "merge_calls": 3000,
+   "per_size": {
+    "small": 21.797991,
+    "medium": 38.240209
+   },
+   "test_runs": 0.994667,
+   "replays": 0.448,
+   "projected_real_ms": 1008.119448,
+   "projected_real_ms_per_landed": 1123.461495
+  },
+  "BnoisyPost": {
+   "mean_ms": 40.159199,
+   "median_ms": 29.5105,
+   "p90_ms": 75.3303,
+   "merge_ms": 10.893969,
+   "rederive_ms": 6.647147,
+   "test_ms": 12.744554,
+   "post_ms": 9.873542,
+   "rederive_calls": 1315,
+   "merge_calls": 3000,
+   "per_size": {
+    "small": 27.954755,
+    "medium": 52.363644
+   },
+   "test_runs": 0.997,
+   "replays": 0.438333,
+   "projected_real_ms": 1020.426658,
+   "projected_real_ms_per_landed": 1196.279786
+  }
+ },
+ "step_cost": {
+  "merge_median_ms": 8.213,
+  "merge_p90_ms": 17.2068,
+  "rederive_median_ms": 4.1285,
+  "rederive_p90_ms": 20.2818,
+  "test_vm_median_ms": 10.212
+ },
+ "noise": {
+  "Bnoisy": {
+   "perturbed_replays": 349,
+   "drift": {
+    "landed, wrong (silent)": 117,
+    "landed, behaviour-equivalent": 35,
+    "needs re-plan": 20,
+    "total": 172
+   },
+   "partial": {
+    "rejected by tests": 132,
+    "landed, behaviour-equivalent": 38,
+    "landed, wrong (silent)": 7,
+    "total": 177
+   },
+   "landed_correct_share_all_changes": [
+    0.855667,
+    0.845333,
+    0.865667,
+    2567,
+    3000
+   ],
+   "silent_share_all_changes": [
+    0.041667,
+    0.035333,
+    0.048,
+    125,
+    3000
+   ],
+   "perturbed_landed_silent": 124
+  },
+  "BnoisyPost": {
+   "perturbed_replays": 341,
+   "drift": {
+    "rejected by postcondition": 143,
+    "needs re-plan": 18,
+    "landed, behaviour-equivalent": 8,
+    "total": 169
+   },
+   "partial": {
+    "rejected by tests": 128,
+    "landed, behaviour-equivalent": 38,
+    "rejected by postcondition": 6,
+    "total": 172
+   },
+   "postcheck_rejected_true_catch": 123,
+   "postcheck_rejected_false_reject": 25,
+   "landed_correct_share_all_changes": [
+    0.853,
+    0.842,
+    0.864,
+    2559,
+    3000
+   ],
+   "silent_share_all_changes": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    3000
+   ],
+   "perturbed_landed_silent": 0
+  }
+ },
+ "integrity": {
+  "authoring_red_changes": 0,
+  "final_trunks_green": true,
+  "oracle_unverifiable_rows": 2,
+  "derive_errors": 0
+ },
+ "validation": {
+  "trees": 30,
+  "agree": 30,
+  "redTrees": 12,
+  "nodeTestMsPerTree": 996,
+  "vmMsPerTree": 9.45
+ },
+ "meta": {
+  "wallSec": 240.842,
+  "node": "v22.22.0",
+  "git": "git version 2.43.0",
+  "workers": 2,
+  "cpus": 2,
+  "seeds": 10
+ },
+ "coverage_sensitivity": [
+  {
+   "coverage": "70% (main sweep, same cells & seeds)",
+   "changes": 1200,
+   "A_landed": 0.608333,
+   "A_semantic_caught": 59,
+   "A_silent": 0,
+   "B_landed": 0.85,
+   "Bsym_landed": 0.939167,
+   "B_silent": 1,
+   "Bsym_silent": 1,
+   "Bsym_postcheck_fail_merges": 2
+  },
+  {
+   "coverage": "30% (coverage sweep)",
+   "changes": 1200,
+   "A_landed": 0.61,
+   "A_semantic_caught": 63,
+   "A_silent": 1,
+   "B_landed": 0.851667,
+   "Bsym_landed": 0.939167,
+   "B_silent": 4,
+   "Bsym_silent": 4,
+   "Bsym_postcheck_fail_merges": 5
+  }
+ ]
+}

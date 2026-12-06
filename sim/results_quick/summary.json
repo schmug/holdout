@@ -1,0 +1,255 @@
+{
+ "generated_s": 71.8,
+ "quick": true,
+ "jobs": 2,
+ "objective": {
+  "max_human_per_1k": 100.0,
+  "max_p95_min": 60.0
+ },
+ "tuned_batched": {
+  "batch_size": 8,
+  "spec_depth": 4
+ },
+ "recommended_ngit": {
+  "wip_per_trunk": 500,
+  "lanes": 64,
+  "spec_depth": 16,
+  "batch_size": 8,
+  "batch_max": 8,
+  "predict_e": 0.5,
+  "p_rederive": 0.5
+ },
+ "recommended_poly_wip_per_repo": 16,
+ "federation_agents_per_trunk": 100,
+ "recommended_feasible": {
+  "grid": true
+ },
+ "recommended_from_grid": "wip500_L64_B8-8_S16",
+ "bounds": {
+  "serial_cap_per_h": 6.0,
+  "uber_serial_example_hours": 500.0,
+  "batched_cap_per_h_no_failures": 192.0,
+  "cas_retest_cap_per_h": 8.51063829787234,
+  "cas_noretest_race_window_s": 4.0,
+  "cas_noretest_cap_per_h": 900.0,
+  "artifacts_git_rps_per_repo": 200.0,
+  "artifacts_cp_rps_per_namespace": 200.0,
+  "forks_per_s_per_namespace": 66.66666666666667,
+  "offered_per_agent_per_h": 2.9045961482947633
+ },
+ "n_runs": 238,
+ "sources": {
+  "n_files": [
+   "DERIVED",
+   "Within the 5k-50k range requested; Artifacts caps a repo at 1 GB (developers.cloudflare.com/artifacts/platform/limits), so ~20k source files (~10 KB avg) is a large but storable monorepo. 5k/50k in results/robustness.csv."
+  ],
+  "module_size": [
+   "ASSUMED",
+   "25 files per directory/build package."
+  ],
+  "zipf_module": [
+   "ASSUMED",
+   "Zipf s=1 gives Pareto-like concentration (see calibration.json: share of files receiving 80% of changes); 0.8/1.2 in results/robustness.csv."
+  ],
+  "zipf_file": [
+   "ASSUMED",
+   "Zipf s=1 within a module."
+  ],
+  "cross_module_p": [
+   "CALIBRATED",
+   "Agentic PRs touch a median of 1 directory and 3 files (arXiv 2601.17627, Table 1); p=0.2 keeps the median at 1 directory."
+  ],
+  "k_median": [
+   "CITED",
+   "Median 3 files changed per agentic PR (arXiv 2601.17627, Table 1)."
+  ],
+  "k_sigma": [
+   "ASSUMED",
+   "Lognormal tail; ~9% of changes touch >=10 files."
+  ],
+  "t_work_median": [
+   "CITED",
+   "OpenAI Codex: 'Most tasks take between 1 and 30 minutes' (Introducing Codex, May 2025, via en.wikipedia.org/wiki/Codex_(AI_agent)); median 15, sigma 0.8 puts p10~5 min, p90~42 min."
+  ],
+  "t_work_sigma": [
+   "ASSUMED",
+   "See t_work_median."
+  ],
+  "t_resolve_median": [
+   "ASSUMED",
+   "Agent rebases and resolves a textual conflict in ~5 min."
+  ],
+  "t_fix_median": [
+   "ASSUMED",
+   "Agent fixes a failing change in ~8 min (about half a task)."
+  ],
+  "p_agent_fix": [
+   "ASSUMED",
+   "Field data is far lower: humans authored 96.1% of conflict resolutions in agent PRs, agents 3.1% (SBES 2026, 'How AI Coding Agents Resolve Merge Conflicts'); that reflects workflows where humans merge. 0.8 assumes a fleet built to resolve its own conflicts."
+  ],
+  "max_attempts": [
+   "ASSUMED",
+   "Five bounces then a human replans."
+  ],
+  "h_text": [
+   "CALIBRATED",
+   "Fit so two concurrent agent changes in a ~1k-file repo conflict ~19.8% of the time (intra-agent PR pairs, arXiv 2607.04697); cross-checked against AgenticFlict's 27.67% per-PR rate (arXiv 2604.03551)."
+  ],
+  "q_file": [
+   "CALIBRATED",
+   "Semantic conflict model fit to Uber: changes 1-10 h stale have a 10-20% chance of breaking main (Ananthanarayanan et al., EuroSys 2019); two potentially-conflicting changes ~5% (same paper)."
+  ],
+  "q_mod": [
+   "CALIBRATED",
+   "See q_file."
+  ],
+  "q_far": [
+   "CALIBRATED",
+   "See q_file."
+  ],
+  "frag_share": [
+   "CALIBRATED",
+   "Uber's staleness curve is strongly concave (10% at 1 h, only 20% at 10 h), which needs heterogeneous risk: a 15% fragile minority at 6.5x mean sensitivity fits both points (calibration.json)."
+  ],
+  "frag_mult": [
+   "CALIBRATED",
+   "See frag_share."
+  ],
+  "p_bad": [
+   "ASSUMED",
+   "CircleCI 2025: main-branch workflow success 82.15% (so ~18% fail incl. flakes); agents self-test on their fork first, so 10% residual is assumed."
+  ],
+  "p_bad_rework": [
+   "ASSUMED",
+   "Half of p_bad after a fix."
+  ],
+  "d_fast": [
+   "ASSUMED",
+   "Compile/lint/affected-unit checks catch 60% of real breakages."
+  ],
+  "d_fast_sem": [
+   "ASSUMED",
+   "Fast checks catch half of semantic conflicts (API drift => compile error)."
+  ],
+  "p_flaky": [
+   "DERIVED",
+   "GitHub Actions: 3.2% of builds rerun and 67.7% of reruns are flaky => >=2.2% of builds flaky (arXiv 2602.02307); Google: 1.5% of test executions flaky, 16% of tests flaky at some point (Micco, ICST 2017). 3% per CI run."
+  ],
+  "t_test_median": [
+   "CITED",
+   "CircleCI 2025 benchmark 10 min (median workflow 2m43s, mean 11m); Uber monorepo builds 20-40 min (EuroSys 2019). 5/30 in sensitivity + robustness."
+  ],
+  "t_test_sigma": [
+   "ASSUMED",
+   "Run-to-run noise of one suite (cross-project spread is larger)."
+  ],
+  "t_fast_median": [
+   "ASSUMED",
+   "~CircleCI median workflow (2m43s) for a fast lane."
+  ],
+  "test_capacity": [
+   "CITED",
+   "Cloudflare Sandboxes GA (Apr 2026): >1,000 concurrent larger instances, 6,000 basic, 15,000 lite on the standard plan (InfoQ, 2026-04); Containers account default 1,500 vCPU (raisable)."
+  ],
+  "t_fetch": [
+   "ASSUMED",
+   "Small incremental fetch ~2 s (ArtifactFS clones multi-GB repos in 10-15 s: blog.cloudflare.com/artifacts-git-for-agents-beta)."
+  ],
+  "t_push": [
+   "ASSUMED",
+   "~1 s."
+  ],
+  "t_rebase": [
+   "ASSUMED",
+   "~1 s local rebase."
+  ],
+  "t_merge_per_change": [
+   "ASSUMED",
+   "0.5 s per 3-way merge inside a Durable Object; a DO serves ~200-1,000 simple req/s (developers.cloudflare.com/durable-objects/best-practices/rules-of-durable-objects)."
+  ],
+  "t_fork": [
+   "ASSUMED",
+   "~1 s control-plane call."
+  ],
+  "t_revert": [
+   "ASSUMED",
+   "Integrator reverts a culprit from live in ~6 s."
+  ],
+  "t_revert_human": [
+   "ASSUMED",
+   "A sheriff/agent notices and reverts in ~1 min after detection."
+  ],
+  "git_rate_per_s": [
+   "CITED",
+   "2,000 git requests per 10 s per artifact (developers.cloudflare.com/artifacts/platform/limits)."
+  ],
+  "cp_rate_per_s": [
+   "CITED",
+   "2,000 control-plane requests per 10 s per namespace (same page); namespaces unlimited; fork() takes no namespace argument (developers.cloudflare.com/artifacts/api/workers-binding), so fan-out beyond one namespace needs trunk mirrors."
+  ],
+  "req_fetch": [
+   "DERIVED",
+   "git smart-HTTP: GET info/refs + POST git-upload-pack."
+  ],
+  "req_push": [
+   "DERIVED",
+   "git smart-HTTP: GET info/refs + POST git-receive-pack."
+  ],
+  "req_fork_cp": [
+   "ASSUMED",
+   "fork + createToken + delete per attempt."
+  ],
+  "batch_size": [
+   "DERIVED",
+   "Default only; presets override with tuned values (results/tuning.csv, ngit_grid.csv). GitHub MQ allows 1-100 per group (docs.github.com merge-queue); Shopify ran batches of 8 with 3 in flight (shopify.engineering/successfully-merging-work-1000-developers)."
+  ],
+  "spec_depth": [
+   "DERIVED",
+   "Default only; presets override with tuned values. GitHub MQ build concurrency 1-100; Zuul window default 20, floor 3, +1 on success, /2 on failure (zuul-ci.org pipeline docs); GitLab merge trains max 20 parallel pipelines (docs.gitlab.com)."
+  ],
+  "presubmit": [
+   "CITED",
+   "GitHub merge queue requires a PR's required checks to pass before it can be added (docs.github.com, managing a merge queue); modeled for strategies 2-3."
+  ],
+  "fork_ci": [
+   "DERIVED",
+   "ngit design: each attempt's fork runs its own CI in parallel with integration, so an intrinsically broken change is known without bisection."
+  ],
+  "p_rederive": [
+   "ASSUMED",
+   "Swept 0.3/0.5/0.7/0.9; to be replaced by ngit-spike/rederive-exp."
+  ],
+  "t_rederive_median": [
+   "ASSUMED",
+   "Replaying a recipe on a new base ~3 min."
+  ],
+  "wip_per_trunk": [
+   "DERIVED",
+   "Picked by the joint grid (results/ngit_grid.csv). ngit grants claims, so it can apply a Little's-law WIP limit: surplus agents wait instead of flooding a trunk."
+  ],
+  "predict_e": [
+   "CITED",
+   "Cassandra (Kasi & Sarma, ICSE 2013) avoided most conflicts in retrospect (e.g. 81/83, 16/17) and ~40% (91-96/235) in high-conflict scenarios; base 0.5, swept."
+  ],
+  "lanes": [
+   "DERIVED",
+   "Picked by the joint grid; affected-targets disjoint queues are prior art (docs.aviator.co/mergequeue/concepts/affected-targets), and Uber's conflict analyzer lets independent changes commit in parallel (EuroSys 2019)."
+  ],
+  "base_on": [
+   "ASSUMED",
+   "Agents start from live by default (relies on failure attribution while live is red); 'verified' is the conservative variant, swept."
+  ],
+  "eager_revert": [
+   "CITED",
+   "GitHub merge queue removes a failing PR and rebuilds the groups behind it (docs.github.com); Zuul dequeues a failing change and re-tests the items behind it without it. Used for strategies 2-3 (single-change groups) and ngit (a flake then costs one re-derive)."
+  ],
+  "push_backoff_cap_s": [
+   "ASSUMED",
+   "Agents retry rejected pushes with capped exponential backoff (full jitter, <=30 s), as well-behaved clients do."
+  ],
+  "bisect": [
+   "DERIVED",
+   "binary = bors-style halving; parallel = probe every prefix at once, affordable when sandboxes are elastic."
+  ]
+ }
+}

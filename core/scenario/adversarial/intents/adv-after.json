@@ -1,0 +1,24 @@
+{
+  "id": "adv-after",
+  "order": 8,
+  "title": "Add the AFTER marker",
+  "goal": "Add src/after.js exporting AFTER = 1.",
+  "scope": [
+    "src/after.js"
+  ],
+  "recipeKind": "codemod",
+  "beats": [
+    "H14"
+  ],
+  "budget": {
+    "maxAttempts": 3,
+    "initialSlots": 2,
+    "deadlineMs": 60000
+  },
+  "visibleTests": {
+    "test/after.visible.test.js": "import { test, assert } from \"holdout:test\";\nimport { AFTER } from \"../src/after.js\";\n\ntest(\"marker\", () => assert.equal(AFTER, 1));\n"
+  },
+  "hiddenTests": {
+    "test/hidden/after.hidden.test.js": "import { test, assert } from \"holdout:test\";\nimport { AFTER } from \"../../src/after.js\";\n\ntest(\"marker is a number\", () => assert.equal(typeof AFTER, \"number\"));\n"
+  }
+}

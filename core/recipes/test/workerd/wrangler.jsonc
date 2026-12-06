@@ -1,0 +1,8 @@
+{
+  // Test Worker for the Dynamic Worker recipe runner (npm run test:workerd). Local only.
+  "name": "holdout-recipes-runner-test",
+  "main": "worker.ts",
+  "compatibility_date": "2026-09-30",
+  "worker_loaders": [{ "binding": "LOADER" }],
+  "dev": { "ip": "127.0.0.1", "port": 8815 }
+}

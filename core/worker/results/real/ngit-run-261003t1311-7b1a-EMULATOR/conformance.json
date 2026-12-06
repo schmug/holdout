@@ -1,0 +1,172 @@
+{
+  "mode": "emulator",
+  "prefix": "ngit-run-261003t1311-7b1a",
+  "repo": "ngit-run-261003t1311-7b1a-conf",
+  "fork": "ngit-run-261003t1311-7b1a-conf-fork",
+  "ok": true,
+  "passed": 18,
+  "failed": 0,
+  "warnings": 0,
+  "durationMs": 317,
+  "steps": [
+    {
+      "id": "create",
+      "ok": true,
+      "ms": 38,
+      "detail": "remote http://127.0.0.1:8820/git/ngit/ngit-run-261003t1311-7b1a-conf.git; initial token ttl ~86400s; description \"ngit conformance (deleted at the end)\"",
+      "expect": "create(name, {description, setDefaultBranch}) -> {id, name, description, defaultBranch, remote, token}; token art_v1_<40 hex>?expires=<unix>; remote https://<account>.artifacts.cloudflare.net/git/<ns>/<name>.git",
+      "emulator": "description defaults to \"\" (real: null); remote is http on loopback; the raw client adds nothing else"
+    },
+    {
+      "id": "create.duplicate",
+      "ok": true,
+      "ms": 5,
+      "detail": "ALREADY_EXISTS (numericCode 10201)",
+      "expect": "create() of an existing name throws ArtifactsError ALREADY_EXISTS (REST 10201)",
+      "emulator": "REST code 10005; the adapter maps it to ALREADY_EXISTS"
+    },
+    {
+      "id": "create.invalidName",
+      "ok": true,
+      "ms": 4,
+      "detail": "INVALID_REPO_NAME (numericCode 10101)",
+      "expect": "create() of an invalid name throws INVALID_REPO_NAME (REST 10101)",
+      "emulator": "REST code 10002"
+    },
+    {
+      "id": "get.missing",
+      "ok": true,
+      "ms": 4,
+      "detail": "NOT_FOUND (numericCode 10200)",
+      "expect": "get() of a missing repo throws NOT_FOUND (REST 10200)",
+      "emulator": "REST code 10004"
+    },
+    {
+      "id": "get.info",
+      "ok": true,
+      "ms": 8,
+      "detail": "id 1d9b507280e98b5cc838f348d605231e; defaultBranch live",
+      "expect": "get() returns an RPC stub (dispose it); metadata only via info(): ArtifactsRepoInfo",
+      "emulator": "a plain object (it also exposes name/remote properties; never read them)"
+    },
+    {
+      "id": "git.push",
+      "ok": true,
+      "ms": 77,
+      "detail": "pushed 2ee7bfeddf23 to live, side and refs/notes/evidence",
+      "expect": "smart-HTTP receive-pack with Authorization: Bearer <full token, ?expires= included>; push v1; several refs in one push",
+      "emulator": "plain http on loopback, same protocol"
+    },
+    {
+      "id": "log",
+      "ok": true,
+      "ms": 13,
+      "detail": "1 commit, authoredAt 1791033069",
+      "expect": "log({ref, limit}) -> ArtifactsCommitMetadata[] newest first {hash, treeHash, message (one trailing newline removed), author, committer, parents, authoredAt, committedAt (unix seconds)}"
+    },
+    {
+      "id": "log.unknownRef",
+      "ok": true,
+      "ms": 5,
+      "detail": "[]",
+      "expect": "log() of a ref it cannot resolve returns [] (no throw)",
+      "emulator": "throws NOT_FOUND; the adapter returns []"
+    },
+    {
+      "id": "readFile",
+      "ok": true,
+      "ms": 19,
+      "detail": "type \"text/markdown;charset=utf-8\"; missing path -> null",
+      "expect": "readFile({ref, path}) -> MIME-typed Blob, or null when the path does not resolve",
+      "emulator": "MIME type guessed from the path"
+    },
+    {
+      "id": "readCommit.readTree",
+      "ok": true,
+      "ms": 15,
+      "detail": "tree 609400e1b5d0: 1 entry",
+      "expect": "readCommit(hash) -> metadata | null; readTree(treeHash) -> immediate entries [{name, mode, hash, type}] | null",
+      "emulator": "readCommit/readTree/readBlob throw NOT_FOUND and readTree returns {hash, entries}; the adapter returns null / entries"
+    },
+    {
+      "id": "createToken",
+      "ok": true,
+      "ms": 8,
+      "detail": "id 16 [0-9a-z]; ttl 59 -> INVALID_TTL (numericCode 10103)",
+      "expect": "createToken(scope, ttl) -> {id, plaintext, scope, expiresAt (ISO)}; ttl 60..31536000 else INVALID_TTL",
+      "emulator": "token ids are derived from the secret (real ids are opaque)"
+    },
+    {
+      "id": "listTokens",
+      "ok": true,
+      "ms": 4,
+      "detail": "2 token(s); the new read token is active",
+      "expect": "listTokens() -> {tokens: [{id, scope, state: active|expired|revoked, createdAt, expiresAt}], total}",
+      "emulator": "the raw client takes a state filter and returns an array; the adapter lists all states"
+    },
+    {
+      "id": "revokeToken",
+      "ok": true,
+      "ms": 13,
+      "detail": "by id: true after 1 try; again: true; by plaintext: true; '' -> INVALID_INPUT (numericCode 10100)",
+      "expect": "revokeToken(id or plaintext) -> true if revoked, false if not found; '' throws INVALID_INPUT",
+      "emulator": "revoking an already revoked token returns true"
+    },
+    {
+      "id": "git.revokedToken",
+      "ok": true,
+      "ms": 6,
+      "detail": "401 after 5 ms",
+      "expect": "a revoked token is refused by the git server (401 per the spec)",
+      "emulator": "immediate 401"
+    },
+    {
+      "id": "fork",
+      "ok": true,
+      "ms": 42,
+      "detail": "fork() returned in 42 ms",
+      "expect": "repo.fork(name, {description, defaultBranchOnly}) -> ArtifactsCreateRepoResult (asynchronous: the fork starts in status \"forking\")",
+      "emulator": "synchronous; the raw result also has `objects`, dropped by the adapter"
+    },
+    {
+      "id": "fork.ready",
+      "ok": true,
+      "ms": 35,
+      "detail": "usable 47 ms after fork() started; 0 FORK_IN_PROGRESS answer(s); fork refs: refs/heads/live",
+      "expect": "get(fork) throws FORK_IN_PROGRESS until the fork is usable; then log(live) == source tip",
+      "emulator": "never in progress"
+    },
+    {
+      "id": "list",
+      "ok": true,
+      "ms": 4,
+      "detail": "2 repo(s) in the namespace; found after 1 page(s)",
+      "expect": "list({limit, cursor}) -> {repos (no remote field), total, cursor?: string}",
+      "emulator": "cursor is null on the last page; the adapter omits it"
+    },
+    {
+      "id": "delete",
+      "ok": true,
+      "ms": 16,
+      "detail": "fork: true; repo: true; again: false; NOT_FOUND after 5 ms",
+      "expect": "delete(name) -> true if deleted, false if not found; get() then throws NOT_FOUND (deletion may be asynchronous)",
+      "emulator": "synchronous"
+    }
+  ],
+  "measurements": {
+    "createTokenTtlSec": 86400,
+    "tokenIdFormat": "16 [0-9a-z]",
+    "revokeByIdTries": 1,
+    "revokeTwiceReturns": true,
+    "revocationLagMs": 5,
+    "revokedTokenStatus": 401,
+    "forkCallMs": 42,
+    "forkReadyMs": 47,
+    "forkInProgressAnswers": 0,
+    "forkRefs": "refs/heads/live",
+    "forkCopiesNotes": false,
+    "forkCopiesOtherBranches": false,
+    "deleteTwiceReturns": false,
+    "deleteVisibleMs": 5
+  }
+}

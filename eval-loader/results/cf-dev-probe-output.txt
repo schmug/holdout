@@ -1,0 +1,6 @@
+cf dev healthy after 2611ms
+correct  {"ok":true,"visible":{"total":20,"passed":20,"failed":0},"hidden":{"total":25,"passed":25,"failed":0},"loadMs":6,"runMs":5}
+buggy    {"ok":false,"visible":{"total":20,"passed":20,"failed":0},"hidden":{"total":25,"passed":10,"failed":15},"loadMs":6,"runMs":4}
+gaming   {"ok":false,"visible":{"total":20,"passed":20,"failed":0},"hidden":{"total":25,"passed":4,"failed":21},"loadMs":15,"runMs":12}
+egress   {"ok":true,"diagnostic":"This worker is not permitted to access the internet via global functions like fetch(). It "}
+leftover processes: 0

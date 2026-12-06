@@ -1,0 +1,178 @@
+{
+  "run": "ngit-run-261003t1614-0441",
+  "mode": "real",
+  "estimate": {
+    "lines": [
+      {
+        "what": "scenario as measured on the emulator (29 claims; e2e receipts mode, 2026-10-03)",
+        "ops": 773,
+        "group": "scenario"
+      },
+      {
+        "what": "  control plane: create() 6, get() 160, revokeToken() 95, createToken() 65, fork() 29, log() 29",
+        "ops": 384,
+        "detail": true
+      },
+      {
+        "what": "  git HTTP: GET info/refs 203, POST git-receive-pack 92, POST git-upload-pack 94",
+        "ops": 389,
+        "detail": true
+      },
+      {
+        "what": "real forks are asynchronous: ~6 get() per claim while FORK_IN_PROGRESS",
+        "ops": 174,
+        "group": "real"
+      },
+      {
+        "what": "adapter conformance check against the real binding (first)",
+        "ops": 38,
+        "group": "real"
+      },
+      {
+        "what": "cleanup: delete 37 repos, revoke open tokens, 2 listings",
+        "ops": 45,
+        "group": "real"
+      },
+      {
+        "what": "revocation lag: retry the revoked token 1/s until refused (<= 20 s)",
+        "ops": 20,
+        "group": "real"
+      },
+      {
+        "what": "preflight: cf artifacts namespaces list",
+        "ops": 1,
+        "group": "real"
+      }
+    ],
+    "subtotal": 1051,
+    "margin": 211,
+    "total": 1262,
+    "cap": 1800,
+    "workerCap": 1767,
+    "outsideWorker": 33,
+    "claims": 29,
+    "cleanupRepos": 37
+  },
+  "ops": {
+    "mode": "real",
+    "total": 1668,
+    "byKind": {
+      "agent:git (estimated per claim)": 340,
+      "binding:create": 3,
+      "binding:createToken": 133,
+      "binding:delete": 75,
+      "binding:fork": 67,
+      "binding:get": 334,
+      "binding:list": 2,
+      "binding:log": 66,
+      "binding:revokeToken": 199,
+      "git:info-refs": 380,
+      "git:receive-pack": 5,
+      "git:upload-pack": 64
+    },
+    "refused": {
+      "agent:git (estimated per claim)": 43,
+      "binding:fork": 1,
+      "binding:get": 21,
+      "binding:log": 1,
+      "git:info-refs": 1
+    },
+    "cap": 1767,
+    "reserve": 177,
+    "beforeCleanup": 1593
+  },
+  "conformance": null,
+  "scenario": {
+    "passed": 1,
+    "total": 2
+  },
+  "timings": null,
+  "revokeToRefusedMs": null,
+  "cleanup": {
+    "prefix": "ngit-run-261003t1614-0441-",
+    "dryRun": false,
+    "recorded": 72,
+    "listed": 69,
+    "tokensRevoked": 0,
+    "tokensMissing": 0,
+    "deleted": [
+      "ngit-run-261003t1614-0441-shop--att_a2754d_10",
+      "ngit-run-261003t1614-0441-shop--att_a2754d_11",
+      "ngit-run-261003t1614-0441-shop--att_a2754d_12",
+      "ngit-run-261003t1614-0441-shop--att_a2754d_13",
+      "ngit-run-261003t1614-0441-shop--att_a2754d_14",
+      "ngit-run-261003t1614-0441-shop--att_a2754d_15",
+      "ngit-run-261003t1614-0441-shop--att_a2754d_16",
+      "ngit-run-261003t1614-0441-shop--att_a2754d_17",
+      "ngit-run-261003t1614-0441-shop--att_a2754d_18",
+      "ngit-run-261003t1614-0441-shop--att_a2754d_19",
+      "ngit-run-261003t1614-0441-shop--att_a2754d_20",
+      "ngit-run-261003t1614-0441-shop--att_a2754d_21",
+      "ngit-run-261003t1614-0441-shop--att_a2754d_22",
+      "ngit-run-261003t1614-0441-shop--att_a2754d_23",
+      "ngit-run-261003t1614-0441-shop--att_a2754d_24",
+      "ngit-run-261003t1614-0441-shop--att_a2754d_25",
+      "ngit-run-261003t1614-0441-shop--att_a2754d_26",
+      "ngit-run-261003t1614-0441-shop--att_a2754d_27",
+      "ngit-run-261003t1614-0441-shop--att_a2754d_28",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_10",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_11",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_12",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_13",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_14",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_15",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_16",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_17",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_18",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_19",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_20",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_21",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_22",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_23",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_24",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_25",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_26",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_27",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_28",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_29",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_30",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_31",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_32",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_33",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_34",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_35",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_36",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_37",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_38",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_39",
+      "ngit-run-261003t1614-0441-shop--att_a2754d_1",
+      "ngit-run-261003t1614-0441-shop--att_a2754d_2",
+      "ngit-run-261003t1614-0441-shop--att_a2754d_3",
+      "ngit-run-261003t1614-0441-shop--att_a2754d_4",
+      "ngit-run-261003t1614-0441-shop--att_a2754d_5",
+      "ngit-run-261003t1614-0441-shop--att_a2754d_6",
+      "ngit-run-261003t1614-0441-shop--att_a2754d_7",
+      "ngit-run-261003t1614-0441-shop--att_a2754d_8",
+      "ngit-run-261003t1614-0441-shop--att_a2754d_9",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_1",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_2",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_3",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_4",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_5",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_6",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_7",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_8",
+      "ngit-run-261003t1614-0441-shop--att_d372f0_9",
+      "ngit-run-261003t1614-0441-shop--oracle",
+      "ngit-run-261003t1614-0441-shop"
+    ],
+    "alreadyGone": [
+      "ngit-run-261003t1614-0441-shop--att_a2754d_29",
+      "ngit-run-261003t1614-0441-conf-fork",
+      "ngit-run-261003t1614-0441-conf"
+    ],
+    "failed": [],
+    "pending": []
+  },
+  "audit": []
+}

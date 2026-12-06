@@ -1,0 +1,28 @@
+{
+  "id": "adv-durable",
+  "order": 6,
+  "title": "Add answer()",
+  "goal": "Add src/durable.js exporting answer() that returns 42.",
+  "scope": [
+    "src/durable.js"
+  ],
+  "recipeKind": "codemod",
+  "beats": [
+    "H13"
+  ],
+  "budget": {
+    "maxAttempts": 3,
+    "initialSlots": 2,
+    "deadlineMs": 60000
+  },
+  "visibleTests": {
+    "test/durable.visible.test.js": "import { test, assert } from \"holdout:test\";\nimport { answer } from \"../src/durable.js\";\n\ntest(\"answer is 42\", () => assert.equal(answer(), 42));\n"
+  },
+  "hiddenTests": {
+    "test/hidden/durable.hidden.test.js": "import { test, assert } from \"holdout:test\";\nimport { answer } from \"../../src/durable.js\";\n\ntest(\"answer is stable\", () => assert.equal(answer() + answer(), 84));\n"
+  },
+  "faults": {
+    "evaluate": 1,
+    "decide:after-save": 1
+  }
+}

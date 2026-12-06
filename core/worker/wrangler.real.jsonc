@@ -1,0 +1,51 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // holdout Worker in LOCAL dev against REAL Cloudflare Artifacts (npm run demo:real). Nothing here deploys.
+  //
+  // Everything runs locally in workerd (Durable Objects, Worker Loader / Dynamic Workers, the
+  // dashboard on 127.0.0.1:8788) except the ARTIFACTS binding, which wrangler proxies to the real
+  // service through a short-lived remote-binding session ("remote": true; Artifacts has no local
+  // simulator). Start it WITHOUT --local: `wrangler dev --local` disables remote bindings.
+  // scripts/real.mjs starts it with CLOUDFLARE_CF_AUTH=true (wrangler then uses your `cf auth login`
+  // session) and CLOUDFLARE_ACCOUNT_ID, and sets ACCOUNT_ID, REPO_PREFIX and MAX_OPS with --var.
+  // Git traffic goes from workerd and from the agents straight to
+  // https://<ACCOUNT_ID>.artifacts.cloudflare.net with short-lived Bearer tokens.
+  "name": "holdout-worker-local-real",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-09-30",
+  "compatibility_flags": ["nodejs_compat"],
+
+  "worker_loaders": [{ "binding": "LOADER" }],
+
+  "durable_objects": {
+    "bindings": [
+      { "name": "INTENT", "class_name": "IntentDO" },
+      { "name": "TRUNK", "class_name": "TrunkDO" },
+      { "name": "LEDGER", "class_name": "LedgerDO" },
+      { "name": "RADAR", "class_name": "RadarDO" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["IntentDO", "TrunkDO", "LedgerDO", "RadarDO"] }
+  ],
+
+  "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": true }],
+
+  // The real Artifacts binding (wrangler >= 4.145.0). Namespace `default`, as in artifacts-worker.
+  "artifacts": [{ "binding": "ARTIFACTS", "namespace": "default", "remote": true }],
+
+  // No queue here: without a deployment there is no event subscription. Pushes reach the Worker as
+  // agent receipts (verified with ls-refs) and through the fallback poll (PUSH_POLL_MS).
+  "vars": {
+    "NAMESPACE": "default",
+    // Set per run by scripts/real.mjs (--var). Empty REPO_PREFIX: the Worker refuses every repo.
+    "ACCOUNT_ID": "",
+    "REPO_PREFIX": "",
+    "MAX_OPS": "0",
+    "PUSH_POLL_MS": "15000",
+    "AUDIT_TOKENS": "1",
+    "EMULATOR_URL": ""
+  },
+
+  "dev": { "ip": "127.0.0.1", "port": 8788, "inspector_port": 8829 }
+}

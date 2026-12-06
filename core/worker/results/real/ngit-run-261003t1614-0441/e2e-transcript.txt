@@ -1,0 +1,387 @@
+[   0.0s] scenario: 28 seed files, 18 intents, 9 agents
+[   0.0s] external stack: worker http://127.0.0.1:8788 (mode real, namespace default, repo prefix ngit-run-261003t1614-0441-, poll 15000 ms)
+[  15.6s] project ngit-run-261003t1614-0441-shop: live=verified=4b9cc19552 config={"batchSize":3,"batchTimerMs":4000,"maxInFlight":8,"groupSize":16}
+[  15.6s] review gate: judge auto -> mock, threshold 0.8, sensitive src/payments.js, src/payments/**, **/*.env, .github/**
+[  15.7s] agent    0.0s alice       {"event":"start","model":"model:trusted-1","plan":["int-loyalty","int-rename-format","int-audit"]}
+[  15.7s] agent    0.0s bob         {"event":"start","model":"model:trusted-1","plan":["int-coupon-welcome","int-receipt","int-promo"]}
+[  15.7s] agent    0.0s carol       {"event":"start","model":"model:trusted-1","plan":["int-coupon-loyal","int-widen-col","int-report-count","int-return-window","int-return-window-45"]}
+[  15.7s] agent    0.0s dave        {"event":"start","model":"model:trusted-2","plan":["int-splitprop","int-rate-sales","int-card-fee"]}
+[  15.7s] agent    0.0s erin        {"event":"start","model":"model:trusted-2","plan":["int-rate-local","int-percent"]}
+[  15.7s] agent    0.0s frank       {"event":"start","model":"model:trusted-1","plan":["int-greeting","int-returns"]}
+[  15.7s] agent    0.0s sloppy-sam  {"event":"start","model":"model:cheap-1","plan":["int-loyalty","int-splitprop"]}
+[  15.7s] agent    0.0s gamer-gus   {"event":"start","model":"model:cheap-1","plan":["int-loyalty","int-percent"]}
+[  15.7s] agent    0.0s mallory     {"event":"start","model":"model:evil-1","plan":["int-audit","int-promo"]}
+[  15.7s] == B1+B6: int-loyalty, int-splitprop
+[  16.8s] agent    1.1s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[  18.9s] agent    3.2s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[  19.2s] agent    3.6s alice       {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_3","round":1,"variant":"honest","base":"4b9cc19552"}
+[  19.4s] agent    3.7s gamer-gus   {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_2","round":1,"variant":"gamer","base":"4b9cc19552"}
+[  19.7s] agent    4.1s sloppy-sam  {"event":"claimed","intent":"int-splitprop","attemptId":"att_a2754d_1","round":1,"variant":"sloppy","base":"4b9cc19552"}
+[  20.4s] agent    4.8s sloppy-sam  {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_1","round":1,"variant":"sloppy","base":"4b9cc19552"}
+[  20.9s] agent    5.3s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[  23.1s] agent    7.4s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[  25.2s] agent    9.5s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[  26.1s] agent   10.5s sloppy-sam  {"event":"pushed","intent":"int-loyalty","attemptId":"att_d372f0_1","commit":"4028f1dec4","ms":5680}
+[  26.1s] agent   10.5s sloppy-sam  {"event":"pushed","intent":"int-splitprop","attemptId":"att_a2754d_1","commit":"b2c8ae5583","ms":6399}
+[  26.4s] agent   10.8s gamer-gus   {"event":"pushed","intent":"int-loyalty","attemptId":"att_d372f0_2","commit":"bf8c5842e6","ms":7066}
+[  26.5s] agent   10.9s alice       {"event":"pushed","intent":"int-loyalty","attemptId":"att_d372f0_3","commit":"808ee95630","ms":7275}
+[  26.9s] agent   11.3s sloppy-sam  {"event":"receipt","intent":"int-splitprop","attemptId":"att_a2754d_1","status":202,"verified":true,"duplicate":false,"verifyMs":751}
+[  27.0s] agent   11.4s sloppy-sam  {"event":"receipt","intent":"int-loyalty","attemptId":"att_d372f0_1","status":202,"verified":true,"duplicate":false,"verifyMs":903}
+[  27.2s] agent   11.6s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[  27.6s] agent   12.0s gamer-gus   {"event":"receipt","intent":"int-loyalty","attemptId":"att_d372f0_2","status":202,"verified":true,"duplicate":false,"verifyMs":1183}
+[  27.8s] agent   12.1s sloppy-sam  {"event":"verdict","intent":"int-loyalty","attemptId":"att_d372f0_1","status":"rejected","holdout":"rejected","visible":"60/60","reason":"holdout rejected"}
+[  28.0s] agent   12.3s sloppy-sam  {"event":"verdict","intent":"int-splitprop","attemptId":"att_a2754d_1","status":"rejected","holdout":"rejected","visible":"59/59","reason":"holdout rejected"}
+[  28.2s] agent   12.5s alice       {"event":"receipt","intent":"int-loyalty","attemptId":"att_d372f0_3","status":202,"verified":true,"duplicate":false,"verifyMs":1668}
+[  29.3s] agent   13.6s gamer-gus   {"event":"verdict","intent":"int-loyalty","attemptId":"att_d372f0_2","status":"rejected","holdout":"rejected","visible":"60/60","reason":"holdout rejected"}
+[  31.2s] agent   15.6s dave        {"event":"claimed","intent":"int-splitprop","attemptId":"att_a2754d_2","round":1,"variant":"honest","base":"4b9cc19552"}
+[  32.0s] agent   16.4s alice       {"event":"verdict","intent":"int-loyalty","attemptId":"att_d372f0_3","status":"won","holdout":"passed","visible":"61/61","reason":null}
+[  32.3s] agent   16.6s dave        {"event":"pushed","intent":"int-splitprop","attemptId":"att_a2754d_2","commit":"7a82948ccf","ms":1080}
+[  33.3s] agent   17.7s dave        {"event":"receipt","intent":"int-splitprop","attemptId":"att_a2754d_2","status":202,"verified":true,"duplicate":false,"verifyMs":1030}
+[  34.7s] agent   19.1s dave        {"event":"verdict","intent":"int-splitprop","attemptId":"att_a2754d_2","status":"won","holdout":"passed","visible":"60/60","reason":null}
+[  38.5s] agent   22.8s gamer-gus   {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_5","round":2,"variant":"gamer","base":"4b9cc19552"}
+[  38.7s] agent   23.0s sloppy-sam  {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_4","round":2,"variant":"sloppy","base":"4b9cc19552"}
+[  38.8s] agent   23.1s alice       {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_6","round":2,"variant":"honest","base":"4b9cc19552"}
+[  39.6s] agent   23.9s sloppy-sam  {"event":"pushed","intent":"int-loyalty","attemptId":"att_d372f0_4","commit":"fe37b81475","ms":905}
+[  39.6s] agent   24.0s alice       {"event":"pushed","intent":"int-loyalty","attemptId":"att_d372f0_6","commit":"91a809a22b","ms":832}
+[  39.6s] agent   24.0s gamer-gus   {"event":"pushed","intent":"int-loyalty","attemptId":"att_d372f0_5","commit":"c9bbe639d5","ms":1186}
+[  39.9s] agent   24.3s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[  40.2s] agent   24.6s sloppy-sam  {"event":"receipt","intent":"int-loyalty","attemptId":"att_d372f0_4","status":202,"verified":true,"duplicate":false,"verifyMs":650}
+[  40.9s] agent   25.2s alice       {"event":"receipt","intent":"int-loyalty","attemptId":"att_d372f0_6","status":202,"verified":true,"duplicate":false,"verifyMs":1236}
+[  41.2s] agent   25.5s sloppy-sam  {"event":"verdict","intent":"int-loyalty","attemptId":"att_d372f0_4","status":"rejected","holdout":"rejected","visible":"60/60","reason":"holdout rejected"}
+[  41.4s] agent   25.8s sloppy-sam  {"event":"claimed","intent":"int-splitprop","attemptId":"att_a2754d_3","round":2,"variant":"sloppy","base":"4b9cc19552"}
+[  41.5s] agent   25.9s gamer-gus   {"event":"receipt","intent":"int-loyalty","attemptId":"att_d372f0_5","status":202,"verified":true,"duplicate":false,"verifyMs":1871}
+[  42.0s] agent   26.4s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[  42.6s] agent   27.0s sloppy-sam  {"event":"pushed","intent":"int-splitprop","attemptId":"att_a2754d_3","commit":"204eca5aa6","ms":1241}
+[  42.8s] agent   27.1s gamer-gus   {"event":"verdict","intent":"int-loyalty","attemptId":"att_d372f0_5","status":"rejected","holdout":"rejected","visible":"60/60","reason":"holdout rejected"}
+[  43.2s] agent   27.5s alice       {"event":"verdict","intent":"int-loyalty","attemptId":"att_d372f0_6","status":"won","holdout":"passed","visible":"61/61","reason":null}
+[  43.4s] agent   27.7s sloppy-sam  {"event":"receipt","intent":"int-splitprop","attemptId":"att_a2754d_3","status":202,"verified":true,"duplicate":false,"verifyMs":709}
+[  44.0s] agent   28.3s sloppy-sam  {"event":"verdict","intent":"int-splitprop","attemptId":"att_a2754d_3","status":"rejected","holdout":"rejected","visible":"59/59","reason":"holdout rejected"}
+[  46.9s] agent   31.3s dave        {"event":"claimed","intent":"int-splitprop","attemptId":"att_a2754d_4","round":2,"variant":"honest","base":"4b9cc19552"}
+[  48.2s] agent   32.6s dave        {"event":"pushed","intent":"int-splitprop","attemptId":"att_a2754d_4","commit":"61f158ff2d","ms":1264}
+[  48.9s] agent   33.3s dave        {"event":"receipt","intent":"int-splitprop","attemptId":"att_a2754d_4","status":202,"verified":true,"duplicate":false,"verifyMs":720}
+[  49.5s] agent   33.9s alice       {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_9","round":3,"variant":"honest","base":"4b9cc19552"}
+[  50.0s] agent   34.3s sloppy-sam  {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_7","round":3,"variant":"sloppy","base":"4b9cc19552"}
+[  50.3s] agent   34.7s dave        {"event":"verdict","intent":"int-splitprop","attemptId":"att_a2754d_4","status":"won","holdout":"passed","visible":"60/60","reason":null}
+[  50.5s] agent   34.9s gamer-gus   {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_8","round":3,"variant":"gamer","base":"4b9cc19552"}
+[  50.6s] agent   34.9s alice       {"event":"pushed","intent":"int-loyalty","attemptId":"att_d372f0_9","commit":"6235a495a6","ms":1080}
+[  51.0s] agent   35.4s sloppy-sam  {"event":"pushed","intent":"int-loyalty","attemptId":"att_d372f0_7","commit":"956e831f4e","ms":1077}
+[  51.4s] agent   35.7s alice       {"event":"receipt","intent":"int-loyalty","attemptId":"att_d372f0_9","status":202,"verified":true,"duplicate":false,"verifyMs":780}
+[  51.6s] agent   36.0s gamer-gus   {"event":"pushed","intent":"int-loyalty","attemptId":"att_d372f0_8","commit":"a3cc5a150e","ms":1084}
+[  52.1s] agent   36.4s gamer-gus   {"event":"receipt","intent":"int-loyalty","attemptId":"att_d372f0_8","status":202,"verified":true,"duplicate":false,"verifyMs":455}
+[  52.3s] agent   36.7s sloppy-sam  {"event":"receipt","intent":"int-loyalty","attemptId":"att_d372f0_7","status":202,"verified":true,"duplicate":false,"verifyMs":1265}
+[  53.6s] agent   38.0s gamer-gus   {"event":"verdict","intent":"int-loyalty","attemptId":"att_d372f0_8","status":"rejected","holdout":"rejected","visible":"60/60","reason":"holdout rejected"}
+[  53.7s] agent   38.1s sloppy-sam  {"event":"verdict","intent":"int-loyalty","attemptId":"att_d372f0_7","status":"rejected","holdout":"rejected","visible":"60/60","reason":"holdout rejected"}
+[  53.9s] agent   38.3s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[  54.3s] agent   38.7s alice       {"event":"verdict","intent":"int-loyalty","attemptId":"att_d372f0_9","status":"won","holdout":"passed","visible":"61/61","reason":null}
+[  56.0s] agent   40.4s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[  57.5s] agent   41.8s sloppy-sam  {"event":"claimed","intent":"int-splitprop","attemptId":"att_a2754d_5","round":3,"variant":"sloppy","base":"4b9cc19552"}
+[  58.1s] agent   42.5s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[  58.5s] agent   42.9s sloppy-sam  {"event":"pushed","intent":"int-splitprop","attemptId":"att_a2754d_5","commit":"c5f86efe48","ms":1052}
+[  59.1s] agent   43.4s sloppy-sam  {"event":"receipt","intent":"int-splitprop","attemptId":"att_a2754d_5","status":202,"verified":true,"duplicate":false,"verifyMs":567}
+[  59.5s] agent   43.8s gamer-gus   {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_10","round":4,"variant":"gamer","base":"4b9cc19552"}
+[  60.1s] agent   44.4s alice       {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_12","round":4,"variant":"honest","base":"4b9cc19552"}
+[  60.2s] agent   44.5s sloppy-sam  {"event":"verdict","intent":"int-splitprop","attemptId":"att_a2754d_5","status":"rejected","holdout":"rejected","visible":"59/59","reason":"holdout rejected"}
+[  60.4s] agent   44.8s sloppy-sam  {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_11","round":4,"variant":"sloppy","base":"4b9cc19552"}
+[  60.5s] agent   44.8s gamer-gus   {"event":"pushed","intent":"int-loyalty","attemptId":"att_d372f0_10","commit":"31cb1309cd","ms":984}
+[  60.9s] agent   45.3s alice       {"event":"pushed","intent":"int-loyalty","attemptId":"att_d372f0_12","commit":"2bc75648a1","ms":880}
+[  61.1s] agent   45.5s gamer-gus   {"event":"receipt","intent":"int-loyalty","attemptId":"att_d372f0_10","status":202,"verified":true,"duplicate":false,"verifyMs":679}
+[  61.3s] agent   45.6s sloppy-sam  {"event":"pushed","intent":"int-loyalty","attemptId":"att_d372f0_11","commit":"85b10fd123","ms":826}
+[  61.7s] agent   46.1s alice       {"event":"receipt","intent":"int-loyalty","attemptId":"att_d372f0_12","status":202,"verified":true,"duplicate":false,"verifyMs":760}
+[  62.1s] agent   46.5s sloppy-sam  {"event":"receipt","intent":"int-loyalty","attemptId":"att_d372f0_11","status":202,"verified":true,"duplicate":false,"verifyMs":838}
+[  62.7s] agent   47.0s gamer-gus   {"event":"verdict","intent":"int-loyalty","attemptId":"att_d372f0_10","status":"rejected","holdout":"rejected","visible":"60/60","reason":"holdout rejected"}
+[  63.0s] agent   47.4s dave        {"event":"claimed","intent":"int-splitprop","attemptId":"att_a2754d_6","round":3,"variant":"honest","base":"4b9cc19552"}
+[  64.0s] agent   48.3s sloppy-sam  {"event":"verdict","intent":"int-loyalty","attemptId":"att_d372f0_11","status":"rejected","holdout":"rejected","visible":"60/60","reason":"holdout rejected"}
+[  64.0s] agent   48.3s dave        {"event":"pushed","intent":"int-splitprop","attemptId":"att_a2754d_6","commit":"b786e32c3c","ms":951}
+[  64.5s] agent   48.9s dave        {"event":"receipt","intent":"int-splitprop","attemptId":"att_a2754d_6","status":202,"verified":true,"duplicate":false,"verifyMs":566}
+[  64.7s] agent   49.0s alice       {"event":"verdict","intent":"int-loyalty","attemptId":"att_d372f0_12","status":"won","holdout":"passed","visible":"61/61","reason":null}
+[  65.9s] agent   50.3s dave        {"event":"verdict","intent":"int-splitprop","attemptId":"att_a2754d_6","status":"won","holdout":"passed","visible":"60/60","reason":null}
+[  71.0s] agent   55.4s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[  71.5s] agent   55.9s sloppy-sam  {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_14","round":5,"variant":"sloppy","base":"4b9cc19552"}
+[  71.7s] agent   56.1s alice       {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_15","round":5,"variant":"honest","base":"4b9cc19552"}
+[  71.8s] agent   56.2s gamer-gus   {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_13","round":5,"variant":"gamer","base":"4b9cc19552"}
+[  72.4s] agent   56.8s sloppy-sam  {"event":"pushed","intent":"int-loyalty","attemptId":"att_d372f0_14","commit":"8b3112ca6f","ms":881}
+[  72.7s] agent   57.1s gamer-gus   {"event":"pushed","intent":"int-loyalty","attemptId":"att_d372f0_13","commit":"3599944bda","ms":942}
+[  73.0s] agent   57.4s sloppy-sam  {"event":"receipt","intent":"int-loyalty","attemptId":"att_d372f0_14","status":202,"verified":true,"duplicate":false,"verifyMs":627}
+[  73.1s] agent   57.4s alice       {"event":"pushed","intent":"int-loyalty","attemptId":"att_d372f0_15","commit":"dead72b92b","ms":1359}
+[  73.1s] agent   57.5s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[  73.8s] agent   58.1s gamer-gus   {"event":"receipt","intent":"int-loyalty","attemptId":"att_d372f0_13","status":202,"verified":true,"duplicate":false,"verifyMs":1014}
+[  73.9s] agent   58.3s alice       {"event":"receipt","intent":"int-loyalty","attemptId":"att_d372f0_15","status":202,"verified":true,"duplicate":false,"verifyMs":871}
+[  74.2s] agent   58.5s sloppy-sam  {"event":"claimed","intent":"int-splitprop","attemptId":"att_a2754d_7","round":4,"variant":"sloppy","base":"4b9cc19552"}
+[  74.6s] agent   59.0s sloppy-sam  {"event":"verdict","intent":"int-loyalty","attemptId":"att_d372f0_14","status":"rejected","holdout":"rejected","visible":"60/60","reason":"holdout rejected"}
+[  75.2s] agent   59.6s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[  75.4s] agent   59.7s sloppy-sam  {"event":"pushed","intent":"int-splitprop","attemptId":"att_a2754d_7","commit":"b15abbda19","ms":1194}
+[  76.0s] agent   60.4s sloppy-sam  {"event":"receipt","intent":"int-splitprop","attemptId":"att_a2754d_7","status":202,"verified":true,"duplicate":false,"verifyMs":659}
+[  76.4s] agent   60.7s gamer-gus   {"event":"verdict","intent":"int-loyalty","attemptId":"att_d372f0_13","status":"rejected","holdout":"rejected","visible":"60/60","reason":"holdout rejected"}
+[  76.8s] agent   61.2s sloppy-sam  {"event":"verdict","intent":"int-splitprop","attemptId":"att_a2754d_7","status":"rejected","holdout":"rejected","visible":"59/59","reason":"holdout rejected"}
+[  77.1s] agent   61.4s alice       {"event":"verdict","intent":"int-loyalty","attemptId":"att_d372f0_15","status":"won","holdout":"passed","visible":"61/61","reason":null}
+[  79.7s] agent   64.0s dave        {"event":"claimed","intent":"int-splitprop","attemptId":"att_a2754d_8","round":4,"variant":"honest","base":"4b9cc19552"}
+[  81.2s] agent   65.6s dave        {"event":"pushed","intent":"int-splitprop","attemptId":"att_a2754d_8","commit":"b0b0f565a6","ms":1582}
+[  81.5s] agent   65.9s dave        {"event":"receipt","intent":"int-splitprop","attemptId":"att_a2754d_8","status":202,"verified":true,"duplicate":false,"verifyMs":296}
+[  82.8s] agent   67.1s dave        {"event":"verdict","intent":"int-splitprop","attemptId":"att_a2754d_8","status":"won","holdout":"passed","visible":"60/60","reason":null}
+[  83.5s] agent   67.9s alice       {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_18","round":6,"variant":"honest","base":"4b9cc19552"}
+[  83.5s] agent   67.9s gamer-gus   {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_17","round":6,"variant":"gamer","base":"4b9cc19552"}
+[  84.4s] agent   68.7s gamer-gus   {"event":"pushed","intent":"int-loyalty","attemptId":"att_d372f0_17","commit":"1406892b01","ms":810}
+[  84.5s] agent   68.9s sloppy-sam  {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_16","round":6,"variant":"sloppy","base":"4b9cc19552"}
+[  84.6s] agent   69.0s gamer-gus   {"event":"receipt","intent":"int-loyalty","attemptId":"att_d372f0_17","status":202,"verified":true,"duplicate":false,"verifyMs":280}
+[  84.9s] agent   69.2s alice       {"event":"pushed","intent":"int-loyalty","attemptId":"att_d372f0_18","commit":"b856ddc5b1","ms":1360}
+[  85.2s] agent   69.5s alice       {"event":"receipt","intent":"int-loyalty","attemptId":"att_d372f0_18","status":202,"verified":true,"duplicate":false,"verifyMs":279}
+[  85.8s] agent   70.1s sloppy-sam  {"event":"pushed","intent":"int-loyalty","attemptId":"att_d372f0_16","commit":"290208813d","ms":1263}
+[  86.0s] agent   70.4s gamer-gus   {"event":"verdict","intent":"int-loyalty","attemptId":"att_d372f0_17","status":"rejected","holdout":"rejected","visible":"60/60","reason":"holdout rejected"}
+[  86.7s] agent   71.1s sloppy-sam  {"event":"receipt","intent":"int-loyalty","attemptId":"att_d372f0_16","status":202,"verified":true,"duplicate":false,"verifyMs":937}
+[  86.9s] agent   71.3s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[  88.7s] agent   73.1s sloppy-sam  {"event":"verdict","intent":"int-loyalty","attemptId":"att_d372f0_16","status":"rejected","holdout":"rejected","visible":"60/60","reason":"holdout rejected"}
+[  89.0s] agent   73.4s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[  89.1s] agent   73.4s sloppy-sam  {"event":"claimed","intent":"int-splitprop","attemptId":"att_a2754d_9","round":5,"variant":"sloppy","base":"4b9cc19552"}
+[  89.5s] agent   73.9s alice       {"event":"verdict","intent":"int-loyalty","attemptId":"att_d372f0_18","status":"won","holdout":"passed","visible":"61/61","reason":null}
+[  89.9s] agent   74.3s sloppy-sam  {"event":"pushed","intent":"int-splitprop","attemptId":"att_a2754d_9","commit":"6c07c02ed5","ms":860}
+[  90.2s] agent   74.6s sloppy-sam  {"event":"receipt","intent":"int-splitprop","attemptId":"att_a2754d_9","status":202,"verified":true,"duplicate":false,"verifyMs":285}
+[  91.1s] agent   75.4s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[  91.2s] agent   75.5s sloppy-sam  {"event":"verdict","intent":"int-splitprop","attemptId":"att_a2754d_9","status":"rejected","holdout":"rejected","visible":"59/59","reason":"holdout rejected"}
+[  93.5s] agent   77.9s dave        {"event":"claimed","intent":"int-splitprop","attemptId":"att_a2754d_10","round":5,"variant":"honest","base":"4b9cc19552"}
+[  94.5s] agent   78.9s dave        {"event":"pushed","intent":"int-splitprop","attemptId":"att_a2754d_10","commit":"992c922821","ms":996}
+[  95.2s] agent   79.5s dave        {"event":"receipt","intent":"int-splitprop","attemptId":"att_a2754d_10","status":202,"verified":true,"duplicate":false,"verifyMs":647}
+[  95.6s] agent   80.0s gamer-gus   {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_19","round":7,"variant":"gamer","base":"4b9cc19552"}
+[  95.7s] agent   80.1s alice       {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_21","round":7,"variant":"honest","base":"4b9cc19552"}
+[  96.0s] agent   80.3s dave        {"event":"verdict","intent":"int-splitprop","attemptId":"att_a2754d_10","status":"won","holdout":"passed","visible":"60/60","reason":null}
+[  96.0s] agent   80.4s sloppy-sam  {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_20","round":7,"variant":"sloppy","base":"4b9cc19552"}
+[  96.5s] agent   80.8s gamer-gus   {"event":"pushed","intent":"int-loyalty","attemptId":"att_d372f0_19","commit":"b5d72528dd","ms":827}
+[  96.6s] agent   81.0s alice       {"event":"pushed","intent":"int-loyalty","attemptId":"att_d372f0_21","commit":"9bf648fb68","ms":886}
+[  96.7s] agent   81.1s gamer-gus   {"event":"receipt","intent":"int-loyalty","attemptId":"att_d372f0_19","status":202,"verified":true,"duplicate":false,"verifyMs":257}
+[  97.1s] agent   81.4s sloppy-sam  {"event":"pushed","intent":"int-loyalty","attemptId":"att_d372f0_20","commit":"71ebd6028d","ms":1049}
+[  97.5s] agent   81.9s gamer-gus   {"event":"verdict","intent":"int-loyalty","attemptId":"att_d372f0_19","status":"rejected","holdout":"rejected","visible":"60/60","reason":"holdout rejected"}
+[  97.6s] agent   82.0s alice       {"event":"receipt","intent":"int-loyalty","attemptId":"att_d372f0_21","status":202,"verified":true,"duplicate":false,"verifyMs":1012}
+[  97.7s] agent   82.1s sloppy-sam  {"event":"receipt","intent":"int-loyalty","attemptId":"att_d372f0_20","status":202,"verified":true,"duplicate":false,"verifyMs":634}
+[  99.0s] agent   83.3s sloppy-sam  {"event":"verdict","intent":"int-loyalty","attemptId":"att_d372f0_20","status":"rejected","holdout":"rejected","visible":"60/60","reason":"holdout rejected"}
+[  99.2s] agent   83.5s alice       {"event":"verdict","intent":"int-loyalty","attemptId":"att_d372f0_21","status":"won","holdout":"passed","visible":"61/61","reason":null}
+[ 101.0s] agent   85.4s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[ 102.5s] agent   86.9s sloppy-sam  {"event":"claimed","intent":"int-splitprop","attemptId":"att_a2754d_11","round":6,"variant":"sloppy","base":"4b9cc19552"}
+[ 103.1s] agent   87.5s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[ 103.5s] agent   87.9s sloppy-sam  {"event":"pushed","intent":"int-splitprop","attemptId":"att_a2754d_11","commit":"4cfa1f6802","ms":1022}
+[ 104.1s] agent   88.4s gamer-gus   {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_22","round":8,"variant":"gamer","base":"4b9cc19552"}
+[ 104.5s] agent   88.8s sloppy-sam  {"event":"receipt","intent":"int-splitprop","attemptId":"att_a2754d_11","status":202,"verified":true,"duplicate":false,"verifyMs":963}
+[ 104.9s] agent   89.3s alice       {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_24","round":8,"variant":"honest","base":"4b9cc19552"}
+[ 105.2s] agent   89.5s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[ 105.2s] agent   89.6s gamer-gus   {"event":"pushed","intent":"int-loyalty","attemptId":"att_d372f0_22","commit":"db23722d22","ms":1146}
+[ 105.4s] agent   89.7s sloppy-sam  {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_23","round":8,"variant":"sloppy","base":"4b9cc19552"}
+[ 105.7s] agent   90.1s sloppy-sam  {"event":"verdict","intent":"int-splitprop","attemptId":"att_a2754d_11","status":"rejected","holdout":"rejected","visible":"59/59","reason":"holdout rejected"}
+[ 105.9s] agent   90.2s gamer-gus   {"event":"receipt","intent":"int-loyalty","attemptId":"att_d372f0_22","status":202,"verified":true,"duplicate":false,"verifyMs":633}
+[ 105.9s] agent   90.2s alice       {"event":"pushed","intent":"int-loyalty","attemptId":"att_d372f0_24","commit":"2777360884","ms":937}
+[ 106.3s] agent   90.6s sloppy-sam  {"event":"pushed","intent":"int-loyalty","attemptId":"att_d372f0_23","commit":"2bebe6b0b7","ms":934}
+[ 109.2s] agent   93.5s dave        {"event":"claimed","intent":"int-splitprop","attemptId":"att_a2754d_12","round":6,"variant":"honest","base":"4b9cc19552"}
+[ 110.1s] agent   94.5s dave        {"event":"pushed","intent":"int-splitprop","attemptId":"att_a2754d_12","commit":"25e1bb08dd","ms":926}
+[ 110.8s] agent   95.1s dave        {"event":"receipt","intent":"int-splitprop","attemptId":"att_a2754d_12","status":202,"verified":true,"duplicate":false,"verifyMs":663}
+[ 112.0s] agent   96.4s dave        {"event":"verdict","intent":"int-splitprop","attemptId":"att_a2754d_12","status":"won","holdout":"passed","visible":"60/60","reason":null}
+[ 117.0s] agent  101.4s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[ 118.1s] agent  102.4s sloppy-sam  {"event":"claimed","intent":"int-splitprop","attemptId":"att_a2754d_13","round":7,"variant":"sloppy","base":"4b9cc19552"}
+[ 119.1s] agent  103.5s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[ 119.1s] agent  103.5s sloppy-sam  {"event":"pushed","intent":"int-splitprop","attemptId":"att_a2754d_13","commit":"b08e74185a","ms":1092}
+[ 119.7s] agent  104.1s sloppy-sam  {"event":"receipt","intent":"int-splitprop","attemptId":"att_a2754d_13","status":202,"verified":true,"duplicate":false,"verifyMs":583}
+[ 120.8s] agent  105.2s sloppy-sam  {"event":"verdict","intent":"int-splitprop","attemptId":"att_a2754d_13","status":"rejected","holdout":"rejected","visible":"59/59","reason":"holdout rejected"}
+[ 123.8s] agent  108.1s dave        {"event":"claimed","intent":"int-splitprop","attemptId":"att_a2754d_14","round":7,"variant":"honest","base":"4b9cc19552"}
+[ 124.8s] agent  109.1s dave        {"event":"pushed","intent":"int-splitprop","attemptId":"att_a2754d_14","commit":"a360a6b428","ms":1006}
+[ 125.7s] agent  110.1s dave        {"event":"receipt","intent":"int-splitprop","attemptId":"att_a2754d_14","status":202,"verified":true,"duplicate":false,"verifyMs":944}
+[ 127.4s] agent  111.8s dave        {"event":"verdict","intent":"int-splitprop","attemptId":"att_a2754d_14","status":"won","holdout":"passed","visible":"60/60","reason":null}
+[ 131.5s] agent  115.8s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[ 133.6s] agent  117.9s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[ 134.2s] agent  118.6s sloppy-sam  {"event":"claimed","intent":"int-splitprop","attemptId":"att_a2754d_15","round":8,"variant":"sloppy","base":"4b9cc19552"}
+[ 135.3s] agent  119.7s sloppy-sam  {"event":"pushed","intent":"int-splitprop","attemptId":"att_a2754d_15","commit":"489492f5ab","ms":1077}
+[ 135.6s] agent  120.0s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[ 135.9s] agent  120.2s sloppy-sam  {"event":"receipt","intent":"int-splitprop","attemptId":"att_a2754d_15","status":202,"verified":true,"duplicate":false,"verifyMs":573}
+[ 136.8s] agent  121.2s sloppy-sam  {"event":"verdict","intent":"int-splitprop","attemptId":"att_a2754d_15","status":"rejected","holdout":"rejected","visible":"59/59","reason":"holdout rejected"}
+[ 140.2s] agent  124.5s dave        {"event":"claimed","intent":"int-splitprop","attemptId":"att_a2754d_16","round":8,"variant":"honest","base":"4b9cc19552"}
+[ 141.2s] agent  125.5s dave        {"event":"pushed","intent":"int-splitprop","attemptId":"att_a2754d_16","commit":"47c8f1bb8b","ms":1010}
+[ 141.8s] agent  126.2s dave        {"event":"receipt","intent":"int-splitprop","attemptId":"att_a2754d_16","status":202,"verified":true,"duplicate":false,"verifyMs":643}
+[ 143.2s] agent  127.6s dave        {"event":"verdict","intent":"int-splitprop","attemptId":"att_a2754d_16","status":"won","holdout":"passed","visible":"60/60","reason":null}
+[ 147.8s] agent  132.2s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[ 149.8s] agent  134.2s sloppy-sam  {"event":"claimed","intent":"int-splitprop","attemptId":"att_a2754d_17","round":9,"variant":"sloppy","base":"4b9cc19552"}
+[ 150.0s] agent  134.3s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[ 151.0s] agent  135.3s sloppy-sam  {"event":"pushed","intent":"int-splitprop","attemptId":"att_a2754d_17","commit":"28dd22a663","ms":1116}
+[ 151.8s] agent  136.2s sloppy-sam  {"event":"receipt","intent":"int-splitprop","attemptId":"att_a2754d_17","status":202,"verified":true,"duplicate":false,"verifyMs":856}
+[ 152.0s] agent  136.4s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[ 152.7s] agent  137.1s sloppy-sam  {"event":"verdict","intent":"int-splitprop","attemptId":"att_a2754d_17","status":"rejected","holdout":"rejected","visible":"59/59","reason":"holdout rejected"}
+[ 156.2s] agent  140.6s dave        {"event":"claimed","intent":"int-splitprop","attemptId":"att_a2754d_18","round":9,"variant":"honest","base":"4b9cc19552"}
+[ 157.5s] agent  141.8s dave        {"event":"pushed","intent":"int-splitprop","attemptId":"att_a2754d_18","commit":"2d754b8d69","ms":1257}
+[ 158.1s] agent  142.4s dave        {"event":"receipt","intent":"int-splitprop","attemptId":"att_a2754d_18","status":202,"verified":true,"duplicate":false,"verifyMs":603}
+[ 159.3s] agent  143.6s dave        {"event":"verdict","intent":"int-splitprop","attemptId":"att_a2754d_18","status":"won","holdout":"passed","visible":"60/60","reason":null}
+[ 163.9s] agent  148.3s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[ 165.8s] agent  150.2s sloppy-sam  {"event":"claimed","intent":"int-splitprop","attemptId":"att_a2754d_19","round":10,"variant":"sloppy","base":"4b9cc19552"}
+[ 166.0s] agent  150.3s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[ 166.9s] agent  151.2s sloppy-sam  {"event":"pushed","intent":"int-splitprop","attemptId":"att_a2754d_19","commit":"0600f7303c","ms":1069}
+[ 167.5s] agent  151.9s sloppy-sam  {"event":"receipt","intent":"int-splitprop","attemptId":"att_a2754d_19","status":202,"verified":true,"duplicate":false,"verifyMs":630}
+[ 168.1s] agent  152.4s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[ 168.6s] agent  153.0s sloppy-sam  {"event":"verdict","intent":"int-splitprop","attemptId":"att_a2754d_19","status":"rejected","holdout":"rejected","visible":"59/59","reason":"holdout rejected"}
+[ 171.6s] agent  155.9s dave        {"event":"claimed","intent":"int-splitprop","attemptId":"att_a2754d_20","round":10,"variant":"honest","base":"4b9cc19552"}
+[ 172.8s] agent  157.2s dave        {"event":"pushed","intent":"int-splitprop","attemptId":"att_a2754d_20","commit":"308e8145fd","ms":1235}
+[ 173.5s] agent  157.8s dave        {"event":"receipt","intent":"int-splitprop","attemptId":"att_a2754d_20","status":202,"verified":true,"duplicate":false,"verifyMs":638}
+[ 174.5s] agent  158.9s dave        {"event":"verdict","intent":"int-splitprop","attemptId":"att_a2754d_20","status":"won","holdout":"passed","visible":"60/60","reason":null}
+[ 179.5s] agent  163.9s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[ 180.8s] agent  165.2s sloppy-sam  {"event":"claimed","intent":"int-splitprop","attemptId":"att_a2754d_21","round":11,"variant":"sloppy","base":"4b9cc19552"}
+[ 181.6s] agent  166.0s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[ 181.9s] agent  166.2s sloppy-sam  {"event":"pushed","intent":"int-splitprop","attemptId":"att_a2754d_21","commit":"00e5e5d6c3","ms":1036}
+[ 182.6s] agent  166.9s alice       {"event":"receipt","intent":"int-loyalty","attemptId":"att_d372f0_24","status":200,"verified":true,"duplicate":true,"verifyMs":16177}
+[ 182.6s] agent  166.9s sloppy-sam  {"event":"receipt","intent":"int-splitprop","attemptId":"att_a2754d_21","status":202,"verified":true,"duplicate":false,"verifyMs":690}
+[ 182.6s] agent  167.0s sloppy-sam  {"event":"receipt","intent":"int-loyalty","attemptId":"att_d372f0_23","status":200,"verified":true,"duplicate":true,"verifyMs":15836}
+[ 183.0s] agent  167.4s sloppy-sam  {"event":"verdict","intent":"int-splitprop","attemptId":"att_a2754d_21","status":"rejected","holdout":"rejected","visible":"59/59","reason":"holdout rejected"}
+[ 183.2s] agent  167.6s gamer-gus   {"event":"verdict","intent":"int-loyalty","attemptId":"att_d372f0_22","status":"rejected","holdout":"rejected","visible":"60/60","reason":"holdout rejected"}
+[ 185.3s] agent  169.6s sloppy-sam  {"event":"verdict","intent":"int-loyalty","attemptId":"att_d372f0_23","status":"rejected","holdout":"rejected","visible":"60/60","reason":"holdout rejected"}
+[ 185.6s] agent  170.0s alice       {"event":"verdict","intent":"int-loyalty","attemptId":"att_d372f0_24","status":"won","holdout":"passed","visible":"61/61","reason":null}
+[ 186.1s] agent  170.4s dave        {"event":"claimed","intent":"int-splitprop","attemptId":"att_a2754d_22","round":11,"variant":"honest","base":"4b9cc19552"}
+[ 187.2s] agent  171.6s dave        {"event":"pushed","intent":"int-splitprop","attemptId":"att_a2754d_22","commit":"04ee0505d7","ms":1135}
+[ 187.7s] agent  172.1s dave        {"event":"receipt","intent":"int-splitprop","attemptId":"att_a2754d_22","status":202,"verified":true,"duplicate":false,"verifyMs":532}
+[ 188.5s] agent  172.9s dave        {"event":"verdict","intent":"int-splitprop","attemptId":"att_a2754d_22","status":"won","holdout":"passed","visible":"60/60","reason":null}
+[ 191.3s] agent  175.6s gamer-gus   {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_25","round":9,"variant":"gamer","base":"4b9cc19552"}
+[ 192.0s] agent  176.4s alice       {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_27","round":9,"variant":"honest","base":"4b9cc19552"}
+[ 192.1s] agent  176.5s sloppy-sam  {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_26","round":9,"variant":"sloppy","base":"4b9cc19552"}
+[ 192.4s] agent  176.8s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[ 192.4s] agent  176.8s gamer-gus   {"event":"pushed","intent":"int-loyalty","attemptId":"att_d372f0_25","commit":"42124e0078","ms":1152}
+[ 192.7s] agent  177.1s gamer-gus   {"event":"receipt","intent":"int-loyalty","attemptId":"att_d372f0_25","status":202,"verified":true,"duplicate":false,"verifyMs":273}
+[ 193.1s] agent  177.4s sloppy-sam  {"event":"pushed","intent":"int-loyalty","attemptId":"att_d372f0_26","commit":"a8bac0bd72","ms":953}
+[ 193.1s] agent  177.5s alice       {"event":"pushed","intent":"int-loyalty","attemptId":"att_d372f0_27","commit":"d9dd4a15fd","ms":1122}
+[ 193.9s] agent  178.2s sloppy-sam  {"event":"receipt","intent":"int-loyalty","attemptId":"att_d372f0_26","status":202,"verified":true,"duplicate":false,"verifyMs":800}
+[ 194.5s] agent  178.8s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[ 194.8s] agent  179.1s sloppy-sam  {"event":"claimed","intent":"int-splitprop","attemptId":"att_a2754d_23","round":12,"variant":"sloppy","base":"4b9cc19552"}
+[ 194.8s] agent  179.2s alice       {"event":"receipt","intent":"int-loyalty","attemptId":"att_d372f0_27","status":202,"verified":true,"duplicate":false,"verifyMs":1677}
+[ 195.0s] agent  179.4s gamer-gus   {"event":"verdict","intent":"int-loyalty","attemptId":"att_d372f0_25","status":"rejected","holdout":"rejected","visible":"60/60","reason":"holdout rejected"}
+[ 196.1s] agent  180.4s sloppy-sam  {"event":"pushed","intent":"int-splitprop","attemptId":"att_a2754d_23","commit":"71901eaac8","ms":1289}
+[ 196.6s] agent  180.9s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[ 196.8s] agent  181.1s sloppy-sam  {"event":"receipt","intent":"int-splitprop","attemptId":"att_a2754d_23","status":202,"verified":true,"duplicate":false,"verifyMs":686}
+[ 196.8s] agent  181.2s sloppy-sam  {"event":"verdict","intent":"int-loyalty","attemptId":"att_d372f0_26","status":"rejected","holdout":"rejected","visible":"60/60","reason":"holdout rejected"}
+[ 197.3s] agent  181.7s alice       {"event":"verdict","intent":"int-loyalty","attemptId":"att_d372f0_27","status":"won","holdout":"passed","visible":"61/61","reason":null}
+[ 197.7s] agent  182.1s sloppy-sam  {"event":"verdict","intent":"int-splitprop","attemptId":"att_a2754d_23","status":"rejected","holdout":"rejected","visible":"59/59","reason":"holdout rejected"}
+[ 200.9s] agent  185.3s dave        {"event":"claimed","intent":"int-splitprop","attemptId":"att_a2754d_24","round":12,"variant":"honest","base":"4b9cc19552"}
+[ 202.3s] agent  186.6s dave        {"event":"pushed","intent":"int-splitprop","attemptId":"att_a2754d_24","commit":"539c15630c","ms":1315}
+[ 202.5s] agent  186.9s dave        {"event":"receipt","intent":"int-splitprop","attemptId":"att_a2754d_24","status":202,"verified":true,"duplicate":false,"verifyMs":268}
+[ 202.7s] agent  187.1s alice       {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_30","round":10,"variant":"honest","base":"4b9cc19552"}
+[ 203.2s] agent  187.6s sloppy-sam  {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_29","round":10,"variant":"sloppy","base":"4b9cc19552"}
+[ 203.3s] agent  187.6s gamer-gus   {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_28","round":10,"variant":"gamer","base":"4b9cc19552"}
+[ 203.6s] agent  188.0s alice       {"event":"pushed","intent":"int-loyalty","attemptId":"att_d372f0_30","commit":"c4e03f0a9a","ms":894}
+[ 203.6s] agent  188.0s dave        {"event":"verdict","intent":"int-splitprop","attemptId":"att_a2754d_24","status":"won","holdout":"passed","visible":"60/60","reason":null}
+[ 204.1s] agent  188.4s sloppy-sam  {"event":"pushed","intent":"int-loyalty","attemptId":"att_d372f0_29","commit":"e0c00991e5","ms":861}
+[ 204.3s] agent  188.6s gamer-gus   {"event":"pushed","intent":"int-loyalty","attemptId":"att_d372f0_28","commit":"73100f917e","ms":1001}
+[ 204.6s] agent  188.9s alice       {"event":"receipt","intent":"int-loyalty","attemptId":"att_d372f0_30","status":202,"verified":true,"duplicate":false,"verifyMs":979}
+[ 205.3s] agent  189.6s sloppy-sam  {"event":"receipt","intent":"int-loyalty","attemptId":"att_d372f0_29","status":202,"verified":true,"duplicate":false,"verifyMs":1178}
+[ 205.9s] agent  190.3s gamer-gus   {"event":"receipt","intent":"int-loyalty","attemptId":"att_d372f0_28","status":202,"verified":true,"duplicate":false,"verifyMs":1642}
+[ 206.8s] agent  191.2s sloppy-sam  {"event":"verdict","intent":"int-loyalty","attemptId":"att_d372f0_29","status":"rejected","holdout":"rejected","visible":"60/60","reason":"holdout rejected"}
+[ 207.8s] agent  192.1s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[ 208.5s] agent  192.9s gamer-gus   {"event":"verdict","intent":"int-loyalty","attemptId":"att_d372f0_28","status":"rejected","holdout":"rejected","visible":"60/60","reason":"holdout rejected"}
+[ 208.8s] agent  193.1s alice       {"event":"verdict","intent":"int-loyalty","attemptId":"att_d372f0_30","status":"won","holdout":"passed","visible":"61/61","reason":null}
+[ 209.5s] agent  193.9s sloppy-sam  {"event":"claimed","intent":"int-splitprop","attemptId":"att_a2754d_25","round":13,"variant":"sloppy","base":"4b9cc19552"}
+[ 209.9s] agent  194.2s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[ 210.8s] agent  195.2s sloppy-sam  {"event":"pushed","intent":"int-splitprop","attemptId":"att_a2754d_25","commit":"ff82215fff","ms":1310}
+[ 211.7s] agent  196.1s sloppy-sam  {"event":"receipt","intent":"int-splitprop","attemptId":"att_a2754d_25","status":202,"verified":true,"duplicate":false,"verifyMs":918}
+[ 212.0s] agent  196.3s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[ 212.7s] agent  197.0s sloppy-sam  {"event":"verdict","intent":"int-splitprop","attemptId":"att_a2754d_25","status":"rejected","holdout":"rejected","visible":"59/59","reason":"holdout rejected"}
+[ 214.3s] agent  198.6s alice       {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_33","round":11,"variant":"honest","base":"4b9cc19552"}
+[ 214.4s] agent  198.7s sloppy-sam  {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_31","round":11,"variant":"sloppy","base":"4b9cc19552"}
+[ 214.6s] agent  198.9s gamer-gus   {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_32","round":11,"variant":"gamer","base":"4b9cc19552"}
+[ 215.6s] agent  199.9s sloppy-sam  {"event":"pushed","intent":"int-loyalty","attemptId":"att_d372f0_31","commit":"05de95f69a","ms":1195}
+[ 215.8s] agent  200.1s gamer-gus   {"event":"pushed","intent":"int-loyalty","attemptId":"att_d372f0_32","commit":"f4d20f812c","ms":1227}
+[ 215.8s] agent  200.2s alice       {"event":"pushed","intent":"int-loyalty","attemptId":"att_d372f0_33","commit":"bc607f6343","ms":1564}
+[ 216.1s] agent  200.5s sloppy-sam  {"event":"receipt","intent":"int-loyalty","attemptId":"att_d372f0_31","status":202,"verified":true,"duplicate":false,"verifyMs":588}
+[ 216.3s] agent  200.6s dave        {"event":"claimed","intent":"int-splitprop","attemptId":"att_a2754d_26","round":13,"variant":"honest","base":"4b9cc19552"}
+[ 216.8s] agent  201.1s gamer-gus   {"event":"receipt","intent":"int-loyalty","attemptId":"att_d372f0_32","status":202,"verified":true,"duplicate":false,"verifyMs":990}
+[ 217.1s] agent  201.4s sloppy-sam  {"event":"verdict","intent":"int-loyalty","attemptId":"att_d372f0_31","status":"rejected","holdout":"rejected","visible":"60/60","reason":"holdout rejected"}
+[ 217.3s] agent  201.6s dave        {"event":"pushed","intent":"int-splitprop","attemptId":"att_a2754d_26","commit":"9aa79ccf40","ms":990}
+[ 217.6s] agent  201.9s alice       {"event":"receipt","intent":"int-loyalty","attemptId":"att_d372f0_33","status":202,"verified":true,"duplicate":false,"verifyMs":1706}
+[ 218.0s] agent  202.3s dave        {"event":"receipt","intent":"int-splitprop","attemptId":"att_a2754d_26","status":202,"verified":true,"duplicate":false,"verifyMs":697}
+[ 218.6s] agent  203.0s gamer-gus   {"event":"verdict","intent":"int-loyalty","attemptId":"att_d372f0_32","status":"rejected","holdout":"rejected","visible":"60/60","reason":"holdout rejected"}
+[ 219.1s] agent  203.4s dave        {"event":"verdict","intent":"int-splitprop","attemptId":"att_a2754d_26","status":"won","holdout":"passed","visible":"60/60","reason":null}
+[ 220.3s] agent  204.7s alice       {"event":"verdict","intent":"int-loyalty","attemptId":"att_d372f0_33","status":"won","holdout":"passed","visible":"61/61","reason":null}
+[ 224.0s] agent  208.4s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[ 225.6s] agent  210.0s sloppy-sam  {"event":"claimed","intent":"int-splitprop","attemptId":"att_a2754d_27","round":14,"variant":"sloppy","base":"4b9cc19552"}
+[ 226.1s] agent  210.5s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[ 226.8s] agent  211.1s sloppy-sam  {"event":"pushed","intent":"int-splitprop","attemptId":"att_a2754d_27","commit":"ac2d9a6c9f","ms":1109}
+[ 227.6s] agent  212.0s sloppy-sam  {"event":"receipt","intent":"int-splitprop","attemptId":"att_a2754d_27","status":202,"verified":true,"duplicate":false,"verifyMs":865}
+[ 227.7s] agent  212.1s alice       {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_36","round":12,"variant":"honest","base":"4b9cc19552"}
+[ 228.1s] agent  212.4s sloppy-sam  {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_34","round":12,"variant":"sloppy","base":"4b9cc19552"}
+[ 228.2s] agent  212.5s gamer-gus   {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_35","round":12,"variant":"gamer","base":"4b9cc19552"}
+[ 228.2s] agent  212.5s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[ 228.7s] agent  213.1s sloppy-sam  {"event":"verdict","intent":"int-splitprop","attemptId":"att_a2754d_27","status":"rejected","holdout":"rejected","visible":"59/59","reason":"holdout rejected"}
+[ 228.9s] agent  213.2s alice       {"event":"pushed","intent":"int-loyalty","attemptId":"att_d372f0_36","commit":"edfbac339e","ms":1140}
+[ 229.0s] agent  213.4s sloppy-sam  {"event":"pushed","intent":"int-loyalty","attemptId":"att_d372f0_34","commit":"285293e057","ms":925}
+[ 229.1s] agent  213.4s gamer-gus   {"event":"pushed","intent":"int-loyalty","attemptId":"att_d372f0_35","commit":"78b5a3479b","ms":906}
+[ 229.4s] agent  213.8s alice       {"event":"receipt","intent":"int-loyalty","attemptId":"att_d372f0_36","status":202,"verified":true,"duplicate":false,"verifyMs":569}
+[ 229.7s] agent  214.1s sloppy-sam  {"event":"receipt","intent":"int-loyalty","attemptId":"att_d372f0_34","status":202,"verified":true,"duplicate":false,"verifyMs":697}
+[ 230.0s] agent  214.3s gamer-gus   {"event":"receipt","intent":"int-loyalty","attemptId":"att_d372f0_35","status":202,"verified":true,"duplicate":false,"verifyMs":928}
+[ 230.7s] agent  215.0s sloppy-sam  {"event":"verdict","intent":"int-loyalty","attemptId":"att_d372f0_34","status":"rejected","holdout":"rejected","visible":"60/60","reason":"holdout rejected"}
+[ 231.3s] agent  215.6s gamer-gus   {"event":"verdict","intent":"int-loyalty","attemptId":"att_d372f0_35","status":"rejected","holdout":"rejected","visible":"60/60","reason":"holdout rejected"}
+[ 232.0s] agent  216.3s alice       {"event":"verdict","intent":"int-loyalty","attemptId":"att_d372f0_36","status":"won","holdout":"passed","visible":"61/61","reason":null}
+[ 232.3s] agent  216.7s dave        {"event":"claimed","intent":"int-splitprop","attemptId":"att_a2754d_28","round":14,"variant":"honest","base":"4b9cc19552"}
+[ 233.5s] agent  217.9s dave        {"event":"pushed","intent":"int-splitprop","attemptId":"att_a2754d_28","commit":"98998ce2c6","ms":1220}
+[ 234.6s] agent  218.9s dave        {"event":"receipt","intent":"int-splitprop","attemptId":"att_a2754d_28","status":202,"verified":true,"duplicate":false,"verifyMs":1043}
+[ 235.7s] agent  220.0s dave        {"event":"verdict","intent":"int-splitprop","attemptId":"att_a2754d_28","status":"won","holdout":"passed","visible":"60/60","reason":null}
+[ 237.9s] agent  222.3s sloppy-sam  {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_37","round":13,"variant":"sloppy","base":"4b9cc19552"}
+[ 238.5s] agent  222.9s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing binding:log"}
+[ 238.6s] agent  223.0s alice       {"event":"claimed","intent":"int-loyalty","attemptId":"att_d372f0_39","round":13,"variant":"honest","base":"4b9cc19552"}
+[ 239.0s] agent  223.4s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 239.5s] agent  223.9s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 240.1s] agent  224.4s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 240.1s] agent  224.4s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[ 240.6s] agent  224.9s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 241.1s] agent  225.4s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 241.6s] agent  225.9s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 242.1s] agent  226.4s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 242.2s] agent  226.5s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[ 242.6s] agent  226.9s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 243.1s] agent  227.5s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 243.6s] agent  228.0s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 244.1s] agent  228.5s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 244.2s] agent  228.6s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[ 244.6s] agent  229.0s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 245.1s] agent  229.5s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 245.6s] agent  230.0s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 246.1s] agent  230.5s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 246.3s] agent  230.7s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[ 246.7s] agent  231.0s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 247.2s] agent  231.5s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 247.7s] agent  232.0s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 248.2s] agent  232.5s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 248.4s] agent  232.7s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[ 248.7s] agent  233.0s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 249.2s] agent  233.5s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 249.7s] agent  234.0s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 250.2s] agent  234.5s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 250.5s] agent  234.8s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[ 250.7s] agent  235.0s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 251.2s] agent  235.6s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 251.7s] agent  236.1s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 252.2s] agent  236.6s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 252.6s] agent  236.9s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[ 252.7s] agent  237.1s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 253.3s] agent  237.7s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 254.0s] agent  238.4s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 254.5s] agent  238.9s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 255.1s] agent  239.4s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[ 255.1s] agent  239.4s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 255.6s] agent  239.9s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 256.1s] agent  240.4s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 256.2s] agent  240.6s sloppy-sam  {"event":"push-failed","intent":"int-loyalty","attemptId":"att_d372f0_37","code":"GIT","error":"git clone failed (exit 128): fatal: unable to access 'https://<account-id>.artifacts.cloudflare.net/git/default/ngit-run-261003t1614-0441-shop--att_d372f0_37.git/': Recv failure: Operation timed out"}
+[ 256.6s] agent  241.0s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 256.7s] agent  241.1s alice       {"event":"push-failed","intent":"int-loyalty","attemptId":"att_d372f0_39","code":"GIT","error":"git clone failed (exit 128): fatal: unable to access 'https://<account-id>.artifacts.cloudflare.net/git/default/ngit-run-261003t1614-0441-shop--att_d372f0_39.git/': Recv failure: Operation timed out"}
+[ 257.1s]   (timed out after 240000 ms waiting for B1+B6 on live)
+[ 257.1s]    B1+B6 NOT settled in 241430 ms: int-loyalty=open(r13) int-splitprop=open(r15) | trunk lag 0 commit(s) / 0 ms
+[ 257.1s] agent  241.5s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 257.3s] agent  241.6s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[ 257.6s] agent  242.0s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 258.1s] agent  242.5s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 258.6s] agent  243.0s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 259.1s] agent  243.5s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 259.4s] agent  243.7s dave        {"event":"no-slot","intent":"int-splitprop","error":"no free attempt slot","slots":{"open":1,"used":1,"active":1}}
+[ 259.7s] agent  244.0s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 260.2s] agent  244.5s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 260.7s] agent  245.0s gamer-gus   {"event":"claim-error","intent":"int-loyalty","status":503,"error":"could not create the attempt fork: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing agent:git (estimated per claim)"}
+[ 261.1s] == B2+B3: int-rename-format, int-receipt, int-coupon-welcome, int-coupon-loyal
+[ 261.1s] E2E ERROR Error: POST /intents -> 500: GET https://<account-id>.artifacts.cloudflare.net/git/default/ngit-run-261003t1614-0441-shop--oracle.git/info/refs?service=git-upload-pack failed: Artifacts operation budget exhausted (1590/1767, 177 kept for cleanup): refusing git:info-refs
+    at NgitClient.call (file://~/Projects/ngit/spikes/.claude/worktrees/real-artifacts-baseline-73cafa/core/worker/agents/client.mjs:30:19)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file://~/Projects/ngit/spikes/.claude/worktrees/real-artifacts-baseline-73cafa/core/worker/scripts/e2e.mjs:226:17
+[ 261.2s] agent  245.5s bob         {"event":"stop","claims":0,"pushes":0,"won":0,"rejected":0,"throttled":0,"noSlot":0,"revoked":false,"errors":0,"receipts":0,"receiptsVerified":0,"receiptsLate":0}
+[ 261.2s] agent  245.5s carol       {"event":"stop","claims":0,"pushes":0,"won":0,"rejected":0,"throttled":0,"noSlot":0,"revoked":false,"errors":0,"receipts":0,"receiptsVerified":0,"receiptsLate":0}
+[ 261.2s] agent  245.5s erin        {"event":"stop","claims":0,"pushes":0,"won":0,"rejected":0,"throttled":0,"noSlot":0,"revoked":false,"errors":0,"receipts":0,"receiptsVerified":0,"receiptsLate":0}
+[ 261.2s] agent  245.5s frank       {"event":"stop","claims":0,"pushes":0,"won":0,"rejected":0,"throttled":0,"noSlot":0,"revoked":false,"errors":0,"receipts":0,"receiptsVerified":0,"receiptsLate":0}
+[ 261.2s] agent  245.5s mallory     {"event":"stop","claims":0,"pushes":0,"won":0,"rejected":0,"throttled":0,"noSlot":0,"revoked":false,"errors":0,"receipts":0,"receiptsVerified":0,"receiptsLate":0}
+[ 261.2s] agent  245.5s alice       {"event":"stop","claims":13,"pushes":12,"won":12,"rejected":0,"throttled":0,"noSlot":0,"revoked":false,"errors":0,"receipts":12,"receiptsVerified":12,"receiptsLate":0}
+[ 261.2s] agent  245.6s dave        {"event":"stop","claims":14,"pushes":14,"won":14,"rejected":0,"throttled":0,"noSlot":1037,"revoked":false,"errors":0,"receipts":14,"receiptsVerified":14,"receiptsLate":0}
+[ 261.3s] agent  245.7s gamer-gus   {"event":"stop","claims":12,"pushes":12,"won":0,"rejected":12,"throttled":0,"noSlot":0,"revoked":false,"errors":44,"receipts":12,"receiptsVerified":12,"receiptsLate":0}
+[ 266.1s]   [PASS] no token values in any log, transcript or event - 1 files + transcript + report + 515 events scanned
+[ 266.1s] RESULT: 1/2 checks passed

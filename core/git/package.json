@@ -1,0 +1,32 @@
+{
+  "name": "@holdout/git",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "description": "Holdout GitEngine: isomorphic-git over an in-memory fs, with 3-way tree merge, CAS push (receive-pack client), notes, log and blame. Runs in Node 22 and in workerd.",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 \"test/*.test.ts\"",
+    "smoke:workerd": "python3 workerd-smoke/reap.py node --expose-gc --disable-warning=ExperimentalWarning workerd-smoke/run.ts",
+    "perf:node": "node --expose-gc --disable-warning=ExperimentalWarning bench/perf-node.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "isomorphic-git": "1.42.6",
+    "node-diff3": "3.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "typescript": "5.9.3",
+    "wrangler": "4.147.0",
+    "ws": "8.21.0"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

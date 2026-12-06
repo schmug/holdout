@@ -1,0 +1,191 @@
+{
+  "mode": "real",
+  "prefix": "ngit-run-261003t1818-0083",
+  "repo": "ngit-run-261003t1818-0083-conf",
+  "fork": "ngit-run-261003t1818-0083-conf-fork",
+  "ok": true,
+  "passed": 19,
+  "failed": 0,
+  "warnings": 3,
+  "durationMs": 16702,
+  "steps": [
+    {
+      "id": "create",
+      "ok": true,
+      "ms": 2355,
+      "detail": "remote https://<account-id>.artifacts.cloudflare.net/git/default/ngit-run-261003t1818-0083-conf.git; initial token ttl ~86399s; description \"ngit conformance (deleted at the end)\"",
+      "expect": "create(name, {description, setDefaultBranch}) -> {id, name, description, defaultBranch, remote, token}; token art_v1_<40 hex>?expires=<unix>; remote https://<account>.artifacts.cloudflare.net/git/<ns>/<name>.git",
+      "emulator": "description defaults to \"\" (real: null); remote is http on loopback; the raw client adds nothing else"
+    },
+    {
+      "id": "create.duplicate",
+      "ok": true,
+      "ms": 679,
+      "detail": "ALREADY_EXISTS",
+      "expect": "create() of an existing name throws ArtifactsError ALREADY_EXISTS (REST 10201)",
+      "emulator": "REST code 10005; the adapter maps it to ALREADY_EXISTS"
+    },
+    {
+      "id": "create.invalidName",
+      "ok": true,
+      "ms": 250,
+      "detail": "INVALID_REPO_NAME",
+      "expect": "create() of an invalid name throws INVALID_REPO_NAME (REST 10101)",
+      "emulator": "REST code 10002"
+    },
+    {
+      "id": "get.missing",
+      "ok": true,
+      "ms": 532,
+      "detail": "NOT_FOUND",
+      "expect": "get() of a missing repo throws NOT_FOUND (REST 10200)",
+      "emulator": "REST code 10004"
+    },
+    {
+      "id": "get.info",
+      "ok": true,
+      "ms": 659,
+      "detail": "id 687s58euhbphg2e3; defaultBranch live",
+      "expect": "get() returns an RPC stub (dispose it); metadata only via info(): ArtifactsRepoInfo",
+      "emulator": "a plain object (it also exposes name/remote properties; never read them)"
+    },
+    {
+      "id": "git.push",
+      "ok": true,
+      "ms": 525,
+      "detail": "pushed 2d5bf660daa9 to live, side and refs/notes/evidence",
+      "expect": "smart-HTTP receive-pack with Authorization: Bearer <full token, ?expires= included>; push v1; several refs in one push",
+      "emulator": "plain http on loopback, same protocol"
+    },
+    {
+      "id": "log",
+      "ok": true,
+      "ms": 46,
+      "detail": "1 commit, authoredAt 1791051520",
+      "expect": "log({ref, limit}) -> ArtifactsCommitMetadata[] newest first {hash, treeHash, message (one trailing newline removed), author, committer, parents, authoredAt, committedAt (unix seconds)}"
+    },
+    {
+      "id": "log.unknownRef",
+      "ok": true,
+      "ms": 42,
+      "detail": "[]",
+      "expect": "log() of a ref it cannot resolve returns [] (no throw)",
+      "emulator": "throws NOT_FOUND; the adapter returns []"
+    },
+    {
+      "id": "readFile",
+      "ok": true,
+      "ms": 91,
+      "detail": "type \"text/plain;charset=utf-8\"; missing path -> null",
+      "expect": "readFile({ref, path}) -> MIME-typed Blob, or null when the path does not resolve",
+      "emulator": "MIME type guessed from the path"
+    },
+    {
+      "id": "readCommit.readTree",
+      "ok": true,
+      "ms": 121,
+      "detail": "tree 609400e1b5d0: 1 entry",
+      "expect": "readCommit(hash) -> metadata | null; readTree(treeHash) -> immediate entries [{name, mode, hash, type}] | null",
+      "emulator": "readCommit/readTree/readBlob throw NOT_FOUND and readTree returns {hash, entries}; the adapter returns null / entries"
+    },
+    {
+      "id": "createToken",
+      "ok": true,
+      "ms": 101,
+      "detail": "id 16 [0-9a-z]; ttl 59 -> INVALID_TTL",
+      "expect": "createToken(scope, ttl) -> {id, plaintext, scope, expiresAt (ISO)}; ttl 60..31536000 else INVALID_TTL",
+      "emulator": "token ids are derived from the secret (real ids are opaque)"
+    },
+    {
+      "id": "listTokens",
+      "ok": true,
+      "ms": 129,
+      "detail": "2 token(s); the new read token is active",
+      "expect": "listTokens() -> {tokens: [{id, scope, state: active|expired|revoked, createdAt, expiresAt}], total}",
+      "emulator": "the raw client takes a state filter and returns an array; the adapter lists all states"
+    },
+    {
+      "id": "revokeToken",
+      "ok": true,
+      "ms": 173,
+      "detail": "by id: true after 1 try; again: true; by plaintext: true; '' -> INVALID_INPUT",
+      "expect": "revokeToken(id or plaintext) -> true if revoked, false if not found; '' throws INVALID_INPUT",
+      "emulator": "revoking an already revoked token returns true"
+    },
+    {
+      "id": "git.revokedToken",
+      "ok": true,
+      "warn": true,
+      "ms": 66,
+      "detail": "403 after 66 ms",
+      "expect": "a revoked token is refused by the git server (401 per the spec)",
+      "emulator": "immediate 401"
+    },
+    {
+      "id": "fork",
+      "ok": true,
+      "ms": 2070,
+      "detail": "fork() returned in 2070 ms",
+      "expect": "repo.fork(name, {description, defaultBranchOnly}) -> ArtifactsCreateRepoResult (asynchronous: the fork starts in status \"forking\")",
+      "emulator": "synchronous; the raw result also has `objects`, dropped by the adapter"
+    },
+    {
+      "id": "fork.ready",
+      "ok": true,
+      "warn": true,
+      "ms": 1147,
+      "detail": "usable 2697 ms after fork() started; 0 FORK_IN_PROGRESS answer(s); fork refs: refs/heads/live refs/heads/side refs/notes/evidence",
+      "expect": "get(fork) throws FORK_IN_PROGRESS until the fork is usable; then log(live) == source tip",
+      "emulator": "never in progress"
+    },
+    {
+      "id": "fork.strip",
+      "ok": true,
+      "warn": true,
+      "ms": 1717,
+      "detail": "strip ok (refs/heads/live); want deleted id: served a 280-byte pack; re-point ref at it: accepted (now advertised)",
+      "expect": "after deleting every ref but live, an agent token can neither fetch a deleted object by id nor re-point a ref at it",
+      "emulator": "stock git: unadvertised wants refused; a ref can be pointed at any object the repo stores"
+    },
+    {
+      "id": "list",
+      "ok": true,
+      "ms": 464,
+      "detail": "17 repo(s) in the namespace; found after 1 page(s)",
+      "expect": "list({limit, cursor}) -> {repos (no remote field), total, cursor?: string}",
+      "emulator": "cursor is null on the last page; the adapter omits it"
+    },
+    {
+      "id": "delete",
+      "ok": true,
+      "ms": 5534,
+      "detail": "fork: true; repo: true; again: false; NOT_FOUND after 731 ms",
+      "expect": "delete(name) -> true if deleted, false if not found; get() then throws NOT_FOUND (deletion may be asynchronous)",
+      "emulator": "synchronous"
+    }
+  ],
+  "measurements": {
+    "tokenShape": "68 chars: art_v2_x_<40 hex>?<7 alnum>=<10 digits>",
+    "createTokenTtlSec": 86399,
+    "tokenIdFormat": "16 [0-9a-z]",
+    "revokeByIdTries": 1,
+    "revokeTwiceReturns": true,
+    "revocationLagMs": 66,
+    "revokedTokenStatus": 403,
+    "forkCallMs": 2070,
+    "forkReadyMs": 2697,
+    "forkInProgressAnswers": 0,
+    "forkRefs": "refs/heads/live refs/heads/side refs/notes/evidence",
+    "forkCopiesNotes": true,
+    "forkCopiesOtherBranches": true,
+    "forkRefsAfterStrip": "refs/heads/live",
+    "stripWantDeletedOid": "served a 280-byte pack",
+    "stripRetipDeletedOid": "accepted",
+    "stripRetipVisible": true,
+    "stripHidesNotes": false,
+    "listCarriesRemote": true,
+    "listStatusField": "ready",
+    "deleteTwiceReturns": false,
+    "deleteVisibleMs": 731
+  }
+}

@@ -1,0 +1,550 @@
+{
+ "trees": 30,
+ "agree": 30,
+ "redTrees": 12,
+ "nodeTestMsPerTree": 996,
+ "vmMsPerTree": 9.45,
+ "disagreements": [],
+ "checks": [
+  {
+   "job": "small-hot-K20-s0",
+   "tree": "03220257e403a3f360aae18b2bb2c80bd311a7ef",
+   "vm": {
+    "tests": 53,
+    "fail": 1,
+    "ok": false,
+    "ms": 5.77
+   },
+   "node": {
+    "tests": 53,
+    "pass": 52,
+    "fail": 1,
+    "exit": 1,
+    "ms": 728.5473179999999
+   },
+   "agree": true
+  },
+  {
+   "job": "small-hot-K20-s0",
+   "tree": "47de905edc82fa46bea42c6f5c16fd71a06c963d",
+   "vm": {
+    "tests": 54,
+    "fail": 1,
+    "ok": false,
+    "ms": 6.83
+   },
+   "node": {
+    "tests": 54,
+    "pass": 53,
+    "fail": 1,
+    "exit": 1,
+    "ms": 769.222217
+   },
+   "agree": true
+  },
+  {
+   "job": "small-hot-K20-s0",
+   "tree": "c01a147488395b7c4870002d05fdba14d9c8756f",
+   "vm": {
+    "tests": 29,
+    "fail": 11,
+    "ok": false,
+    "ms": 5.37
+   },
+   "node": {
+    "tests": 29,
+    "pass": 18,
+    "fail": 11,
+    "exit": 1,
+    "ms": 642.5976459999997
+   },
+   "agree": true
+  },
+  {
+   "job": "small-hot-K20-s0",
+   "tree": "d4e40a5feedbddfb8c975a0bed3ae1bc348c1ad7",
+   "vm": {
+    "tests": 53,
+    "fail": 1,
+    "ok": false,
+    "ms": 7.38
+   },
+   "node": {
+    "tests": 53,
+    "pass": 52,
+    "fail": 1,
+    "exit": 1,
+    "ms": 722.982438
+   },
+   "agree": true
+  },
+  {
+   "job": "small-hot-K20-s0",
+   "tree": "e8782ef4d934d26675f9fa7260a286dd32b26829",
+   "vm": {
+    "tests": 55,
+    "fail": 0,
+    "ok": true,
+    "ms": 6.5
+   },
+   "node": {
+    "tests": 55,
+    "pass": 55,
+    "fail": 0,
+    "exit": 0,
+    "ms": 717.4244900000003
+   },
+   "agree": true
+  },
+  {
+   "job": "small-hot-K20-s0",
+   "tree": "fd97610294dfb2e6f3615fc35f1fa93c02c1120c",
+   "vm": {
+    "tests": 55,
+    "fail": 0,
+    "ok": true,
+    "ms": 5.86
+   },
+   "node": {
+    "tests": 55,
+    "pass": 55,
+    "fail": 0,
+    "exit": 0,
+    "ms": 683.6848150000005
+   },
+   "agree": true
+  },
+  {
+   "job": "small-hot-K20-s0",
+   "tree": "d3d86f9acea9cc032300c80783d849ea47c243be",
+   "vm": {
+    "tests": 55,
+    "fail": 0,
+    "ok": true,
+    "ms": 6.49
+   },
+   "node": {
+    "tests": 55,
+    "pass": 55,
+    "fail": 0,
+    "exit": 0,
+    "ms": 732.2165560000003
+   },
+   "agree": true
+  },
+  {
+   "job": "small-hot-K20-s0",
+   "tree": "33c1d987f5a7722ae41424f24f8a04a37ddb7394",
+   "vm": {
+    "tests": 54,
+    "fail": 0,
+    "ok": true,
+    "ms": 6.31
+   },
+   "node": {
+    "tests": 54,
+    "pass": 54,
+    "fail": 0,
+    "exit": 0,
+    "ms": 758.5143760000001
+   },
+   "agree": true
+  },
+  {
+   "job": "small-hot-K20-s0",
+   "tree": "c7e6f872af8ef959d16b0a1feb6d386c4174e486",
+   "vm": {
+    "tests": 52,
+    "fail": 0,
+    "ok": true,
+    "ms": 6.98
+   },
+   "node": {
+    "tests": 52,
+    "pass": 52,
+    "fail": 0,
+    "exit": 0,
+    "ms": 705.0359530000005
+   },
+   "agree": true
+  },
+  {
+   "job": "small-hot-K20-s0",
+   "tree": "10170f2649311cd7e7a1c9cb677de691955eb4d0",
+   "vm": {
+    "tests": 56,
+    "fail": 0,
+    "ok": true,
+    "ms": 9.63
+   },
+   "node": {
+    "tests": 56,
+    "pass": 56,
+    "fail": 0,
+    "exit": 0,
+    "ms": 722.238612000001
+   },
+   "agree": true
+  },
+  {
+   "job": "medium-hot-K20-s1",
+   "tree": "2c8e4070ed4609a5a2708ed2e7f3736cdcac0334",
+   "vm": {
+    "tests": 170,
+    "fail": 1,
+    "ok": false,
+    "ms": 13.46
+   },
+   "node": {
+    "tests": 170,
+    "pass": 169,
+    "fail": 1,
+    "exit": 1,
+    "ms": 1582.0559919999996
+   },
+   "agree": true
+  },
+  {
+   "job": "medium-hot-K20-s1",
+   "tree": "3e71f6f6ef0fea0d7392100acbad792f33cf21c4",
+   "vm": {
+    "tests": 144,
+    "fail": 7,
+    "ok": false,
+    "ms": 40.5
+   },
+   "node": {
+    "tests": 144,
+    "pass": 137,
+    "fail": 7,
+    "exit": 1,
+    "ms": 1510.6217400000005
+   },
+   "agree": true
+  },
+  {
+   "job": "medium-hot-K20-s1",
+   "tree": "60cc26fd19bef6ccc5867d8f6332895af9428438",
+   "vm": {
+    "tests": 163,
+    "fail": 1,
+    "ok": false,
+    "ms": 14.24
+   },
+   "node": {
+    "tests": 163,
+    "pass": 162,
+    "fail": 1,
+    "exit": 1,
+    "ms": 1537.6448130000026
+   },
+   "agree": true
+  },
+  {
+   "job": "medium-hot-K20-s1",
+   "tree": "2071296dd5a56fd6929d853e2d2ebaf743ce1338",
+   "vm": {
+    "tests": 170,
+    "fail": 0,
+    "ok": true,
+    "ms": 12.62
+   },
+   "node": {
+    "tests": 170,
+    "pass": 170,
+    "fail": 0,
+    "exit": 0,
+    "ms": 1490.196261000001
+   },
+   "agree": true
+  },
+  {
+   "job": "medium-hot-K20-s1",
+   "tree": "41bc4aecb44579ce3e80972177cf57f84b04b9ca",
+   "vm": {
+    "tests": 169,
+    "fail": 0,
+    "ok": true,
+    "ms": 13.23
+   },
+   "node": {
+    "tests": 169,
+    "pass": 169,
+    "fail": 0,
+    "exit": 0,
+    "ms": 1541.243773000002
+   },
+   "agree": true
+  },
+  {
+   "job": "medium-hot-K20-s1",
+   "tree": "49a05f45094cd3a8e2eee6f63d6616aa8c623306",
+   "vm": {
+    "tests": 169,
+    "fail": 0,
+    "ok": true,
+    "ms": 14.57
+   },
+   "node": {
+    "tests": 169,
+    "pass": 169,
+    "fail": 0,
+    "exit": 0,
+    "ms": 1488.7410070000005
+   },
+   "agree": true
+  },
+  {
+   "job": "medium-hot-K20-s1",
+   "tree": "982f85c6f76d2b95a5e45801fbad5eadeabbac3f",
+   "vm": {
+    "tests": 170,
+    "fail": 0,
+    "ok": true,
+    "ms": 13.3
+   },
+   "node": {
+    "tests": 170,
+    "pass": 170,
+    "fail": 0,
+    "exit": 0,
+    "ms": 1558.7095230000014
+   },
+   "agree": true
+  },
+  {
+   "job": "medium-hot-K20-s1",
+   "tree": "989ba5c318c1a023ccaa00493cfc63adc897129c",
+   "vm": {
+    "tests": 170,
+    "fail": 0,
+    "ok": true,
+    "ms": 14.99
+   },
+   "node": {
+    "tests": 170,
+    "pass": 170,
+    "fail": 0,
+    "exit": 0,
+    "ms": 1570.4359599999989
+   },
+   "agree": true
+  },
+  {
+   "job": "medium-hot-K20-s1",
+   "tree": "54df27ae377fd631ef62cf49e07a4cc8190c1898",
+   "vm": {
+    "tests": 170,
+    "fail": 0,
+    "ok": true,
+    "ms": 14.85
+   },
+   "node": {
+    "tests": 170,
+    "pass": 170,
+    "fail": 0,
+    "exit": 0,
+    "ms": 1577.3305260000016
+   },
+   "agree": true
+  },
+  {
+   "job": "medium-hot-K20-s1",
+   "tree": "88806ca0e0a3a0b01560b5aa6c099572996df738",
+   "vm": {
+    "tests": 169,
+    "fail": 0,
+    "ok": true,
+    "ms": 14.28
+   },
+   "node": {
+    "tests": 169,
+    "pass": 169,
+    "fail": 0,
+    "exit": 0,
+    "ms": 1543.7659449999992
+   },
+   "agree": true
+  },
+  {
+   "job": "small-low-K40-s2",
+   "tree": "d74839f2604050d8efb2d5df021ac167668e35ec",
+   "vm": {
+    "tests": 51,
+    "fail": 1,
+    "ok": false,
+    "ms": 4.51
+   },
+   "node": {
+    "tests": 51,
+    "pass": 50,
+    "fail": 1,
+    "exit": 1,
+    "ms": 687.5835169999991
+   },
+   "agree": true
+  },
+  {
+   "job": "small-low-K40-s2",
+   "tree": "7521f22aaf6855324beedf25f78109bca51e3870",
+   "vm": {
+    "tests": 55,
+    "fail": 1,
+    "ok": false,
+    "ms": 5.11
+   },
+   "node": {
+    "tests": 55,
+    "pass": 54,
+    "fail": 1,
+    "exit": 1,
+    "ms": 743.8900360000007
+   },
+   "agree": true
+  },
+  {
+   "job": "small-low-K40-s2",
+   "tree": "7557f8da3c2cc367fafd7daa89297a19943c92b8",
+   "vm": {
+    "tests": 56,
+    "fail": 1,
+    "ok": false,
+    "ms": 4.99
+   },
+   "node": {
+    "tests": 56,
+    "pass": 55,
+    "fail": 1,
+    "exit": 1,
+    "ms": 766.7251270000015
+   },
+   "agree": true
+  },
+  {
+   "job": "small-low-K40-s2",
+   "tree": "8cdf46b664197f327292e0557e2e2cad04c2a97e",
+   "vm": {
+    "tests": 57,
+    "fail": 1,
+    "ok": false,
+    "ms": 5.03
+   },
+   "node": {
+    "tests": 57,
+    "pass": 56,
+    "fail": 1,
+    "exit": 1,
+    "ms": 826.4433979999958
+   },
+   "agree": true
+  },
+  {
+   "job": "small-low-K40-s2",
+   "tree": "e979efc479f0306f4eabd36b8b9f584d9466d70e",
+   "vm": {
+    "tests": 52,
+    "fail": 1,
+    "ok": false,
+    "ms": 4.71
+   },
+   "node": {
+    "tests": 52,
+    "pass": 51,
+    "fail": 1,
+    "exit": 1,
+    "ms": 720.1259950000021
+   },
+   "agree": true
+  },
+  {
+   "job": "small-low-K40-s2",
+   "tree": "bfac79a9f92a909684080c03342b361f076bfd33",
+   "vm": {
+    "tests": 54,
+    "fail": 0,
+    "ok": true,
+    "ms": 5.16
+   },
+   "node": {
+    "tests": 54,
+    "pass": 54,
+    "fail": 0,
+    "exit": 0,
+    "ms": 735.1720550000027
+   },
+   "agree": true
+  },
+  {
+   "job": "small-low-K40-s2",
+   "tree": "3d722be619581d26413c3042873e6cc86c83b969",
+   "vm": {
+    "tests": 51,
+    "fail": 0,
+    "ok": true,
+    "ms": 4.58
+   },
+   "node": {
+    "tests": 51,
+    "pass": 51,
+    "fail": 0,
+    "exit": 0,
+    "ms": 679.3380709999983
+   },
+   "agree": true
+  },
+  {
+   "job": "small-low-K40-s2",
+   "tree": "90cab8e50f7a108e9756c45ff79f051692913ee6",
+   "vm": {
+    "tests": 51,
+    "fail": 0,
+    "ok": true,
+    "ms": 4.69
+   },
+   "node": {
+    "tests": 51,
+    "pass": 51,
+    "fail": 0,
+    "exit": 0,
+    "ms": 736.6488409999947
+   },
+   "agree": true
+  },
+  {
+   "job": "small-low-K40-s2",
+   "tree": "5175f1410e56cc348eb367a385a50c821fc6a99c",
+   "vm": {
+    "tests": 51,
+    "fail": 0,
+    "ok": true,
+    "ms": 6.6
+   },
+   "node": {
+    "tests": 51,
+    "pass": 51,
+    "fail": 0,
+    "exit": 0,
+    "ms": 687.7259590000031
+   },
+   "agree": true
+  },
+  {
+   "job": "small-low-K40-s2",
+   "tree": "8c241b9d497bff9afc9b9a7f932ea77aea41050f",
+   "vm": {
+    "tests": 53,
+    "fail": 0,
+    "ok": true,
+    "ms": 5.05
+   },
+   "node": {
+    "tests": 53,
+    "pass": 53,
+    "fail": 0,
+    "exit": 0,
+    "ms": 713.3974000000017
+   },
+   "agree": true
+  }
+ ]
+}

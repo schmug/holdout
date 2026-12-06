@@ -1,0 +1,14 @@
+node_modules/
+.wrangler/
+.cloudflare/
+.data/
+.dev.vars
+__pycache__/
+.pytest_cache/
+research/clones/
+*.tgz
+*.webm
+*.mp4
+dist-gate/
+.wrangler-gate-smoke.jsonc
+ci/dist/

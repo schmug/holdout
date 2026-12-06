@@ -1,0 +1,34 @@
+{
+  "name": "@holdout/worker",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "Holdout control plane (offline spike): Durable Objects, evaluation in Dynamic Workers with hidden holdouts, two-speed landing, provenance, revocation, dashboard",
+  "scripts": {
+    "dev": "python3 scripts/reap.py node scripts/dev.mjs",
+    "e2e": "python3 scripts/reap.py node scripts/e2e.mjs",
+    "swarm": "node agents/swarm.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "typecheck": "node scripts/typecheck.mjs",
+    "itest": "python3 scripts/reap.py node scripts/itest.mjs",
+    "scale": "python3 scripts/reap.py node scripts/scale.mjs",
+    "scale:validate": "node --experimental-vm-modules scale/validate.mjs",
+    "qtest": "python3 scripts/reap.py node scripts/queue-test.mjs",
+    "screenshot": "node scripts/screenshot.mjs",
+    "demo": "python3 scripts/reap.py node scripts/e2e.mjs --pace 4000 --batch-timer 4000 --keep --no-screenshot",
+    "demo:real": "node scripts/real.mjs",
+    "record": "node scripts/record.mjs",
+    "build:prod": "node scripts/build-prod.mjs",
+    "gate:smoke": "python3 scripts/reap.py node scripts/gate-smoke.mjs",
+    "build:gate": "wrangler deploy --dry-run --outdir dist-gate -c wrangler.gate.jsonc"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261003.1",
+    "typescript": "7.0.2",
+    "wrangler": "4.147.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,100 @@
+@holdout/git: READY
+date: 2026-10-03
+package: core/git (entry src/index.ts). Workers import it as ../../git/src/index.ts; run `npm install` in core/git first.
+runtime: Node >= 22.18 (native TS type stripping) and workerd (wrangler 4.147.0, compatibility_date 2026-09-30,
+         compatibility_flags ["nodejs_compat"]: required, isomorphic-git uses Buffer)
+
+RESULTS
+- npm test: 51/51 tests in 10 suites passed (~18 s). A real Artifacts emulator per file (ports 8790-8799), cross-checked
+  with the git 2.43 CLI. Covered:
+  - fetch + readFiles vs git ls-tree/cat-file; include/exclude prefixes; binary, non-UTF-8, BOM, CRLF and symlink handling
+  - changedPaths vs git diff --name-status
+  - incremental and shallow fetch; fork-point negotiation (a fork fetch downloads only the attempt's 4 objects)
+  - writeTree + commit + trailers vs git interpret-trailers (20-message corpus); author/committer/timezone; git fsck --strict
+  - mergeTrees vs git merge-tree --write-tree -X no-renames: clean disjoint, same-file diff3, overlapping and adjacent
+    conflicts, add/add, modify/delete both ways, file/dir, binary, exclude ".holdout/"
+  - cherryPick/revert trees identical to git cherry-pick / git revert (8+ cases, plus a conflicting one)
+  - push CAS:
+    - stale expectedOld rejected by the server
+    - 10 concurrent races with exactly one winner (5 with forced server-side overlap)
+    - atomic live + notes, all or nothing
+    - create/delete with CAS
+    - unknown-old update rejected
+    - non-fast-forward with correct old accepted
+    - minimal packs (exact object counts)
+    - 401 bad/revoked token, 403 read token; no token in error messages
+    - timeoutMs
+  - notes readable by `git notes --ref=evidence show`; git-written fanout (300 notes) read and extended
+  - log/log --first-parent vs git log
+  - blame identical to `git blame --first-parent` (hand-written merge history + 32 randomized histories, 2542 lines)
+  - unit tests: MemFS, pkt-line/advertisement/report-status/upload-pack parsers, diff, diff3
+- npm run smoke:workerd: 20/20 checks passed. Inside workerd: fetch trunk -> readFiles -> fetch fork ->
+  mergeTrees(exclude .holdout/) -> commit with provenance trailers -> stale CAS push (rejected by the server) -> CAS push
+  live -> addNote -> CAS push notes -> blame/log. Verified from Node with the git CLI: live == landed commit, both sides
+  merged, no .holdout/, trailers parse with git interpret-trailers --parse, git notes show == note, fsck --strict clean,
+  blame/log == git. wrangler is stopped gracefully and ports 8810/8811 and the emulator port are released.
+- perf (generated repo: 61 files, 202 commits, 300-line file; median of 5 runs, ms, workerd / Node):
+  fetch cold 214/354, readFiles 16/16, fetch fork 44/54, mergeTrees 8/19, commit+push 54/54, blame 157/180,
+  log 1/3, note+push 48/56. Heap: workerd +5.8 MB peak, 5.7 MB retained per engine (baseline 3.3 MB).
+  Full table in README.md and workerd-smoke/results.json.
+
+EXPORTED API (src/index.ts)
+type Files = Record<string, string>
+interface Remote { url: string; token?: string }
+interface Signature { name: string; email: string; timestamp?: number; timezoneOffset?: number }
+interface CommitInfo { oid: string; tree: string; parents: string[]; message: string; author: Signature; committer: Signature; trailers: Record<string, string[]> }
+type MergeResult = { clean: true; tree: string } | { clean: false; conflicts: { path: string; kind: "content" | "add-add" | "modify-delete" | "type" }[] }
+class GitEngine {
+  static create(opts?: { defaultAuthor?: Signature; fetch?: FetchLike; userAgent?: string; timeoutMs?: number }): Promise<GitEngine>
+  fetch(remote: Remote, refs: string[], opts?: { depth?: number; updateRefs?: boolean }): Promise<Record<string, string>>
+  lsRemote(remote: Remote): Promise<Record<string, string>>
+  readFiles(oid: string, opts?: { include?: string[]; exclude?: string[] }): Promise<Files>
+  readFile(oid: string, path: string): Promise<string | null>
+  changedPaths(fromOid: string, toOid: string): Promise<{ path: string; status: "added" | "modified" | "deleted" }[]>
+  writeTree(base: string | null, changes: { set?: Files; delete?: string[] }): Promise<string>
+  commit(opts: { tree: string; parents: string[]; message: string; trailers?: [string, string][]; author?: Signature; committer?: Signature }): Promise<string>
+  mergeTrees(base: string, ours: string, theirs: string, opts?: { exclude?: string[] }): Promise<MergeResult>
+  cherryPick(commit: string, onto: string, opts?: { exclude?: string[] }): Promise<MergeResult>
+  revert(commit: string, onto: string): Promise<MergeResult>
+  push(remote: Remote, updates: { ref: string; oid: string; expectedOld: string }[], opts?: { atomic?: boolean }):
+    Promise<{ ok: boolean; results: { ref: string; ok: boolean; reason?: string; observed?: string }[]; remoteMessages?: string }>
+  addNote(notesRef: string, target: string, content: string, opts?: { author?: Signature }): Promise<string>
+  readNote(notesRef: string, target: string): Promise<string | null>
+  log(oid: string, opts?: { limit?: number; firstParent?: boolean }): Promise<CommitInfo[]>
+  blame(oid: string, path: string): Promise<{ line: number; text: string; commit: string }[]>
+  resolveRef(ref: string): Promise<string | null>
+  setRef(ref: string, oid: string): Promise<void>
+  // additions:
+  readFileBytes(oid, path): Promise<Uint8Array | null>
+  listFiles(oid, opts?): Promise<{ path; mode; oid }[]>
+  editTree(base, edits): Promise<string>
+  writeBlob(content): Promise<string>
+  readCommit(oid): Promise<CommitInfo>
+  deleteRef(ref): Promise<void>
+  listRefs(prefix?): Record<string, string>
+  hasObject(oid): boolean
+  stats()
+  clearCaches()
+}
+function parseTrailers(message: string): Record<string, string[]>
+function formatMessage(subject: string, body: string | undefined, trailers: [string, string][]): string
+also: parseTrailerList, appendTrailers, GitEngineError (code, status), ZERO_OID, EMPTY_TREE
+
+BEHAVIOUR THE INTEGRATOR MUST KNOW (details in README.md)
+- fetch mirrors requested refs into local refs (deleting refs missing on the remote). Use { updateRefs: false } for forks.
+- push sends <expectedOld> <new> <ref>, so the server enforces CAS. HTTP 401/403/404 throw GitEngineError (not ok:false).
+  Stale deletes are rejected client-side, because stock git skips the old check for deletes of unknown objects.
+  After a timeout the outcome is unknown: re-read the ref before retrying.
+- addNote builds on the local notesRef, which mirrors the last fetch/push; replace semantics; flat trees, fanout honoured.
+- Binary files are omitted from Files but preserved by writeTree; a binary file changed on both sides is a content conflict.
+
+KNOWN GAPS
+- no rename detection (merge, blame)
+- no partial tree/markers on conflict
+- diff3 alignment may differ from merge-ort in ambiguous regions
+- single-round negotiation (fork points more than ~4k commits back can over-fetch)
+- responses buffered in memory; pushed packs not deltified
+- depth does not deepen existing shallow history
+- isomorphic-git's pack offsetCache grows with objects read (clearCaches() / recreate the engine)
+- protocol v2 not implemented
+- tested only against the emulator (stock git http-backend), not production Artifacts

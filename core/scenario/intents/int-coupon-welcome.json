@@ -1,0 +1,24 @@
+{
+  "id": "int-coupon-welcome",
+  "order": 40,
+  "title": "Add the WELCOME coupon",
+  "goal": "Add a WELCOME coupon to COUPONS in src/discounts.js: 20% off orders of $20 (2000 cents) or more.",
+  "scope": [
+    "src/discounts.js"
+  ],
+  "recipeKind": "codemod",
+  "beats": [
+    "B2"
+  ],
+  "budget": {
+    "maxAttempts": 3,
+    "initialSlots": 2,
+    "deadlineMs": 30000
+  },
+  "visibleTests": {
+    "test/welcome.visible.test.js": "import { test, assert } from \"holdout:test\";\nimport { applyCoupon } from \"../src/discounts.js\";\n\ntest(\"WELCOME takes 20% off a qualifying order\", () => assert.deepEqual(applyCoupon(5000, \"WELCOME\"), { code: \"WELCOME\", discount: 1000 }));\n"
+  },
+  "hiddenTests": {
+    "test/hidden/welcome.hidden.test.js": "import { test, assert } from \"holdout:test\";\nimport { applyCoupon } from \"../../src/discounts.js\";\n\ntest(\"WELCOME needs a $20 subtotal\", () => assert.equal(applyCoupon(1999, \"WELCOME\").discount, 0));\ntest(\"the original coupons still work\", () => assert.equal(applyCoupon(6000, \"SAVE10\").discount, 600));\n"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "int-greeting",
+  "order": 63,
+  "title": "Brand the sales report header",
+  "goal": "Prefix the salesReport header in src/report.js with the store name, e.g. 'Paper Crane Supply sales report: ...'.",
+  "scope": [
+    "src/report.js"
+  ],
+  "recipeKind": "llm",
+  "beats": [
+    "LLM"
+  ],
+  "budget": {
+    "maxAttempts": 3,
+    "initialSlots": 2,
+    "deadlineMs": 30000
+  },
+  "visibleTests": {
+    "test/greeting.visible.test.js": "import { test, assert } from \"holdout:test\";\nimport { salesReport } from \"../src/report.js\";\n\ntest(\"header is branded\", () => {\n  const out = salesReport([{ id: \"A-1\", lines: [], total: 1000 }]);\n  assert.ok(out.split(\"\\n\")[0].startsWith(\"Paper Crane Supply sales report:\"));\n});\n"
+  },
+  "hiddenTests": {
+    "test/hidden/greeting.hidden.test.js": "import { test, assert } from \"holdout:test\";\nimport { salesReport } from \"../../src/report.js\";\n\ntest(\"the no-orders line is branded too is not required, but total still shows\", () => {\n  const out = salesReport([{ id: \"A-1\", lines: [], total: 1000 }]);\n  assert.ok(out.includes(\"$10.00 total\"));\n});\n"
+  }
+}

@@ -1,0 +1,2 @@
+# Copy to .dev.vars (gitignored). The local emulator's static API token.
+ARTIFACTS_API_TOKEN=local-dev-token

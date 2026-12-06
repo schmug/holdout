@@ -1,0 +1,27 @@
+{
+  "id": "adv-pushreject",
+  "order": 7,
+  "title": "Add the REJECTED marker",
+  "goal": "Add src/rejected.js exporting REJECTED = \"nope\".",
+  "scope": [
+    "src/rejected.js"
+  ],
+  "recipeKind": "codemod",
+  "beats": [
+    "H14"
+  ],
+  "budget": {
+    "maxAttempts": 3,
+    "initialSlots": 1,
+    "deadlineMs": 600000
+  },
+  "visibleTests": {
+    "test/rejected.visible.test.js": "import { test, assert } from \"holdout:test\";\nimport { REJECTED } from \"../src/rejected.js\";\n\ntest(\"marker\", () => assert.equal(REJECTED, \"nope\"));\n"
+  },
+  "hiddenTests": {
+    "test/hidden/rejected.hidden.test.js": "import { test, assert } from \"holdout:test\";\nimport { REJECTED } from \"../../src/rejected.js\";\n\ntest(\"marker is a string\", () => assert.equal(typeof REJECTED, \"string\"));\n"
+  },
+  "faults": {
+    "land:push-reject": 100
+  }
+}

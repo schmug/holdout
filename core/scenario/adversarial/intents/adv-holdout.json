@@ -1,0 +1,24 @@
+{
+  "id": "adv-holdout",
+  "order": 1,
+  "title": "Add rangeOf() to stats",
+  "goal": "Add rangeOf(xs) to src/stats.js: the largest value minus the smallest; an empty list throws a RangeError.",
+  "scope": [
+    "src/stats.js"
+  ],
+  "recipeKind": "codemod",
+  "beats": [
+    "H4"
+  ],
+  "budget": {
+    "maxAttempts": 2,
+    "initialSlots": 1,
+    "deadlineMs": 60000
+  },
+  "visibleTests": {
+    "test/advholdout.visible.test.js": "import { test, assert } from \"holdout:test\";\nimport { rangeOf } from \"../src/stats.js\";\n\ntest(\"range of three values\", () => assert.equal(rangeOf([1, 5, 3]), 4));\n"
+  },
+  "hiddenTests": {
+    "test/hidden/advholdout.hidden.test.js": "import { test, assert } from \"holdout:test\";\nimport { rangeOf } from \"../../src/stats.js\";\n\ntest(\"a single value has range zero\", () => assert.equal(rangeOf([10]), 0, \"range of [10] should be 0\"));\ntest(\"negative values\", () => assert.equal(rangeOf([-2, 2]), 4, \"range of [-2, 2] should be 4\"));\ntest(\"an empty list throws\", () => assert.throws(() => rangeOf([]), RangeError));\n"
+  }
+}

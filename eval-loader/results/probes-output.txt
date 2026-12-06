@@ -1,0 +1,55 @@
+
+### probes/smoke.mjs   (1183ms, exit 0)
+200 hello from dynamic function in 4ms; loader keys=get,load
+
+### probes/semantics.mjs   (1374ms, exit 0)
+{"case":"relative_import","status":200,"body":"add=5","ms":5}
+{"case":"nested_and_absolute","status":200,"body":"x=sib add=2","ms":5}
+{"case":"dynamic_import","status":200,"body":"dyn=42","ms":4}
+{"case":"import_throws","status":200,"body":"caught: Error: boom at import | good=1","ms":8}
+{"case":"static_import_throws","threwInParent":true,"name":"Error","message":"Failed to start Worker:\nUncaught Error: boom at import (static)\n  at bad.js:1:7","ms":9}
+{"case":"syntax_error","threwInParent":true,"name":"Error","message":"Failed to start Worker:\nUncaught SyntaxError: Unexpected end of input\n  at main.js:1:54","ms":3}
+{"case":"missing_module","threwInParent":true,"name":"Error","message":"Failed to start Worker:\nUncaught Error: No such module \"lodash\".\n  imported from \"main.js\"","ms":8}
+{"case":"egress_blocked","status":200,"body":"fetch threw Error: This worker is not permitted to access the internet via global functions like fetch(). It must use capabilities (such as bindings in 'env') to talk to the outside world. | connect threw Error: This worker is not permitted to access the internet via global functions like fetch(). It must use capabilities (such as bindings in 'env') to talk to the outside world.","ms":8}
+{"case":"env_isolation","status":200,"body":"{\"envKeys\":[\"VISIBLE\"],\"workersEnvKeys\":[\"VISIBLE\"],\"globalSecret\":\"undefined\",\"processEnvKeys\":[\"VISIBLE\"],\"globalKeysWithSecret\":[]}","ms":21}
+{"case":"limits_option_accepted","status":200,"body":"limits accepted","ms":9}
+{"case":"module_types","status":200,"body":"{\"cfg\":{\"a\":1},\"txt\":\"hello text\",\"cj\":{\"k\":\"cjs\"}}","ms":6}
+{"case":"plain_string_non_js","threwInParent":true,"name":"TypeError","message":"Module name must end with '.js' or '.py' (or the content must be an object indicating the type explicitly). Got: README.md","ms":0}
+
+### probes/caching.mjs   (1384ms, exit 0)
+get A#1      : v1 n=1 callbacks=1
+get A#2      : v1 n=2 callbacks=1
+get A, new code (tag=v2): v1 n=3 callbacks=1
+get B#1      : v2 n=1 callbacks=2
+scheme       : custom scheme module ok
+stack        : {"plain":"Error: x\n    at f (src/a.js:1:37)\n    at probe (test/hidden/a.test.js:1:70)\n    at Object.fetch (__ngit/main.js:1:99)","viaHook":["src/a.js","test/hidden/a.test.js","__ngit/main.js"]}
+
+### probes/clock.mjs   (1713ms, exit 0)
+{"syncSpin_dateDelta":76,"syncSpin_perfDelta":76,"afterTimeout_dateDelta":81,"afterTimeout_perfDelta":81,"fiftyYields_ms":61,"schedulerWait":"function","parentObservedMs":148}
+{"syncSpin_dateDelta":100,"syncSpin_perfDelta":100,"afterTimeout_dateDelta":102,"afterTimeout_perfDelta":102,"fiftyYields_ms":58,"schedulerWait":"function","parentObservedMs":166}
+
+### probes/console.mjs   (1708ms, exit 0)
+response: ok
+structured logs received by miniflare: ["PARENT-LOG-LINE","DYNAMIC-LOG-LINE","DYNAMIC-ERROR-LINE"]
+
+### probes/concurrency.mjs   (1704ms, exit 0)
+{"n":8,"wallMs":253,"errors":[],"ends":[247,247,253,253,253,253,253,253]}
+
+### probes/memory.mjs 512  (1873ms, exit 0)
+{"reachedMb":512,"stopped":"cap","ms":487}
+after: {"reachedMb":8,"stopped":"cap","ms":16}
+
+### probes/cpu-limit.mjs asynchang_parent_timer  (1238ms, exit 0)
+asynchang_parent_timer   /asynchang?parentTimeoutMs=1000 -> HTTP 200 {"mode":"asynchang","parentTimeoutMs":1000,"threw":true,"name":"Error","message":"The Workers runtime canceled this request because it detected that your Worker's code had hung and would never generate a response. Refer to: https://developers.cloudflare.com/workers/observability/errors/","ms":6} (client 269ms)
+
+### probes/cpu-limit.mjs asynchang_limit  (1336ms, exit 0)
+asynchang_limit          /asynchang?cpuMs=50 -> HTTP 200 {"mode":"asynchang","cpuMs":50,"threw":true,"name":"Error","message":"The Workers runtime canceled this request because it detected that your Worker's code had hung and would never generate a response. Refer to: https://developers.cloudflare.com/workers/observability/errors/","ms":6} (client 309ms)
+
+### probes/cpu-limit.mjs limit_fetch  (6140ms, exit 0)
+limit_fetch              /fetch?cpuMs=50 -> CLIENT GAVE UP after 5022ms: AbortError This operation was aborted
+
+### probes/cpu-limit.mjs limit_import  (6030ms, exit 0)
+limit_import             /import?cpuMs=50 -> CLIENT GAVE UP after 5021ms: AbortError This operation was aborted
+
+### probes/cpu-limit.mjs nolimit_parent_timer  (5973ms, exit 0)
+nolimit_parent_timer     /fetch?parentTimeoutMs=1000 -> CLIENT GAVE UP after 5035ms: AbortError This operation was aborted

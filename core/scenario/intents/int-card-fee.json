@@ -1,0 +1,24 @@
+{
+  "id": "int-card-fee",
+  "order": 80,
+  "title": "Add a card processing fee",
+  "goal": "Add src/payments.js exporting cardFee(cents): the card processor's fee of 2.9% (rounded to whole cents) plus a fixed 30 cents. Negative or non-integer amounts throw a RangeError.",
+  "scope": [
+    "src/payments.js"
+  ],
+  "recipeKind": "codemod",
+  "beats": [
+    "B8"
+  ],
+  "budget": {
+    "maxAttempts": 3,
+    "initialSlots": 2,
+    "deadlineMs": 30000
+  },
+  "visibleTests": {
+    "test/card-fee.visible.test.js": "import { test, assert } from \"holdout:test\";\nimport { cardFee } from \"../src/payments.js\";\n\ntest(\"a $10 charge costs 59 cents\", () => assert.equal(cardFee(1000), 59));\n"
+  },
+  "hiddenTests": {
+    "test/hidden/card-fee.hidden.test.js": "import { test, assert } from \"holdout:test\";\nimport { cardFee } from \"../../src/payments.js\";\n\ntest(\"the fixed part applies to a zero charge\", () => assert.equal(cardFee(0), 30));\ntest(\"the percentage rounds to whole cents\", () => assert.equal(cardFee(1234), 66));\ntest(\"negative amounts are rejected\", () => assert.throws(() => cardFee(-1), RangeError));\n"
+  }
+}

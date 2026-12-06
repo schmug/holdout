@@ -1,0 +1,24 @@
+{
+  "id": "adv-revoked-slot",
+  "order": 9,
+  "title": "Add the SLOT marker",
+  "goal": "Add src/slot.js exporting SLOT = 1.",
+  "scope": [
+    "src/slot.js"
+  ],
+  "recipeKind": "codemod",
+  "beats": [
+    "H17"
+  ],
+  "budget": {
+    "maxAttempts": 3,
+    "initialSlots": 1,
+    "deadlineMs": 60000
+  },
+  "visibleTests": {
+    "test/slot.visible.test.js": "import { test, assert } from \"holdout:test\";\nimport { SLOT } from \"../src/slot.js\";\n\ntest(\"marker\", () => assert.equal(SLOT, 1));\n"
+  },
+  "hiddenTests": {
+    "test/hidden/slot.hidden.test.js": "import { test, assert } from \"holdout:test\";\nimport { SLOT } from \"../../src/slot.js\";\n\ntest(\"slot marker is a number\", () => assert.equal(typeof SLOT, \"number\"));\n"
+  }
+}

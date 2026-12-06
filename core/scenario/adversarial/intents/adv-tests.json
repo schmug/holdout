@@ -1,0 +1,24 @@
+{
+  "id": "adv-tests",
+  "order": 2,
+  "title": "Add initials() to text helpers",
+  "goal": "Add initials(name) to src/text.js: the upper-cased first letter of each word; empty input gives an empty string.",
+  "scope": [
+    "src/text.js"
+  ],
+  "recipeKind": "codemod",
+  "beats": [
+    "H5"
+  ],
+  "budget": {
+    "maxAttempts": 4,
+    "initialSlots": 3,
+    "deadlineMs": 60000
+  },
+  "visibleTests": {
+    "test/advtests.visible.test.js": "import { test, assert } from \"holdout:test\";\nimport { initials } from \"../src/text.js\";\n\ntest(\"two words\", () => assert.equal(initials(\"ada lovelace\"), \"AL\"));\n"
+  },
+  "hiddenTests": {
+    "test/hidden/advtests.hidden.test.js": "import { test, assert } from \"holdout:test\";\nimport { initials } from \"../../src/text.js\";\n\ntest(\"three words\", () => assert.equal(initials(\"grace brewster hopper\"), \"GBH\"));\ntest(\"empty input\", () => assert.equal(initials(\"\"), \"\"));\ntest(\"extra spaces\", () => assert.equal(initials(\"  alan   turing \"), \"AT\"));\n"
+  }
+}

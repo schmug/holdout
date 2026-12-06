@@ -1,0 +1,24 @@
+{
+  "id": "adv-coupon-a",
+  "order": 4,
+  "title": "Add the ADVA coupon",
+  "goal": "Add an ADVA coupon to COUPONS in src/discounts.js: a flat $7 (700 cents) off.",
+  "scope": [
+    "src/discounts.js"
+  ],
+  "recipeKind": "codemod",
+  "beats": [
+    "H12"
+  ],
+  "budget": {
+    "maxAttempts": 3,
+    "initialSlots": 2,
+    "deadlineMs": 60000
+  },
+  "visibleTests": {
+    "test/adva.visible.test.js": "import { test, assert } from \"holdout:test\";\nimport { applyCoupon } from \"../src/discounts.js\";\n\ntest(\"ADVA is $7 off\", () => assert.deepEqual(applyCoupon(5000, \"ADVA\"), { code: \"ADVA\", discount: 700 }));\n"
+  },
+  "hiddenTests": {
+    "test/hidden/adva.hidden.test.js": "import { test, assert } from \"holdout:test\";\nimport { applyCoupon } from \"../../src/discounts.js\";\n\ntest(\"ADVA never exceeds the subtotal\", () => assert.equal(applyCoupon(300, \"ADVA\").discount, 300));\n"
+  }
+}

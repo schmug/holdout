@@ -1,0 +1,63 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // holdout Worker, PRODUCTION shape. Used today only for the build check:
+  //   npm run build:prod   (= wrangler deploy --dry-run --outdir dist -c wrangler.production.jsonc)
+  // which bundles and validates without contacting Cloudflare. Deploying needs the steps in
+  // DEPLOY.md first (queue, event subscription, Access in front of the routes, ACCOUNT_ID).
+  "name": "holdout-worker",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-09-30",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "observability": { "enabled": true },
+
+  // Dynamic Workers (Worker Loader): evaluation, holdouts, batch checks, bisection, re-derive.
+  "worker_loaders": [{ "binding": "LOADER" }],
+
+  "durable_objects": {
+    "bindings": [
+      { "name": "INTENT", "class_name": "IntentDO" },
+      { "name": "TRUNK", "class_name": "TrunkDO" },
+      { "name": "LEDGER", "class_name": "LedgerDO" },
+      { "name": "RADAR", "class_name": "RadarDO" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["IntentDO", "TrunkDO", "LedgerDO", "RadarDO"] }
+  ],
+
+  "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": true }],
+
+  // Real Artifacts, in a namespace of its own (created on first use).
+  "artifacts": [{ "binding": "ARTIFACTS", "namespace": "holdout" }],
+
+  // Artifacts events: event subscription(s) -> this queue -> queue() (src/events.ts). Repo-level
+  // `pushed` events need source.namespace + source.repo_name, i.e. one subscription per repo
+  // (DEPLOY.md); receipts and the poll cover the attempt forks.
+  "queues": {
+    "consumers": [
+      {
+        "queue": "holdout-artifacts-events",
+        "max_batch_size": 10,
+        "max_batch_timeout": 2,
+        "max_retries": 5,
+        "dead_letter_queue": "holdout-artifacts-events-dlq"
+      }
+    ]
+  },
+
+  // Decision model for the review gate: judge "auto" (the default) and "clef"/"clef-flash" call
+  // @cf/cloudflare/clef[-flash] through this binding (src/judge/clef.ts, docs/review-by-exception.md).
+  "ai": { "binding": "AI" },
+
+  "vars": {
+    "NAMESPACE": "holdout",
+    // Your account id (not a secret): the git origin is https://<ACCOUNT_ID>.artifacts.cloudflare.net.
+    "ACCOUNT_ID": "",
+    // A dedicated namespace: the Worker may touch every repo in it.
+    "REPO_PREFIX": "*",
+    "PUSH_POLL_MS": "30000",
+    "MAX_OPS": "0",
+    "EMULATOR_URL": ""
+  }
+}

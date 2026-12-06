@@ -1,0 +1,25 @@
+{
+  "id": "int-widen-col",
+  "order": 50,
+  "title": "Widen the order-id column to 10",
+  "goal": "Widen the order-id column in src/report.js orderLine from 8 to 10 characters, and update the pinned report expectations to match.",
+  "scope": [
+    "src/report.js",
+    "test/integration.test.js"
+  ],
+  "recipeKind": "codemod",
+  "beats": [
+    "B4"
+  ],
+  "budget": {
+    "maxAttempts": 3,
+    "initialSlots": 1,
+    "deadlineMs": 30000
+  },
+  "visibleTests": {
+    "test/widen.visible.test.js": "import { test, assert } from \"holdout:test\";\nimport { orderLine } from \"../src/report.js\";\n\ntest(\"the id column is 10 wide\", () => assert.equal(orderLine({ id: \"A-1\", total: 3860 }), \"A-1        $38.60\"));\n"
+  },
+  "hiddenTests": {
+    "test/hidden/widen.hidden.test.js": "import { test, assert } from \"holdout:test\";\nimport { orderLine } from \"../../src/report.js\";\n\ntest(\"a longer id still lines up\", () => assert.equal(orderLine({ id: \"ORDER-77\", total: 100 }), \"ORDER-77   $1.00\"));\n"
+  }
+}

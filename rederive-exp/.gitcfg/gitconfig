@@ -1,0 +1,13 @@
+[user]
+	name = holdout-rederive-exp
+	email = rederive-exp@example.invalid
+[commit]
+	gpgsign = false
+[tag]
+	gpgsign = false
+[gc]
+	auto = 0
+[init]
+	defaultBranch = main
+[core]
+	autocrlf = false

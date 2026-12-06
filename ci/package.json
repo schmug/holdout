@@ -1,0 +1,21 @@
+{
+  "name": "@holdout/gate-ci",
+  "private": true,
+  "version": "0.0.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "CI Worker for Holdout's own merge gate (cloudflare/ci). Runs the required checks on land/* pushes to the intake repo and reports each verdict to the gate over a service binding. Deployed by the owner in the gate account only (core/worker/docs/merge-gate-runbook.md).",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build": "wrangler deploy --dry-run --containers-rollout=none --outdir dist"
+  },
+  "dependencies": {
+    "@cloudflare/ci": "0.2.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261003.1",
+    "@types/node": "24.12.0",
+    "typescript": "6.0.3",
+    "wrangler": "4.147.0"
+  }
+}

@@ -1,0 +1,357 @@
+{
+  "date": "2026-10-03T07:37:39.007Z",
+  "nodeVersion": "v22.22.0",
+  "wrangler": "4.147.0",
+  "compatibility_date": "2026-09-30",
+  "fixture": {
+    "files": 61,
+    "commits": 202,
+    "bigFile": "src/core/engine.js",
+    "bigLines": 300
+  },
+  "wranglerStartMs": 1606,
+  "smoke": {
+    "requestMs": 206,
+    "steps": [
+      {
+        "name": "fetch trunk",
+        "ms": 32
+      },
+      {
+        "name": "readFiles",
+        "ms": 6
+      },
+      {
+        "name": "fetch fork",
+        "ms": 21
+      },
+      {
+        "name": "mergeTrees",
+        "ms": 7
+      },
+      {
+        "name": "commit",
+        "ms": 0
+      },
+      {
+        "name": "push (stale expectedOld)",
+        "ms": 51
+      },
+      {
+        "name": "push live (CAS)",
+        "ms": 35
+      },
+      {
+        "name": "addNote",
+        "ms": 2
+      },
+      {
+        "name": "push notes (CAS)",
+        "ms": 36
+      },
+      {
+        "name": "blame",
+        "ms": 2
+      },
+      {
+        "name": "log firstParent",
+        "ms": 1
+      }
+    ],
+    "stats": {
+      "objects": 30,
+      "packs": 2,
+      "packBytes": 2200,
+      "fsBytes": 6422,
+      "fsFiles": 14,
+      "refs": 3,
+      "shallow": 0
+    },
+    "stale": {
+      "ok": false,
+      "results": [
+        {
+          "ref": "refs/heads/live",
+          "ok": false,
+          "reason": "failed to update ref",
+          "observed": "b92ba2eb2612e2cbc3021fca62fda461bb46ba2d"
+        }
+      ],
+      "remoteMessages": "error: cannot lock ref 'refs/heads/live': is at b92ba2eb2612e2cbc3021fca62fda461bb46ba2d but expected f1ff69b3703c838e91ee1a16ca8ad748be40a9d7"
+    },
+    "commit": "485c4ff02ab76bc10af8ba2ce9fe9e1bf8c66d05"
+  },
+  "workerd": {
+    "median": {
+      "fetchCold": 214,
+      "readFiles": 16,
+      "fetchFork": 44,
+      "mergeTrees": 8,
+      "commitPush": 54,
+      "blame": 157,
+      "log": 1,
+      "notePush": 48,
+      "total": 542
+    },
+    "counts": {
+      "files": 61,
+      "bytes": 87617,
+      "blameLines": 300,
+      "blameCommits": 54,
+      "commits": 202
+    },
+    "stats": {
+      "objects": 1497,
+      "packs": 2,
+      "packBytes": 336419,
+      "fsBytes": 382635,
+      "fsFiles": 15,
+      "refs": 3,
+      "shallow": 0
+    },
+    "memory": {
+      "isolateHeapBaselineMB": 3.3,
+      "peakHeapDeltaMB": 5.8,
+      "retainedHeapMB": 5.7
+    },
+    "runs": [
+      {
+        "fetchCold": 238,
+        "readFiles": 17,
+        "fetchFork": 55,
+        "mergeTrees": 10,
+        "commitPush": 51,
+        "blame": 166,
+        "log": 1,
+        "notePush": 79,
+        "total": 617
+      },
+      {
+        "fetchCold": 250,
+        "readFiles": 16,
+        "fetchFork": 44,
+        "mergeTrees": 6,
+        "commitPush": 54,
+        "blame": 143,
+        "log": 1,
+        "notePush": 44,
+        "total": 558
+      },
+      {
+        "fetchCold": 194,
+        "readFiles": 16,
+        "fetchFork": 39,
+        "mergeTrees": 8,
+        "commitPush": 54,
+        "blame": 157,
+        "log": 1,
+        "notePush": 42,
+        "total": 511
+      },
+      {
+        "fetchCold": 199,
+        "readFiles": 17,
+        "fetchFork": 51,
+        "mergeTrees": 8,
+        "commitPush": 55,
+        "blame": 163,
+        "log": 1,
+        "notePush": 48,
+        "total": 542
+      },
+      {
+        "fetchCold": 214,
+        "readFiles": 16,
+        "fetchFork": 39,
+        "mergeTrees": 6,
+        "commitPush": 58,
+        "blame": 133,
+        "log": 1,
+        "notePush": 48,
+        "total": 515
+      }
+    ]
+  },
+  "node": {
+    "median": {
+      "fetchCold": 353.9,
+      "readFiles": 16.4,
+      "fetchFork": 53.8,
+      "mergeTrees": 19.3,
+      "commitPush": 53.6,
+      "blame": 179.5,
+      "log": 2.6,
+      "notePush": 55.7,
+      "total": 745.7
+    },
+    "counts": {
+      "files": 61,
+      "bytes": 87617,
+      "blameLines": 300,
+      "blameCommits": 54,
+      "commits": 202
+    },
+    "stats": {
+      "objects": 1497,
+      "packs": 2,
+      "packBytes": 338995,
+      "fsBytes": 385213,
+      "fsFiles": 15,
+      "refs": 3,
+      "shallow": 0
+    },
+    "memory": {
+      "heapUsedDeltaMB": 11.8,
+      "retainedHeapMB": 1.2,
+      "rssMB": 194.1,
+      "arrayBuffersMB": 0.8
+    },
+    "runs": [
+      {
+        "fetchCold": 364.1,
+        "readFiles": 21.1,
+        "fetchFork": 53.8,
+        "mergeTrees": 26,
+        "commitPush": 53.6,
+        "blame": 179.5,
+        "log": 2.6,
+        "notePush": 47.5,
+        "total": 748.2
+      },
+      {
+        "fetchCold": 350.1,
+        "readFiles": 14.9,
+        "fetchFork": 47.7,
+        "mergeTrees": 19.3,
+        "commitPush": 49.3,
+        "blame": 197.6,
+        "log": 11.1,
+        "notePush": 55.7,
+        "total": 745.7
+      },
+      {
+        "fetchCold": 356.7,
+        "readFiles": 28.2,
+        "fetchFork": 61.5,
+        "mergeTrees": 9.7,
+        "commitPush": 59.4,
+        "blame": 182.7,
+        "log": 1.1,
+        "notePush": 46.7,
+        "total": 746
+      },
+      {
+        "fetchCold": 351.9,
+        "readFiles": 16.4,
+        "fetchFork": 37.2,
+        "mergeTrees": 25,
+        "commitPush": 61,
+        "blame": 152.3,
+        "log": 1.6,
+        "notePush": 63.5,
+        "total": 708.9
+      },
+      {
+        "fetchCold": 353.9,
+        "readFiles": 11,
+        "fetchFork": 61.6,
+        "mergeTrees": 11.9,
+        "commitPush": 52.6,
+        "blame": 169,
+        "log": 6.4,
+        "notePush": 66.1,
+        "total": 732.5
+      }
+    ]
+  },
+  "wranglerStop": {
+    "graceful": true
+  },
+  "checks": [
+    {
+      "name": "POST /smoke ok",
+      "ok": true
+    },
+    {
+      "name": "stale expectedOld rejected by the server",
+      "ok": true,
+      "detail": "reason=\"failed to update ref\"; remote: error: cannot lock ref 'refs/heads/live': is at b92ba2eb2612e2cbc3021fca62fda461bb46ba2d but expected f1ff69b3703c838e91ee1a16ca8ad748be40a9d7"
+    },
+    {
+      "name": "CAS push of live succeeded",
+      "ok": true
+    },
+    {
+      "name": "notes push succeeded",
+      "ok": true
+    },
+    {
+      "name": "remote live == landed commit",
+      "ok": true,
+      "detail": "485c4ff02ab76bc10af8ba2ce9fe9e1bf8c66d05 vs 485c4ff02ab76bc10af8ba2ce9fe9e1bf8c66d05"
+    },
+    {
+      "name": "landed commit's parent == previous live",
+      "ok": true
+    },
+    {
+      "name": "merge kept both sides (sum rename + trunk comment)",
+      "ok": true
+    },
+    {
+      "name": "trunk-only change kept",
+      "ok": true
+    },
+    {
+      "name": ".ngit/ not landed",
+      "ok": true,
+      "detail": "README.md, src/math.js, src/pricing.js, test/math.test.js"
+    },
+    {
+      "name": "trailers parse with git interpret-trailers --parse",
+      "ok": true,
+      "detail": "Intent-Id: int_7f3a | Attempt-Id: att_19c2 | Agent-Id: agent:alice | Model: model:trusted-1 | Key-Id: key:alice-2026 | Recipe: sha256:aab0367d7e7bf4089582b3cba626d6331d2a1e468d794421f019d2027c24d617 | Evidence: sha256:48848df54210abe0521e2e9c57ebbce90741f67339e7b48d23b0ef390214d272 | Base: f1ff69b3703c838e91ee1a16ca8ad748be40a9d7 | Landed-By: trunk/app"
+    },
+    {
+      "name": "evidence note readable with git notes --ref=evidence show",
+      "ok": true
+    },
+    {
+      "name": "git fsck --strict clean",
+      "ok": true
+    },
+    {
+      "name": "blame in workerd == git blame --first-parent",
+      "ok": true
+    },
+    {
+      "name": "log firstParent in workerd == git log --first-parent",
+      "ok": true
+    },
+    {
+      "name": "verified untouched",
+      "ok": true
+    },
+    {
+      "name": "perf in workerd: 5 workloads completed",
+      "ok": true
+    },
+    {
+      "name": "wrangler stopped, process group gone",
+      "ok": true,
+      "detail": "graceful"
+    },
+    {
+      "name": "port 8810 released",
+      "ok": true
+    },
+    {
+      "name": "port 8811 released",
+      "ok": true
+    },
+    {
+      "name": "emulator port 8790 released",
+      "ok": true
+    }
+  ]
+}

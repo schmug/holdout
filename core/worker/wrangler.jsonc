@@ -1,0 +1,47 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // holdout control plane (offline spike). Run with `npm run dev` (wrangler dev --local only:
+  // this sandbox cannot reach Cloudflare). Production mapping is in README.md.
+  "name": "holdout-worker",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-09-30",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Dynamic Workers: attempts, holdouts, batch checks, bisection probes and recipe re-derives
+  // all run in isolates created through the Worker Loader binding (no network, no bindings).
+  "worker_loaders": [{ "binding": "LOADER" }],
+
+  "durable_objects": {
+    "bindings": [
+      { "name": "INTENT", "class_name": "IntentDO" },
+      { "name": "TRUNK", "class_name": "TrunkDO" },
+      { "name": "LEDGER", "class_name": "LedgerDO" },
+      { "name": "RADAR", "class_name": "RadarDO" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["IntentDO", "TrunkDO", "LedgerDO", "RadarDO"] }
+  ],
+
+  // The dashboard is one HTML file, imported as text.
+  "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": true }],
+
+  // Artifacts events through a Queue. Production: an event subscription delivers to this queue and
+  // queue() routes it (wrangler.production.jsonc, DEPLOY.md). Locally the same consumer is fed
+  // through POST /events?via=queue (the EVENTS_QUEUE producer exists for tests only).
+  "queues": {
+    "producers": [{ "binding": "EVENTS_QUEUE", "queue": "holdout-artifacts-events" }],
+    "consumers": [{ "queue": "holdout-artifacts-events", "max_batch_size": 10, "max_batch_timeout": 1, "max_retries": 3 }]
+  },
+
+  // Local Artifacts emulator (../../emulator). With real Artifacts (wrangler.real.jsonc,
+  // wrangler.production.jsonc) env.ARTIFACTS is bound and these are unused. The API token lives in
+  // .dev.vars. Real-run knobs (REPO_PREFIX, MAX_OPS, PUSH_POLL_MS, AUDIT_TOKENS) come from --var.
+  "vars": {
+    "EMULATOR_URL": "http://127.0.0.1:8820",
+    "ACCOUNT_ID": "0123456789abcdef0123456789abcdef",
+    "NAMESPACE": "holdout"
+  },
+
+  "dev": { "ip": "127.0.0.1", "port": 8788, "inspector_port": 8829 }
+}

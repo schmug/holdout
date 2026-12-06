@@ -1,0 +1,45 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Merge gate for Holdout's own repo, GATE ACCOUNT shape (docs/merge-gate.md, docs/merge-gate-runbook.md).
+  // Build check only: wrangler deploy --dry-run --outdir dist-gate -c wrangler.gate.jsonc
+  // Deploying is an owner step in the gate account (runbook); agents never deploy this.
+  "name": "holdout-gate",
+  "main": "src/gate-worker.ts",
+  "compatibility_date": "2026-09-30",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "observability": { "enabled": true },
+
+  "durable_objects": { "bindings": [{ "name": "GATE", "class_name": "GateDO" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["GateDO"] }],
+
+  // Both gated repos live in this namespace of the gate account.
+  "artifacts": [{ "binding": "ARTIFACTS", "namespace": "default" }],
+
+  // Event subscriptions (one per repo: canonical + intake) -> this queue -> queue().
+  "queues": {
+    "consumers": [
+      { "queue": "holdout-gate-events", "max_batch_size": 10, "max_batch_timeout": 2, "max_retries": 5, "dead_letter_queue": "holdout-gate-events-dlq" }
+    ]
+  },
+
+  "vars": {
+    "NAMESPACE": "default",
+    // Gate account id (not a secret): git origin https://<ACCOUNT_ID>.artifacts.cloudflare.net.
+    "ACCOUNT_ID": "",
+    // Covers exactly "holdout" and "holdout-work"; the gate refuses any other repo.
+    "REPO_PREFIX": "holdout",
+    "GATE_CANONICAL_REPO": "holdout",
+    "GATE_INTAKE_REPO": "holdout-work",
+    // Changing these is a deploy, i.e. an owner decision (an agent that can edit its own gate has no gate).
+    "GATE_REQUIRED_CHECKS": "worker-unit,worker-typecheck,git,recipes,emulator",
+    "GATE_PIPELINE": "holdout-ci@1",
+    "GATE_RECONCILE_MS": "3600000",
+    // Owner unfreeze: set to the current canonical main SHA after reviewing it, deploy, then clear.
+    "GATE_UNFREEZE_MAIN": "",
+    // Monthly cap on this gate's Artifacts operations (0 = count only).
+    "MAX_OPS": "3000",
+    // Unused here (no emulator in the gate account); kept so the shared Env type is satisfied.
+    "EMULATOR_URL": ""
+  }
+}

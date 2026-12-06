@@ -1,0 +1,32 @@
+{
+  "name": "@holdout/recipes",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "Recipes: the holdout:edit helper, recipe runners (Node + Dynamic Worker) and performAttempt() for scripted agents",
+  "exports": {
+    "./edit-lib": "./src/edit-lib.mjs",
+    "./run-node": "./src/run-node.mjs",
+    "./runner": "./src/runner.ts",
+    "./perform-attempt": "./src/perform-attempt.mjs"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs --check && node --test --test-concurrency=1 test/*.test.mjs",
+    "test:workerd": "node scripts/build.mjs --check && python3 scripts/reap.py node scripts/test-workerd.mjs",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "acorn": "8.18.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261003.1",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2",
+    "wrangler": "4.147.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

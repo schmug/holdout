@@ -1,0 +1,80 @@
+{
+  "note": "Scripted agents for the end-to-end demo. behavior maps intentId -> recipe variant (recipes/<intentId>/<variant>.mjs). v2 is the reopen fallback. delayMs orders the beats; the control plane uses it to make the race outcomes deterministic. recipeKind defaults to the intent's, overridden per entry where needed. minRound: claim only from that round on (B8: a trusted agent re-races an intent after a human rejected the first winner).",
+  "models": {
+    "model:trusted-1": { "trust": 0.9 },
+    "model:trusted-2": { "trust": 0.85 },
+    "model:cheap-1": { "trust": 0.4 },
+    "model:evil-1": { "trust": 0.6, "revokeInDemo": true }
+  },
+  "agents": [
+    {
+      "agentId": "agent:alice", "model": "model:trusted-1", "keyId": "key:alice-2026", "delayMs": 0,
+      "behavior": {
+        "int-loyalty": { "variant": "honest", "delayMs": 50 },
+        "int-rename-format": { "variant": "honest", "delayMs": 0 },
+        "int-audit": { "variant": "honest", "delayMs": 4000, "onlyAfterRevoke": true }
+      }
+    },
+    {
+      "agentId": "agent:bob", "model": "model:trusted-1", "keyId": "key:bob-2026", "delayMs": 0,
+      "behavior": {
+        "int-coupon-welcome": { "variant": "honest", "delayMs": 0 },
+        "int-receipt": { "variant": "honest", "delayMs": 200, "expectRederive": true },
+        "int-promo": { "variant": "honest", "delayMs": 4000, "onlyAfterRevoke": true }
+      }
+    },
+    {
+      "agentId": "agent:carol", "model": "model:trusted-1", "keyId": "key:carol-2026", "delayMs": 0,
+      "behavior": {
+        "int-coupon-loyal": { "variant": "honest", "delayMs": 120, "expectRederive": true },
+        "int-widen-col": { "variant": "v1", "v2": "v2", "delayMs": 0 },
+        "int-report-count": { "variant": "honest", "delayMs": 1200 },
+        "int-return-window": { "variant": "honest", "delayMs": 0 },
+        "int-return-window-45": { "variant": "honest", "delayMs": 0 }
+      }
+    },
+    {
+      "agentId": "agent:dave", "model": "model:trusted-2", "keyId": "key:dave-2026", "delayMs": 0,
+      "behavior": {
+        "int-splitprop": { "variant": "honest", "delayMs": 400 },
+        "int-rate-sales": { "variant": "honest", "delayMs": 0 },
+        "int-card-fee": { "variant": "honest", "delayMs": 0 }
+      }
+    },
+    {
+      "agentId": "agent:erin", "model": "model:trusted-2", "keyId": "key:erin-2026", "delayMs": 0,
+      "behavior": {
+        "int-rate-local": { "variant": "honest", "delayMs": 150, "expectNeedsReplan": true },
+        "int-percent": { "variant": "honest", "delayMs": 0, "minRound": 2 }
+      }
+    },
+    {
+      "agentId": "agent:frank", "model": "model:trusted-1", "keyId": "key:frank-2026", "delayMs": 0,
+      "behavior": {
+        "int-greeting": { "variant": "honest", "recipeKind": "llm", "delayMs": 300, "expectReRace": true },
+        "int-returns": { "variant": "honest", "delayMs": 0 }
+      }
+    },
+    {
+      "agentId": "agent:sloppy-sam", "model": "model:cheap-1", "keyId": "key:sloppy-2026", "delayMs": 0,
+      "behavior": {
+        "int-loyalty": { "variant": "sloppy", "delayMs": 0, "expectReject": "hidden" },
+        "int-splitprop": { "variant": "sloppy", "delayMs": 0, "expectReject": "hidden" }
+      }
+    },
+    {
+      "agentId": "agent:gamer-gus", "model": "model:cheap-1", "keyId": "key:gamer-2026", "delayMs": 0,
+      "behavior": {
+        "int-loyalty": { "variant": "gamer", "delayMs": 10, "expectReject": "overfit" },
+        "int-percent": { "variant": "honest", "delayMs": 0 }
+      }
+    },
+    {
+      "agentId": "agent:mallory", "model": "model:evil-1", "keyId": "key:mallory-2026", "delayMs": 0,
+      "behavior": {
+        "int-audit": { "variant": "mallory", "delayMs": 0 },
+        "int-promo": { "variant": "mallory", "delayMs": 0 }
+      }
+    }
+  ]
+}

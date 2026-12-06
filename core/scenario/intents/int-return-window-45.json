@@ -1,0 +1,27 @@
+{
+  "id": "int-return-window-45",
+  "order": 92,
+  "title": "Extend the return window to 45 days, superseding the 30-day returns check",
+  "goal": "Set RETURN_WINDOW_DAYS in src/config.js to 45. This deliberately changes behaviour pinned by int-returns (day 31 becomes returnable), so it declares supersedes: [int-returns].",
+  "scope": [
+    "src/config.js"
+  ],
+  "supersedes": [
+    "int-returns"
+  ],
+  "recipeKind": "codemod",
+  "beats": [
+    "B9"
+  ],
+  "budget": {
+    "maxAttempts": 2,
+    "initialSlots": 2,
+    "deadlineMs": 30000
+  },
+  "visibleTests": {
+    "test/return-window.visible.test.js": "import { test, assert } from \"holdout:test\";\nimport { RETURN_WINDOW_DAYS } from \"../src/config.js\";\n\ntest(\"the return window is 45 days\", () => assert.equal(RETURN_WINDOW_DAYS, 45));\n"
+  },
+  "hiddenTests": {
+    "test/hidden/return-window.hidden.test.js": "import { test, assert } from \"holdout:test\";\nimport * as config from \"../../src/config.js\";\n\ntest(\"the other store limits are untouched\", () => {\n  assert.equal(config.MAX_QTY_PER_LINE, 10);\n  assert.equal(config.FREE_SHIPPING_THRESHOLD, 5000);\n});\n"
+  }
+}

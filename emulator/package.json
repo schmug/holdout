@@ -1,0 +1,25 @@
+{
+  "name": "artifacts-emulator",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "description": "Local, offline emulator of Cloudflare Artifacts (git smart HTTP, control-plane REST, push events) for Holdout development",
+  "type": "module",
+  "main": "client.mjs",
+  "exports": {
+    ".": "./client.mjs",
+    "./client": "./client.mjs",
+    "./server": "./server.mjs",
+    "./harness": "./harness.mjs"
+  },
+  "bin": {
+    "artifacts-emulator": "./server.mjs"
+  },
+  "scripts": {
+    "start": "node server.mjs --port 8790 --data ./.data",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

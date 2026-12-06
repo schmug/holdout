@@ -1,0 +1,32 @@
+{
+  "mode": "real",
+  "prefix": "ngit-run-261003t1648-67af",
+  "repo": "ngit-run-261003t1648-67af-conf",
+  "fork": "ngit-run-261003t1648-67af-conf-fork",
+  "ok": false,
+  "passed": 0,
+  "failed": 2,
+  "warnings": 0,
+  "durationMs": 6388,
+  "steps": [
+    {
+      "id": "create",
+      "ok": false,
+      "ms": 2142,
+      "detail": "token is not art_v1_<40 hex>?expires=<unix seconds>; shape: 68 chars: art_v2_x_<40 hex>?<7 alnum>=<10 digits>",
+      "expect": "create(name, {description, setDefaultBranch}) -> {id, name, description, defaultBranch, remote, token}; token art_v1_<40 hex>?expires=<unix>; remote https://<account>.artifacts.cloudflare.net/git/<ns>/<name>.git",
+      "emulator": "description defaults to \"\" (real: null); remote is http on loopback; the raw client adds nothing else"
+    },
+    {
+      "id": "delete",
+      "ok": false,
+      "ms": 4245,
+      "detail": "ArtifactsError: Repository not found: ngit-run-261003t1648-67af-conf.",
+      "expect": "delete(name) -> true if deleted, false if not found; get() then throws NOT_FOUND (deletion may be asynchronous)",
+      "emulator": "synchronous"
+    }
+  ],
+  "measurements": {
+    "deleteTwiceReturns": false
+  }
+}

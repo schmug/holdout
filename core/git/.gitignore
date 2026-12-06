@@ -1,0 +1,4 @@
+node_modules/
+workerd-smoke/.logs/
+workerd-smoke/.wrangler/
+.wrangler/

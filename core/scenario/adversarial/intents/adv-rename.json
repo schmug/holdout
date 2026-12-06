@@ -1,0 +1,24 @@
+{
+  "id": "adv-rename",
+  "order": 3,
+  "title": "Rename findProduct to lookupProduct",
+  "goal": "Rename the exported findProduct in src/catalog.js to lookupProduct across the library and its tests, keeping behaviour identical.",
+  "scope": [
+    "src/catalog.js"
+  ],
+  "recipeKind": "codemod",
+  "beats": [
+    "H11"
+  ],
+  "budget": {
+    "maxAttempts": 2,
+    "initialSlots": 1,
+    "deadlineMs": 60000
+  },
+  "visibleTests": {
+    "test/advrename.visible.test.js": "import { test, assert } from \"holdout:test\";\nimport { lookupProduct } from \"../src/catalog.js\";\n\ntest(\"lookupProduct finds the mug\", () => assert.equal(lookupProduct(\"MUG\").price, 1500));\n"
+  },
+  "hiddenTests": {
+    "test/hidden/advrename.hidden.test.js": "import { test, assert } from \"holdout:test\";\nimport * as catalog from \"../../src/catalog.js\";\n\ntest(\"the old name is gone\", () => assert.equal(catalog.findProduct, undefined));\ntest(\"lookupProduct finds the cap\", () => assert.equal(catalog.lookupProduct(\"CAP\").price, 2200));\n"
+  }
+}

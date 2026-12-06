@@ -1,0 +1,24 @@
+{
+  "id": "int-percent",
+  "order": 81,
+  "title": "Format a share as a percentage",
+  "goal": "Add percentOf(part, whole, digits = 1) to src/stats.js returning the share as a percentage string with the given number of decimals, e.g. percentOf(1, 8) === \"12.5%\". A whole of 0 throws a RangeError.",
+  "scope": [
+    "src/stats.js"
+  ],
+  "recipeKind": "codemod",
+  "beats": [
+    "B8"
+  ],
+  "budget": {
+    "maxAttempts": 3,
+    "initialSlots": 2,
+    "deadlineMs": 30000
+  },
+  "visibleTests": {
+    "test/percent.visible.test.js": "import { test, assert } from \"holdout:test\";\nimport { percentOf } from \"../src/stats.js\";\n\ntest(\"one in eight is 12.5%\", () => assert.equal(percentOf(1, 8), \"12.5%\"));\n"
+  },
+  "hiddenTests": {
+    "test/hidden/percent.hidden.test.js": "import { test, assert } from \"holdout:test\";\nimport { percentOf } from \"../../src/stats.js\";\n\ntest(\"two decimals on request\", () => assert.equal(percentOf(1, 3, 2), \"33.33%\"));\ntest(\"a zero whole is rejected\", () => assert.throws(() => percentOf(1, 0), RangeError));\n"
+  }
+}

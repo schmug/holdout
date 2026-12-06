@@ -1,0 +1,26 @@
+{
+  "id": "int-rename-format",
+  "order": 30,
+  "title": "Rename formatCurrency to formatMoney",
+  "goal": "Rename the exported formatCurrency to formatMoney across src/money.js and every importer and test, keeping behaviour identical.",
+  "scope": [
+    "src/money.js",
+    "src/report.js",
+    "src/index.js"
+  ],
+  "recipeKind": "codemod",
+  "beats": [
+    "B3"
+  ],
+  "budget": {
+    "maxAttempts": 3,
+    "initialSlots": 2,
+    "deadlineMs": 30000
+  },
+  "visibleTests": {
+    "test/rename.visible.test.js": "import { test, assert } from \"holdout:test\";\nimport { formatMoney } from \"../src/money.js\";\n\ntest(\"formatMoney formats like the old name did\", () => {\n  assert.equal(formatMoney(1234), \"$12.34\");\n  assert.equal(formatMoney(-250), \"-$2.50\");\n});\n"
+  },
+  "hiddenTests": {
+    "test/hidden/rename.hidden.test.js": "import { test, assert } from \"holdout:test\";\nimport * as money from \"../../src/money.js\";\nimport * as lib from \"../../src/index.js\";\n\ntest(\"the old name is gone everywhere\", () => {\n  assert.equal(money.formatCurrency, undefined);\n  assert.equal(lib.formatCurrency, undefined);\n  assert.equal(typeof lib.formatMoney, \"function\");\n});\ntest(\"grouping still works through the barrel\", () => assert.equal(lib.formatMoney(123456789), \"$1,234,567.89\"));\n"
+  }
+}

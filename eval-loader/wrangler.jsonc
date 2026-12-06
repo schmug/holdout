@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "holdout-eval-loader",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-09-30",
+  // Worker Loader binding: env.LOADER.load()/get() create Dynamic Workers at runtime.
+  "worker_loaders": [{ "binding": "LOADER" }],
+  // Fake secret used only to prove attempts cannot read the parent's env (use `wrangler secret put` for real ones).
+  "vars": { "SECRET_TOKEN": "parent-secret-should-never-reach-attempts" },
+  "dev": { "ip": "127.0.0.1", "port": 8800 }
+}

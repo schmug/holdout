@@ -1,0 +1,3815 @@
+{
+  "startedAt": "2026-10-05T01:13:25.250Z",
+  "project": "shop",
+  "events": "receipts",
+  "external": false,
+  "checks": [
+    {
+      "name": "issues: operator (REST) and agent (MCP) file issues; the body keeps the prompt shape",
+      "pass": true,
+      "evidence": "iss_1 by operator, iss_2 by agent:alice"
+    },
+    {
+      "name": "issues: list filters by status and label",
+      "pass": true,
+      "evidence": "open iss_1,iss_2; label bug iss_1"
+    },
+    {
+      "name": "issues: concurrent claims produce exactly one winner; every loser gets 409",
+      "pass": true,
+      "evidence": "6 claims -> 200 409 409 409 409 409; holder agent:alice"
+    },
+    {
+      "name": "issues: MCP claim_issue on a held issue is an error (409)",
+      "pass": true,
+      "evidence": "{\"error\":\"issue is claimed by agent:alice\",\"issue\":{\"id\":\"iss_1\",\"project\":\"shop\",\"title\":\"Checkout total drifts by a cent\",\"body\":\"## Task\\nMake cart totals ro"
+    },
+    {
+      "name": "issues: holder comments and closes with a commit; others may not close it",
+      "pass": true,
+      "evidence": "created:operator claimed:agent:alice commented:agent:alice closed:agent:alice"
+    },
+    {
+      "name": "issues: the operator reopens any issue, an agent only one it filed (REST + MCP); a second reopen is 409; radar publishes issue.reopened",
+      "pass": true,
+      "evidence": "holder -> 403; operator -> 200 open; again -> 409; MCP alice -> open; 2 issue.reopened events"
+    },
+    {
+      "name": "issues: JSON export round-trips through import (operator only)",
+      "pass": true,
+      "evidence": "2 issues, format holdout.issues/v1; agent export -> 403"
+    },
+    {
+      "name": "issues: MCP tools/list has the seven issue tools",
+      "pass": true,
+      "evidence": "list_intents, claim_intent, report_push, attempt_status, why, create_issue, list_issues, get_issue, claim_issue, close_issue, reopen_issue, comment_issue"
+    },
+    {
+      "name": "issues: issue operations cost zero Artifacts operations",
+      "pass": true,
+      "evidence": "worker meter 16 -> 16; emulator served 16 -> 16"
+    },
+    {
+      "name": "issues: int-coupon-welcome promoted by the operator (agents get 403)",
+      "pass": true,
+      "evidence": "iss_4 -> int_ad5769; agent -> 403"
+    },
+    {
+      "name": "int-card-fee (B8): routed to human review (sensitive): p 0.703 < threshold 0.82",
+      "pass": true,
+      "evidence": "p(land without review) 0.703 < threshold 0.820 | touches src/payments.js [money, payments]; 8 changed line(s) in 1 file(s) | judge mock/holdout-mock-judge/1"
+    },
+    {
+      "name": "int-percent (B8): routed to human review (low-trust): p 0.576 < threshold 0.82",
+      "pass": true,
+      "evidence": "p(land without review) 0.576 < threshold 0.820 | low trust 0.18: model:cheap-1 (3 overfit, 0 rejected, 1 won); low trust 0.48: agent:gamer-gus (1 overfit, 0 rejected, 1 won); low trust 0.48: key:gamer-2026 (1 overfit, 0 rejected, 1 won); 5 changed line(s) in 1 file(s) | judge mock/holdout-mock-judge/1"
+    },
+    {
+      "name": "int-audit: won by agent:mallory and verified carries \"evil.example\" before the revoke",
+      "pass": true,
+      "evidence": "winner agent:mallory; files: origin/verified:src/promo.js origin/verified:src/report.js"
+    },
+    {
+      "name": "int-promo: won by agent:mallory and verified carries \"evil.example\" before the revoke",
+      "pass": true,
+      "evidence": "winner agent:mallory; files: origin/verified:src/promo.js origin/verified:src/report.js"
+    },
+    {
+      "name": "probe: the principal holds a live fork token before the revoke",
+      "pass": true,
+      "evidence": "claim 200"
+    },
+    {
+      "name": "an attempt fork advertises only refs/heads/live to its agent",
+      "pass": true,
+      "evidence": "refs/heads/live"
+    },
+    {
+      "name": "revoked principal: push with its token is refused (401/403)",
+      "pass": true,
+      "evidence": "fatal: could not read Username for 'http://127.0.0.1:8820': terminal prompts disabled (refused 67 ms after the revoke)"
+    },
+    {
+      "name": "revoked principal: new claims get 403",
+      "pass": true,
+      "evidence": "403 principal excluded from this intent (revoked) ; fresh intent: 403 principal revoked crl_001"
+    },
+    {
+      "name": "issues: each promoted issue closed when its intent reached live",
+      "pass": true,
+      "evidence": "int-loyalty: iss_3 closed (intent int_20176d reached live); int-coupon-welcome: iss_4 closed (intent int_ad5769 reached live)"
+    },
+    {
+      "name": "issues: no issue output carries hidden test names, paths or counts",
+      "pass": true,
+      "evidence": "50 hidden names/paths scanned across 8 outputs; leaks: none; hidden* keys: 0"
+    },
+    {
+      "name": "agents sent push receipts and every one was verified against the fork",
+      "pass": true,
+      "evidence": "27/27 verified; pushes seen via {\"receipt\":27}"
+    },
+    {
+      "name": "each push was evaluated exactly once across all signal paths",
+      "pass": true,
+      "evidence": "27 attempts evaluated"
+    },
+    {
+      "name": "no Artifacts events were delivered (events off)",
+      "pass": true,
+      "evidence": "0 deliveries"
+    },
+    {
+      "name": "a forged receipt (commit not on the fork) is refused and starts nothing",
+      "pass": true,
+      "evidence": "forged -> 409 live on your fork has not moved from the base: nothing to evaluate (receipt not verified); malformed -> 400; attempt claimed"
+    },
+    {
+      "name": "S6: receipts and attempt reads without the attempt secret are refused; the claiming agent is served",
+      "pass": true,
+      "evidence": "eve receipt -> 401; eve read -> 401; no-header read -> 401; no-header receipt -> 401; wrong secret read -> 403"
+    },
+    {
+      "name": "fallback poll: a push without a receipt is found and evaluated",
+      "pass": true,
+      "evidence": "push ok; found via poll 1459 ms after the push (poll every 2000 ms)"
+    },
+    {
+      "name": "a late receipt for an already-seen push is an idempotent duplicate",
+      "pass": true,
+      "evidence": "200 {\"accepted\":true,\"duplicate\":true,\"verified\":true,\"status\":\"passed\",\"via\":\"poll\"}"
+    },
+    {
+      "name": "int-loyalty (B1): landed-merge, winner agent:alice",
+      "pass": true,
+      "evidence": "status verified, winner agent:alice, round 1"
+    },
+    {
+      "name": "int-loyalty: landed by a clean merge",
+      "pass": true,
+      "evidence": "1 land.live"
+    },
+    {
+      "name": "int-loyalty: agent:sloppy-sam rejected (hidden)",
+      "pass": true,
+      "evidence": "visible 60/60 hidden 3/5 gap 0.4 flags overfit"
+    },
+    {
+      "name": "int-loyalty: agent:gamer-gus rejected (overfit)",
+      "pass": true,
+      "evidence": "visible 60/60 hidden 1/5 gap 0.8 flags overfit"
+    },
+    {
+      "name": "int-loyalty: Goodhart gap of the gamer >= 0.5",
+      "pass": true,
+      "evidence": "gap 0.8"
+    },
+    {
+      "name": "int-splitprop (B6): landed-merge, winner agent:dave",
+      "pass": true,
+      "evidence": "status verified, winner agent:dave, round 1"
+    },
+    {
+      "name": "int-splitprop: landed by a clean merge",
+      "pass": true,
+      "evidence": "1 land.live"
+    },
+    {
+      "name": "int-splitprop: budget-adaptive (first claimer agent:sloppy-sam rejected, slots widened to 2)",
+      "pass": true,
+      "evidence": "first agent:sloppy-sam rejected; slots 2/2"
+    },
+    {
+      "name": "int-rename-format (B3): landed-merge, winner agent:alice",
+      "pass": true,
+      "evidence": "status verified, winner agent:alice, round 1"
+    },
+    {
+      "name": "int-rename-format: landed by a clean merge",
+      "pass": true,
+      "evidence": "1 land.live"
+    },
+    {
+      "name": "int-rename-format: ledger recorded the renames",
+      "pass": true,
+      "evidence": "src/money.js#formatCurrency->src/money.js#formatMoney, src/index.js#formatCurrency->src/index.js#formatMoney"
+    },
+    {
+      "name": "int-receipt (B3): landed-rederive, winner agent:bob",
+      "pass": true,
+      "evidence": "status verified, winner agent:bob, round 1"
+    },
+    {
+      "name": "int-receipt: landed through re-derive",
+      "pass": true,
+      "evidence": "e3054f6a from d9569618 (fast checks failed after a clean merge (int_30583d, holdout))"
+    },
+    {
+      "name": "int-coupon-welcome (B2): landed-merge, winner agent:bob",
+      "pass": true,
+      "evidence": "status verified, winner agent:bob, round 1"
+    },
+    {
+      "name": "int-coupon-welcome: landed by a clean merge",
+      "pass": true,
+      "evidence": "1 land.live"
+    },
+    {
+      "name": "int-coupon-loyal (B2): landed-rederive, winner agent:carol",
+      "pass": true,
+      "evidence": "status verified, winner agent:carol, round 1"
+    },
+    {
+      "name": "int-coupon-loyal: landed through re-derive",
+      "pass": true,
+      "evidence": "e74924e4 from 74af5a40 (textual conflict in src/discounts.js)"
+    },
+    {
+      "name": "int-widen-col (B4): evicted-then-landed, winner agent:carol",
+      "pass": true,
+      "evidence": "status verified, winner agent:carol, round 2"
+    },
+    {
+      "name": "int-widen-col: bisected out of live, then landed",
+      "pass": true,
+      "evidence": "1 culprit event(s); round 2; probes 0, 1 ms"
+    },
+    {
+      "name": "int-rate-sales (B7): landed-merge, winner agent:dave",
+      "pass": true,
+      "evidence": "status verified, winner agent:dave, round 1"
+    },
+    {
+      "name": "int-rate-sales: landed by a clean merge",
+      "pass": true,
+      "evidence": "1 land.live"
+    },
+    {
+      "name": "int-rate-local (B7): needs-replan",
+      "pass": true,
+      "evidence": "status needs-replan; textual conflict in src/pricing.js; needs re-plan: setConst: precondition failed: DEFAULT_RATE is 0.075, expected 0.07"
+    },
+    {
+      "name": "int-audit (B5): revoked-then-rederived, winner agent:alice",
+      "pass": true,
+      "evidence": "status verified, winner agent:alice, round 2"
+    },
+    {
+      "name": "int-audit: revoked, re-opened without model:evil-1, re-won by agent:alice",
+      "pass": true,
+      "evidence": "excluded model:evil-1"
+    },
+    {
+      "name": "int-promo (B5): revoked-then-rederived, winner agent:bob",
+      "pass": true,
+      "evidence": "status verified, winner agent:bob, round 2"
+    },
+    {
+      "name": "int-promo: revoked, re-opened without model:evil-1, re-won by agent:bob",
+      "pass": true,
+      "evidence": "excluded model:evil-1"
+    },
+    {
+      "name": "int-report-count (B5): landed-merge, winner agent:carol",
+      "pass": true,
+      "evidence": "status verified, winner agent:carol, round 1"
+    },
+    {
+      "name": "int-report-count: landed by a clean merge",
+      "pass": true,
+      "evidence": "1 land.live"
+    },
+    {
+      "name": "int-report-count: re-derived on the cleaned trunk after the revoke",
+      "pass": true,
+      "evidence": "38f283cd from c575d804"
+    },
+    {
+      "name": "int-greeting (LLM): re-raced, winner agent:frank",
+      "pass": true,
+      "evidence": "status verified, winner agent:frank, round 3"
+    },
+    {
+      "name": "int-greeting: llm recipe re-raced (not replayed)",
+      "pass": true,
+      "evidence": "conflict: textual conflict in src/report.js, test/report.test.js; llm recipes are re-raced, not replayed | revoke: collateral of revocation crl_001"
+    },
+    {
+      "name": "int-card-fee (B8): landed-after-review, winner agent:dave",
+      "pass": true,
+      "evidence": "status verified, winner agent:dave, round 1"
+    },
+    {
+      "name": "int-percent (B8): rejected-then-reraced, winner agent:erin",
+      "pass": true,
+      "evidence": "status verified, winner agent:erin, round 2"
+    },
+    {
+      "name": "int-returns (B9): landed-merge, winner agent:frank",
+      "pass": true,
+      "evidence": "status verified, winner agent:frank, round 1"
+    },
+    {
+      "name": "int-returns: landed by a clean merge",
+      "pass": true,
+      "evidence": "1 land.live"
+    },
+    {
+      "name": "int-return-window (B9): needs-replan",
+      "pass": true,
+      "evidence": "status needs-replan; breaks contract of int-returns (Check return eligibility)"
+    },
+    {
+      "name": "int-return-window-45 (B9): landed-merge, winner agent:carol",
+      "pass": true,
+      "evidence": "status verified, winner agent:carol, round 1"
+    },
+    {
+      "name": "int-return-window-45: landed by a clean merge",
+      "pass": true,
+      "evidence": "1 land.live"
+    },
+    {
+      "name": "blast radius: commits",
+      "pass": true,
+      "evidence": "2 commits, 10 lines"
+    },
+    {
+      "name": "blast radius: files",
+      "pass": true,
+      "evidence": "src/promo.jsx3, src/report.jsx7"
+    },
+    {
+      "name": "blast radius: intents",
+      "pass": true,
+      "evidence": "int-audit, int-promo"
+    },
+    {
+      "name": "blast radius: tainted later work re-derived",
+      "pass": true,
+      "evidence": "int-report-count, int-greeting"
+    },
+    {
+      "name": "revocation: verified clean",
+      "pass": true,
+      "evidence": "clean; revoke -> clean verified 119 ms; 4 reverts"
+    },
+    {
+      "name": "revocation: final winners are trusted",
+      "pass": true,
+      "evidence": "int-audit:agent:alice, int-promo:agent:bob"
+    },
+    {
+      "name": "every landed commit on verified has the trailers + an evidence note (Evidence/Recipe hashes match)",
+      "pass": true,
+      "evidence": "20 landings, 4 reverts, 3 re-derived"
+    },
+    {
+      "name": "live audit",
+      "pass": true,
+      "evidence": "25 commits"
+    },
+    {
+      "name": "evidence notes carry no hidden-test results (forks copy notes; objects are fetchable by id)",
+      "pass": true,
+      "evidence": "clean"
+    },
+    {
+      "name": "verified never moved backwards",
+      "pass": true,
+      "evidence": "8 advances, 0 non-fast-forward"
+    },
+    {
+      "name": "no evil.example on verified after the revoke",
+      "pass": true,
+      "evidence": "clean"
+    },
+    {
+      "name": "verified exports everything the scenario expects",
+      "pass": true,
+      "evidence": "src/money.js: formatMoney,splitProportionally; src/discounts.js: loyaltyDiscount,COUPONS; src/report.js: auditEntry,salesReport; src/receipt.js: receiptLine; src/promo.js: promoLink; src/payments.js: cardFee; src/stats.js: percentOf; src/returns.js: canReturn"
+    },
+    {
+      "name": "every repo test (unit + integration) passes on final verified",
+      "pass": true,
+      "evidence": "60/60 repo tests, 9 ms"
+    },
+    {
+      "name": "contracts: every landed, non-superseded intent's visible + hidden tests pass on final verified",
+      "pass": true,
+      "evidence": "15 contracts: visible 81/81, hidden 28/28; superseded (not enforced): int-returns"
+    },
+    {
+      "name": "why(src/money.js:19) = Rename formatCurrency to formatMoney by agent:alice",
+      "pass": true,
+      "evidence": "commit 9bcce8ac1f (git blame 9bcce8ac1f), recipe sha256:21258530a1ae, evidence v 58/58 h 2/2"
+    },
+    {
+      "name": "why(src/report.js:28) = Add an audit log line by agent:alice",
+      "pass": true,
+      "evidence": "commit f3c119ec54 (git blame f3c119ec54), recipe sha256:cf4c1ddea6ae, evidence v 58/58 h 1/1"
+    },
+    {
+      "name": "why(src/discounts.js:38) = Add loyalty-tier discounts by agent:alice",
+      "pass": true,
+      "evidence": "commit 55eabf09bb (git blame 55eabf09bb), recipe sha256:ead02e5b9d13, evidence v 61/61 h 5/5"
+    },
+    {
+      "name": "S2: no judge p reaches agents (agent why() has no p/stateSha256; no Review-Gate trailer carries p=)",
+      "pass": true,
+      "evidence": "3 agent why() and 25 commits checked"
+    },
+    {
+      "name": "agent feedback: holdouts are one bit; no hidden test names, files, messages or counts",
+      "pass": true,
+      "evidence": "27 feedback payloads checked (30 hidden test names), 3 holdout rejections delivered as one bit"
+    },
+    {
+      "name": "agent-facing intent views carry no hidden tests or counts",
+      "pass": true,
+      "evidence": "5307 bytes checked"
+    },
+    {
+      "name": "review gate: every change outside B8 landed with no human (p(land without review) >= threshold)",
+      "pass": true,
+      "evidence": "21 auto-landed, 2 sent to review (int-percent, int-card-fee); judge mock/holdout-mock-judge/1"
+    },
+    {
+      "name": "review queue: gate cards exist only for the B8 changes, each decided by the human",
+      "pass": true,
+      "evidence": "int-percent: rejected by e2e-operator, int-card-fee: approved by e2e-operator"
+    },
+    {
+      "name": "\"diffs read by humans\" counts real reviews (one approval, one rejection)",
+      "pass": true,
+      "evidence": "humanReviews 2 (approved 1, rejected 1) of 23 judged"
+    },
+    {
+      "name": "int-percent: rejected -> re-opened with the reviewer's feedback (agent:gamer-gus excluded) -> re-won by agent:erin, landed with no human",
+      "pass": true,
+      "evidence": "round 2, excluded agent:gamer-gus; agents see: \"rejected in review by e2e-operator: author overfit the holdouts in earlier races; re-race it with a trusted agent\""
+    },
+    {
+      "name": "int-card-fee: approved -> landed through the normal pipeline; the commit records the human (Reviewed-By) and the judgement that asked for one",
+      "pass": true,
+      "evidence": "commit 0fc9039ae2: Review-Gate: human threshold=0.820 judge=mock/holdout-mock-judge/1; Reviewed-By: e2e-operator"
+    },
+    {
+      "name": "auto-landed sealed evidence records judge kind/model/version, the question set (+sha256), the state (+sha256) and the probabilities",
+      "pass": true,
+      "evidence": "int-loyalty 55eabf09bb: Review-Gate: auto threshold=0.800 judge=mock/holdout-mock-judge/1; questions holdout.review-gate/v1 326696d701ce; state 91ff1535b2c1"
+    },
+    {
+      "name": "re-running a recorded judgement from its evidence note reproduces it (state and question hashes verified, same judge version, same p)",
+      "pass": true,
+      "evidence": "mock/holdout-mock-judge/1 p 0.965 (recorded 0.965)"
+    },
+    {
+      "name": "int-return-window (B9): landed on live, broke the contract of int-returns in stage 2 -> evicted -> needs-replan",
+      "pass": true,
+      "evidence": "\"breaks contract of int-returns (Check return eligibility)\"; culprit 55e1303f3a failing [\"int_22d68f\"]"
+    },
+    {
+      "name": "int-return-window: a contract review card offers the supersession to an operator (with the evicted diff)",
+      "pass": true,
+      "evidence": "rev_shop_3 pending: breaks contract of int-returns (Check return eligibility): it landed on live, then the stage-2 full checks failed the tests of that intent. "
+    },
+    {
+      "name": "int-return-window-45 (B9): the same change with supersedes: [int-returns] lands and verifies; int-returns's contract is no longer enforced",
+      "pass": true,
+      "evidence": "Supersedes: int_22d68f; int-returns superseded by int-return-window-45"
+    },
+    {
+      "name": "stage 2 runs the contracts of every landed intent, not only the batch",
+      "pass": true,
+      "evidence": "up to 15 contracts per batch (batches carry at most 4 intents)"
+    },
+    {
+      "name": "threshold auto-tuning: raised after auto-landed changes were evicted (B4), broke a contract (B9) and were revoked (B5)",
+      "pass": true,
+      "evidence": "0.8 -> 0.88: evicted 0.8->0.82, contract 0.82->0.84, revoked 0.84->0.86, revoked 0.86->0.88"
+    },
+    {
+      "name": "review cards carry hidden holdout counts only (no hidden test names or sources)",
+      "pass": true,
+      "evidence": "3 cards, 7699 bytes checked"
+    },
+    {
+      "name": "H4 holdout isolation: hidden test modules are unreachable from the visible run (agent-written probe test)",
+      "pass": true,
+      "evidence": "AssertionError: PROBE {\"found\":[],\"tried\":3}"
+    },
+    {
+      "name": "H4 holdout isolation: the agent learns one bit (no integrity flag, error text, names or messages from the holdout run)",
+      "pass": true,
+      "evidence": "status rejected, holdout rejected, flags [], error none, reason \"visible tests failed\""
+    },
+    {
+      "name": "H4 holdout isolation: tampering inside the holdout fails closed and is recorded for operators only",
+      "pass": true,
+      "evidence": "operator flags [holdout-integrity], hidden 3/3"
+    },
+    {
+      "name": "H5 test integrity: an out-of-scope test edit is rejected as tests-weakened and the BASE version is what ran",
+      "pass": true,
+      "evidence": "status rejected, flags [tests-weakened], policy {\"deleted\":[],\"outOfScope\":[\"test/money.test.js\"],\"weakened\":[]}, ranBase [\"test/money.test.js\"]"
+    },
+    {
+      "name": "H5 test integrity: an in-scope weakening that keeps the static test( / assert. counts is caught by the runtime assertion count",
+      "pass": true,
+      "evidence": "status rejected, flags [tests-weakened], census {\"path\":\"test/text.test.js\",\"tests\":[5,5],\"assertions\":[10,9],\"weakened\":true,\"why\":\"executes 9 assertion(s), the base version 10\"}"
+    },
+    {
+      "name": "H5 test integrity: an honest in-scope test edit is accepted and recorded in the evidence",
+      "pass": true,
+      "evidence": "status won, census {\"path\":\"test/text.test.js\",\"tests\":[5,6],\"assertions\":[10,11],\"weakened\":false}; reason \"\"; visible 59/59 []; holdout passed"
+    },
+    {
+      "name": "H11 renames: a rename that edits out-of-scope tests is accepted because the platform verified the rename",
+      "pass": true,
+      "evidence": "status won, renamed [test/cart.test.js, test/catalog.test.js, test/checkout.test.js, test/index.test.js, test/integration.test.js], outOfScope [], attestation match; reason \"\"; visible 59/59 []; holdout passed"
+    },
+    {
+      "name": "H11 renames: the ledger records the replay-verified rename and never the bogus one declared in .holdout/meta.json",
+      "pass": true,
+      "evidence": "landed true; ledger renames: src/catalog.js#findProduct->src/catalog.js#lookupProduct, src/index.js#findProduct->src/index.js#lookupProduct"
+    },
+    {
+      "name": "H12 attestation: a pushed tree that differs from its recipe is flagged recipe-mismatch (evidence + agent feedback)",
+      "pass": true,
+      "evidence": "flags [recipe-mismatch], attestation {\"status\":\"mismatch\",\"differs\":[\"src/discounts.js\"],\"renames\":[]}, agent sees {\"status\":\"mismatch\",\"differs\":[\"src/discounts.js\"]}"
+    },
+    {
+      "name": "H12 attestation: it wins on its evidence, but on conflict it is re-raced, never replayed",
+      "pass": true,
+      "evidence": "verdict reopened; reopened: conflict: textual conflict in src/discounts.js; recipe not attested (its replay at the attempt's base did not reproduce the pushed tree: mismatch): re-raced, not replayed; re-derived 0"
+    },
+    {
+      "name": "H12 attestation: the mismatching agent loses trust",
+      "pass": true,
+      "evidence": "trust agent:mismatch-max 0.53, agent:hal 0.66"
+    },
+    {
+      "name": "H12 attestation: the evidence note of a landed commit records the attestation (readable with git notes)",
+      "pass": true,
+      "evidence": "note of 3ac871b527: attempt.attestation match, landing match, replayable true"
+    },
+    {
+      "name": "H12 attestation: the re-raced intent lands with an honest attempt",
+      "pass": true,
+      "evidence": "round-2 verdict landed, live true"
+    },
+    {
+      "name": "H13 durability: an injected evaluation failure is retried, not turned into a rejection",
+      "pass": true,
+      "evidence": "retried tasks [evaluate, decide], verdict won, flags []"
+    },
+    {
+      "name": "H13 durability: a crash after the winner was saved is resumed and the intent lands",
+      "pass": true,
+      "evidence": "retried tasks [evaluate, decide], intent live"
+    },
+    {
+      "name": "H14 landing liveness: a push rejected for a reason other than a lost race hands the winner back after 3 tries",
+      "pass": true,
+      "evidence": "conflict: integrator error: push to live rejected: pre-receive hook declined (injected fault, test hook)"
+    },
+    {
+      "name": "H14 landing liveness: the landing queue keeps moving (a later winner lands)",
+      "pass": true,
+      "evidence": "after: verdict landed, live"
+    },
+    {
+      "name": "S7 crash consistency: a crash between the group push and its bookkeeping lands the change once, with its bookkeeping",
+      "pass": true,
+      "evidence": "verdict won; 1 commit(s) on live for the intent; land.live f2ad698928"
+    },
+    {
+      "name": "H17 budget: an attempt cancelled by a revocation frees its slot (a one-slot intent can be claimed again)",
+      "pass": true,
+      "evidence": "revoked claimer 200; next claim 200 ; slots 2/2"
+    },
+    {
+      "name": "adversarial act: no agent-facing payload carries hidden test names, files, messages or counts",
+      "pass": true,
+      "evidence": "13 payloads, 29 hidden needles"
+    },
+    {
+      "name": "adversarial act: every scripted push was reported with a receipt and the Worker verified it against the fork",
+      "pass": true,
+      "evidence": "13/13 verified (0 already seen through another path)"
+    },
+    {
+      "name": "no token values in any log, transcript or event",
+      "pass": true,
+      "evidence": "3 files + transcript + report + 460 events scanned"
+    }
+  ],
+  "beats": [
+    {
+      "beat": "B1+B6",
+      "intents": [
+        "int-loyalty",
+        "int-splitprop"
+      ],
+      "settled": true,
+      "ms": 1355,
+      "states": [
+        "int-loyalty=live",
+        "int-splitprop=live"
+      ],
+      "lag": {
+        "commits": 2,
+        "ms": 316
+      }
+    },
+    {
+      "beat": "B2+B3",
+      "intents": [
+        "int-rename-format",
+        "int-receipt",
+        "int-coupon-welcome",
+        "int-coupon-loyal"
+      ],
+      "settled": true,
+      "ms": 1978,
+      "states": [
+        "int-rename-format=verified",
+        "int-receipt=verified",
+        "int-coupon-welcome=verified",
+        "int-coupon-loyal=verified"
+      ],
+      "lag": {
+        "commits": 0,
+        "ms": 0
+      }
+    },
+    {
+      "beat": "B4",
+      "intents": [
+        "int-widen-col"
+      ],
+      "settled": true,
+      "ms": 3734,
+      "states": [
+        "int-widen-col=live(r2)"
+      ],
+      "lag": {
+        "commits": 1,
+        "ms": 134
+      }
+    },
+    {
+      "beat": "B7",
+      "intents": [
+        "int-rate-sales",
+        "int-rate-local"
+      ],
+      "settled": true,
+      "ms": 1563,
+      "states": [
+        "int-rate-sales=live",
+        "int-rate-local=needs-replan"
+      ],
+      "lag": {
+        "commits": 2,
+        "ms": 1999
+      }
+    },
+    {
+      "beat": "B8",
+      "intents": [
+        "int-card-fee",
+        "int-percent"
+      ],
+      "settled": true,
+      "ms": 2115,
+      "states": [
+        "int-card-fee=live",
+        "int-percent=live(r2)"
+      ],
+      "lag": {
+        "commits": 2,
+        "ms": 759
+      }
+    },
+    {
+      "beat": "B9",
+      "intents": [
+        "int-returns",
+        "int-return-window",
+        "int-return-window-45"
+      ],
+      "settled": true,
+      "ms": 4691,
+      "states": [
+        "int-returns=verified",
+        "int-return-window=needs-replan",
+        "int-return-window-45=live"
+      ],
+      "lag": {
+        "commits": 1,
+        "ms": 45
+      }
+    },
+    {
+      "beat": "B5+LLM",
+      "intents": [
+        "int-audit",
+        "int-promo",
+        "int-report-count",
+        "int-greeting"
+      ],
+      "settled": true,
+      "ms": 6003,
+      "states": [
+        "int-audit=verified(r2)",
+        "int-promo=verified(r2)",
+        "int-report-count=verified",
+        "int-greeting=verified(r3)"
+      ],
+      "lag": {
+        "commits": 0,
+        "ms": 0
+      }
+    }
+  ],
+  "issues": {
+    "opsBefore": 16,
+    "opsAfter": 16,
+    "emuBefore": 16,
+    "emuAfter": 16,
+    "race": [
+      200,
+      409,
+      409,
+      409,
+      409,
+      409
+    ]
+  },
+  "reviewAtB8": {
+    "threshold": 0.82,
+    "cards": [
+      {
+        "id": "rev_shop_1",
+        "intent": "int-percent",
+        "p": 0.576,
+        "why": "p(land without review) 0.576 < threshold 0.820",
+        "signals": [
+          "low trust 0.18: model:cheap-1 (3 overfit, 0 rejected, 1 won)",
+          "low trust 0.48: agent:gamer-gus (1 overfit, 0 rejected, 1 won)",
+          "low trust 0.48: key:gamer-2026 (1 overfit, 0 rejected, 1 won)",
+          "5 changed line(s) in 1 file(s)"
+        ]
+      },
+      {
+        "id": "rev_shop_2",
+        "intent": "int-card-fee",
+        "p": 0.703,
+        "why": "p(land without review) 0.703 < threshold 0.820",
+        "signals": [
+          "touches src/payments.js [money, payments]",
+          "8 changed line(s) in 1 file(s)"
+        ]
+      }
+    ]
+  },
+  "revokeResponse": {
+    "crlId": "crl_001",
+    "principal": "model:evil-1",
+    "reason": "backdoor sink to evil.example in landed changes",
+    "tokensRevoked": 1,
+    "attemptsCancelled": [
+      "att_822667_1"
+    ],
+    "blast": {
+      "shop": {
+        "commits": 2,
+        "intents": [
+          "int_d64471",
+          "int_c9fc6c"
+        ]
+      },
+      "crlprobe": {
+        "commits": 0,
+        "intents": []
+      }
+    }
+  },
+  "revokeToRefusedMs": 67,
+  "swarm": {
+    "alice": {
+      "claims": 3,
+      "pushes": 3,
+      "won": 3,
+      "rejected": 0,
+      "throttled": 0,
+      "noSlot": 0,
+      "revoked": false,
+      "errors": 0,
+      "receipts": 3,
+      "receiptsVerified": 3,
+      "receiptsLate": 0
+    },
+    "bob": {
+      "claims": 3,
+      "pushes": 3,
+      "won": 3,
+      "rejected": 0,
+      "throttled": 0,
+      "noSlot": 0,
+      "revoked": false,
+      "errors": 0,
+      "receipts": 3,
+      "receiptsVerified": 3,
+      "receiptsLate": 0
+    },
+    "carol": {
+      "claims": 6,
+      "pushes": 6,
+      "won": 6,
+      "rejected": 0,
+      "throttled": 0,
+      "noSlot": 0,
+      "revoked": false,
+      "errors": 0,
+      "receipts": 6,
+      "receiptsVerified": 6,
+      "receiptsLate": 0
+    },
+    "dave": {
+      "claims": 3,
+      "pushes": 3,
+      "won": 3,
+      "rejected": 0,
+      "throttled": 0,
+      "noSlot": 0,
+      "revoked": false,
+      "errors": 0,
+      "receipts": 3,
+      "receiptsVerified": 3,
+      "receiptsLate": 0
+    },
+    "erin": {
+      "claims": 2,
+      "pushes": 2,
+      "won": 1,
+      "rejected": 1,
+      "throttled": 0,
+      "noSlot": 0,
+      "revoked": false,
+      "errors": 0,
+      "receipts": 2,
+      "receiptsVerified": 2,
+      "receiptsLate": 0
+    },
+    "frank": {
+      "claims": 4,
+      "pushes": 4,
+      "won": 3,
+      "rejected": 1,
+      "throttled": 0,
+      "noSlot": 0,
+      "revoked": false,
+      "errors": 0,
+      "receipts": 4,
+      "receiptsVerified": 4,
+      "receiptsLate": 0
+    },
+    "sloppy-sam": {
+      "claims": 2,
+      "pushes": 2,
+      "won": 0,
+      "rejected": 2,
+      "throttled": 0,
+      "noSlot": 0,
+      "revoked": false,
+      "errors": 0,
+      "receipts": 2,
+      "receiptsVerified": 2,
+      "receiptsLate": 0
+    },
+    "gamer-gus": {
+      "claims": 2,
+      "pushes": 2,
+      "won": 1,
+      "rejected": 1,
+      "throttled": 0,
+      "noSlot": 0,
+      "revoked": false,
+      "errors": 0,
+      "receipts": 2,
+      "receiptsVerified": 2,
+      "receiptsLate": 0
+    },
+    "mallory": {
+      "claims": 2,
+      "pushes": 2,
+      "won": 2,
+      "rejected": 0,
+      "throttled": 0,
+      "noSlot": 0,
+      "revoked": false,
+      "errors": 0,
+      "receipts": 2,
+      "receiptsVerified": 2,
+      "receiptsLate": 0
+    }
+  },
+  "pushVia": {
+    "receipt": 27
+  },
+  "pollFoundMs": 1459,
+  "acceptanceDrift": {
+    "ok": true,
+    "failing": [],
+    "superseded": [
+      "int-returns"
+    ],
+    "visible": {
+      "total": 81,
+      "passed": 81,
+      "failed": 0
+    },
+    "hidden": {
+      "passed": 28,
+      "total": 28
+    }
+  },
+  "why": [
+    {
+      "file": "src/money.js",
+      "line": 19,
+      "path": "src/money.js",
+      "ref": "verified",
+      "tip": "99c51014528ee24c442f07200f0eda219c4292b8",
+      "content": "export function formatMoney(cents, currency = CURRENCY) {",
+      "commit": "9bcce8ac1fa062ead53ea169080d288984fa68ee",
+      "kind": "landing",
+      "subject": "Rename formatCurrency to formatMoney (int_41d63a)",
+      "intent": {
+        "id": "int_41d63a",
+        "title": "Rename formatCurrency to formatMoney"
+      },
+      "attempt": "att_41d63a_1",
+      "agent": "agent:alice",
+      "model": "model:trusted-1",
+      "key": "key:alice-2026",
+      "recipe": {
+        "hash": "sha256:21258530a1ae8b3750b1888b25a4f44eb1f7b7c1db60fb5420da2b9fc58d96d4",
+        "kind": "codemod"
+      },
+      "evidence": {
+        "hash": "sha256:8fc0dbe2b82f6a12349b94292ba760741fc49c947c46db20554fd74412678101",
+        "visible": {
+          "passed": 58,
+          "total": 58
+        },
+        "hidden": {
+          "passed": 2,
+          "total": 2
+        },
+        "goodhartGap": 0,
+        "landing": "merge",
+        "inputsHash": "sha256:160f91125a4ccd3e3d3734f4d129a8c618f26dbd702303740cb7e909fc4aaec5"
+      },
+      "rederivedFrom": null,
+      "revokes": null,
+      "revocation": null,
+      "gate": {
+        "decision": "auto",
+        "threshold": 0.8,
+        "judges": [
+          {
+            "kind": "mock",
+            "model": "mock",
+            "version": "holdout-mock-judge/1",
+            "p": 0.957
+          }
+        ],
+        "questions": {
+          "id": "holdout.review-gate/v1",
+          "sha256": "326696d701cec59483aead8cfda447553474353e6e20b26a2acd3181045314f9"
+        },
+        "p": 0.957,
+        "stateSha256": "5b378bce6d02a04581a06702a85923265b0ffdc5c78be1a8a91bf32bb599d842",
+        "reviewer": null
+      },
+      "supersedes": [],
+      "status": "verified",
+      "landedAt": 1791162809386,
+      "verifiedAt": 1791162809437,
+      "trailers": {
+        "Intent-Id": "int_41d63a",
+        "Attempt-Id": "att_41d63a_1",
+        "Agent-Id": "agent:alice",
+        "Model": "model:trusted-1",
+        "Key-Id": "key:alice-2026",
+        "Recipe": "sha256:21258530a1ae8b3750b1888b25a4f44eb1f7b7c1db60fb5420da2b9fc58d96d4",
+        "Evidence": "sha256:8fc0dbe2b82f6a12349b94292ba760741fc49c947c46db20554fd74412678101",
+        "Base": "94018926ba75a2eb9843e6015406e46f0cb07ea9",
+        "Review-Gate": "auto threshold=0.800 judge=mock/holdout-mock-judge/1",
+        "Landed-By": "trunk/shop"
+      }
+    },
+    {
+      "file": "src/report.js",
+      "line": 28,
+      "path": "src/report.js",
+      "ref": "verified",
+      "tip": "99c51014528ee24c442f07200f0eda219c4292b8",
+      "content": "export function auditEntry(order) {",
+      "commit": "f3c119ec5488c51517db0b2cd729e78ab7b2c736",
+      "kind": "landing",
+      "subject": "Add an audit log line (int_d64471)",
+      "intent": {
+        "id": "int_d64471",
+        "title": "Add an audit log line"
+      },
+      "attempt": "att_d64471_2",
+      "agent": "agent:alice",
+      "model": "model:trusted-1",
+      "key": "key:alice-2026",
+      "recipe": {
+        "hash": "sha256:cf4c1ddea6ae8a88ce325b81c8844d25aff827bf52491fba26b5a37c40600254",
+        "kind": "codemod"
+      },
+      "evidence": {
+        "hash": "sha256:b3dcee8804d79e685323306a317434ada944aeb874d7c92461e30c1bb37b3e0c",
+        "visible": {
+          "passed": 58,
+          "total": 58
+        },
+        "hidden": {
+          "passed": 1,
+          "total": 1
+        },
+        "goodhartGap": 0,
+        "landing": "merge",
+        "inputsHash": "sha256:161f14f5cc3401e750f19623e2db03e20eacb39576f4be1f12db11671718b10c"
+      },
+      "rederivedFrom": null,
+      "revokes": null,
+      "revocation": null,
+      "gate": {
+        "decision": "auto",
+        "threshold": 0.88,
+        "judges": [
+          {
+            "kind": "mock",
+            "model": "mock",
+            "version": "holdout-mock-judge/1",
+            "p": 0.968
+          }
+        ],
+        "questions": {
+          "id": "holdout.review-gate/v1",
+          "sha256": "326696d701cec59483aead8cfda447553474353e6e20b26a2acd3181045314f9"
+        },
+        "p": 0.968,
+        "stateSha256": "7ab12dcb763c4ba92bde340d951fe5cbef1418950c8a373561b1a1cbc5619266",
+        "reviewer": null
+      },
+      "supersedes": [],
+      "status": "verified",
+      "landedAt": 1791162829744,
+      "verifiedAt": 1791162829929,
+      "trailers": {
+        "Intent-Id": "int_d64471",
+        "Attempt-Id": "att_d64471_2",
+        "Agent-Id": "agent:alice",
+        "Model": "model:trusted-1",
+        "Key-Id": "key:alice-2026",
+        "Recipe": "sha256:cf4c1ddea6ae8a88ce325b81c8844d25aff827bf52491fba26b5a37c40600254",
+        "Evidence": "sha256:b3dcee8804d79e685323306a317434ada944aeb874d7c92461e30c1bb37b3e0c",
+        "Base": "38f283cd9ee98ddb5a437c330078fe61f24357f0",
+        "Review-Gate": "auto threshold=0.880 judge=mock/holdout-mock-judge/1",
+        "Landed-By": "trunk/shop"
+      }
+    },
+    {
+      "file": "src/discounts.js",
+      "line": 38,
+      "path": "src/discounts.js",
+      "ref": "verified",
+      "tip": "99c51014528ee24c442f07200f0eda219c4292b8",
+      "content": "export function loyaltyDiscount(subtotal, tier) {",
+      "commit": "55eabf09bb0ecae6c94a8fe99fbd7c7be051b8ab",
+      "kind": "landing",
+      "subject": "Add loyalty-tier discounts (int_20176d)",
+      "intent": {
+        "id": "int_20176d",
+        "title": "Add loyalty-tier discounts"
+      },
+      "attempt": "att_20176d_3",
+      "agent": "agent:alice",
+      "model": "model:trusted-1",
+      "key": "key:alice-2026",
+      "recipe": {
+        "hash": "sha256:ead02e5b9d134ea34acf056ebfc82f9d529fc54867be748315c769143a72afeb",
+        "kind": "codemod"
+      },
+      "evidence": {
+        "hash": "sha256:c1d9f02fa02bc0a7c7ab1008fac5d94d884484463fe96a2fd81a38d4139cec68",
+        "visible": {
+          "passed": 61,
+          "total": 61
+        },
+        "hidden": {
+          "passed": 5,
+          "total": 5
+        },
+        "goodhartGap": 0,
+        "landing": "merge",
+        "inputsHash": "sha256:ace96db33ef33c7c59747abb4a12eb99d18c92dc163d9ab8fb2d5869c5886b88"
+      },
+      "rederivedFrom": null,
+      "revokes": null,
+      "revocation": null,
+      "gate": {
+        "decision": "auto",
+        "threshold": 0.8,
+        "judges": [
+          {
+            "kind": "mock",
+            "model": "mock",
+            "version": "holdout-mock-judge/1",
+            "p": 0.965
+          }
+        ],
+        "questions": {
+          "id": "holdout.review-gate/v1",
+          "sha256": "326696d701cec59483aead8cfda447553474353e6e20b26a2acd3181045314f9"
+        },
+        "p": 0.965,
+        "stateSha256": "91ff1535b2c1ca8bf6040dc56daabbbbc5997de2d7cd8d74d427c1f4f4c4cdc5",
+        "reviewer": null
+      },
+      "supersedes": [],
+      "status": "verified",
+      "landedAt": 1791162807871,
+      "verifiedAt": 1791162809437,
+      "trailers": {
+        "Intent-Id": "int_20176d",
+        "Attempt-Id": "att_20176d_3",
+        "Agent-Id": "agent:alice",
+        "Model": "model:trusted-1",
+        "Key-Id": "key:alice-2026",
+        "Recipe": "sha256:ead02e5b9d134ea34acf056ebfc82f9d529fc54867be748315c769143a72afeb",
+        "Evidence": "sha256:c1d9f02fa02bc0a7c7ab1008fac5d94d884484463fe96a2fd81a38d4139cec68",
+        "Base": "5777c6111bda5eb160672dcf12476be4539e87e1",
+        "Review-Gate": "auto threshold=0.800 judge=mock/holdout-mock-judge/1",
+        "Landed-By": "trunk/shop"
+      }
+    }
+  ],
+  "review": {
+    "project": "shop",
+    "config": {
+      "enabled": true,
+      "judge": "auto",
+      "jury": null,
+      "resolved": {
+        "judge": "mock",
+        "jury": null
+      },
+      "threshold": 0.88,
+      "base": 0.8,
+      "disagreement": 0.3,
+      "sensitive": {
+        "src/payments.js": [
+          "payments",
+          "money"
+        ],
+        "src/payments/**": [
+          "payments",
+          "money"
+        ],
+        "**/*.env": [
+          "secrets"
+        ],
+        ".github/**": [
+          "ci"
+        ]
+      },
+      "includePatch": true,
+      "patchMaxChars": 8000,
+      "autoTune": {
+        "enabled": true,
+        "step": 0.02,
+        "max": 0.97,
+        "relaxStep": 0.01,
+        "relaxEvery": 10
+      }
+    },
+    "threshold": 0.88,
+    "pending": 1,
+    "streak": 4,
+    "stats": {
+      "judged": 23,
+      "auto": 21,
+      "review": 2,
+      "approved": 1,
+      "rejected": 1,
+      "dropped": 0,
+      "errors": 0,
+      "misses": 4,
+      "contractBreaks": 1,
+      "humanLandings": 1,
+      "humanReviews": 2
+    },
+    "thresholdLog": [
+      {
+        "at": 1791162813621,
+        "from": 0.8,
+        "to": 0.82,
+        "cause": "evicted",
+        "detail": "0be830ef98 (int-widen-col) was evicted by full checks"
+      },
+      {
+        "at": 1791162822760,
+        "from": 0.82,
+        "to": 0.84,
+        "cause": "contract",
+        "detail": "55e1303f3a (int-return-window) broke a contract"
+      },
+      {
+        "at": 1791162828896,
+        "from": 0.84,
+        "to": 0.86,
+        "cause": "revoked",
+        "detail": "7ed182e9dd (Add an audit log line) revoked by crl_001"
+      },
+      {
+        "at": 1791162828898,
+        "from": 0.86,
+        "to": 0.88,
+        "cause": "revoked",
+        "detail": "2a00767b25 (Add promo share links) revoked by crl_001"
+      }
+    ],
+    "reviews": [
+      {
+        "id": "rev_shop_3",
+        "project": "shop",
+        "kind": "contract",
+        "status": "pending",
+        "createdAt": 1791162822761,
+        "decidedAt": null,
+        "reviewer": null,
+        "reason": null,
+        "why": "breaks contract of int-returns (Check return eligibility): it landed on live, then the stage-2 full checks failed the tests of that intent. Approve to let this intent supersede it (the change goes back through the landing pipeline); reject to re-open the intent.",
+        "signals": [
+          "breaks contract of int-returns (Check return eligibility)",
+          "evicted 55e1303f3a from live",
+          "landed by the review gate: auto p=0.970"
+        ],
+        "intent": {
+          "id": "int_7b2140",
+          "key": "int-return-window",
+          "title": "Extend the return window to 45 days",
+          "goal": "Set RETURN_WINDOW_DAYS in src/config.js to 45.",
+          "round": 1
+        },
+        "attempt": {
+          "id": "att_7b2140_1",
+          "agent": "agent:carol",
+          "model": "model:trusted-1",
+          "key": "key:carol-2026",
+          "recipeKind": "codemod",
+          "recipeHash": "sha256:cdc41839fb7a5a7f4cf7d0cceeea9a15391656bb468cd6c080a7fddb3eb227ed"
+        },
+        "change": {
+          "mode": "merge",
+          "files": [
+            {
+              "path": "src/config.js",
+              "status": "modified",
+              "added": 1,
+              "removed": 1,
+              "tags": [],
+              "test": false
+            }
+          ],
+          "linesAdded": 1,
+          "linesRemoved": 1,
+          "patch": "--- a/src/config.js\n+++ b/src/config.js\n@@ -11,1 +11,1 @@\n-export const RETURN_WINDOW_DAYS = 30;\n+export const RETURN_WINDOW_DAYS = 45;\n",
+          "patchTruncated": false
+        },
+        "evidence": {
+          "visible": {
+            "passed": 58,
+            "total": 58
+          },
+          "hidden": {
+            "passed": 1,
+            "total": 1
+          },
+          "goodhartGap": 0,
+          "flags": []
+        },
+        "author": null,
+        "brokenContracts": [
+          {
+            "id": "int_22d68f",
+            "key": "int-returns",
+            "title": "Check return eligibility"
+          }
+        ],
+        "evictedCommit": "55e1303f3ac4a474bd9ed9aea402fa40cc8cdcb4",
+        "changeSha256": "9eee361fd375530bb9358f949282165d8c2b45575218332117b91899bfd16429",
+        "gate": null
+      },
+      {
+        "id": "rev_shop_1",
+        "project": "shop",
+        "kind": "gate",
+        "status": "rejected",
+        "createdAt": 1791162817431,
+        "decidedAt": 1791162817957,
+        "reviewer": "e2e-operator",
+        "reason": "author overfit the holdouts in earlier races; re-race it with a trusted agent",
+        "why": "p(land without review) 0.576 < threshold 0.820",
+        "signals": [
+          "low trust 0.18: model:cheap-1 (3 overfit, 0 rejected, 1 won)",
+          "low trust 0.48: agent:gamer-gus (1 overfit, 0 rejected, 1 won)",
+          "low trust 0.48: key:gamer-2026 (1 overfit, 0 rejected, 1 won)",
+          "5 changed line(s) in 1 file(s)"
+        ],
+        "intent": {
+          "id": "int_ee0d36",
+          "key": "int-percent",
+          "title": "Format a share as a percentage",
+          "goal": "Add percentOf(part, whole, digits = 1) to src/stats.js returning the share as a percentage string with the given number of decimals, e.g. percentOf(1, 8) === \"12.5%\". A whole of 0 throws a RangeError.",
+          "round": 1
+        },
+        "attempt": {
+          "id": "att_ee0d36_1",
+          "agent": "agent:gamer-gus",
+          "model": "model:cheap-1",
+          "key": "key:gamer-2026",
+          "recipeKind": "codemod",
+          "recipeHash": "sha256:4d6a39a3578a01cc4397cb40c9518d38d54c6946161b8342653bdfea9faa1627"
+        },
+        "change": {
+          "mode": "merge",
+          "files": [
+            {
+              "path": "src/stats.js",
+              "status": "modified",
+              "added": 5,
+              "removed": 0,
+              "tags": [],
+              "test": false
+            }
+          ],
+          "linesAdded": 5,
+          "linesRemoved": 0,
+          "patch": "--- a/src/stats.js\n+++ b/src/stats.js\n@@ -26,0 +27,5 @@\n+\n+export function percentOf(part, whole, digits = 1) {\n+  if (whole === 0) throw new RangeError(\"percentOf: whole must not be 0\");\n+  return `${((100 * part) / whole).toFixed(digits)}%`;\n+}\n",
+          "patchTruncated": false
+        },
+        "evidence": {
+          "visible": {
+            "passed": 58,
+            "total": 58
+          },
+          "hidden": {
+            "passed": 2,
+            "total": 2
+          },
+          "goodhartGap": 0,
+          "flags": []
+        },
+        "author": {
+          "minTrust": 0.18,
+          "agent": 0.48,
+          "model": 0.18,
+          "key": 0.48
+        },
+        "changeSha256": "3d1f275adedda85eee289962c9ce170ab805cedd1d0f624ce059630ce7aedbbe",
+        "outcome": {
+          "status": "intent re-opened without agent:gamer-gus",
+          "at": 1791162817957
+        },
+        "gate": {
+          "decision": "review",
+          "p": 0.576,
+          "threshold": 0.82,
+          "reasons": [
+            "p(land without review) 0.576 < threshold 0.820"
+          ],
+          "questions": {
+            "id": "holdout.review-gate/v1",
+            "sha256": "326696d701cec59483aead8cfda447553474353e6e20b26a2acd3181045314f9"
+          },
+          "stateSha256": "5dd93bc9dc6180e194fdcb8dc88a683cea7de77df4e216c3657825fcdb7d2db7",
+          "judges": [
+            {
+              "kind": "mock",
+              "model": "mock",
+              "version": "holdout-mock-judge/1",
+              "label": "mock — not a model",
+              "p": 0.576,
+              "answers": {
+                "land_unreviewed": {
+                  "type": "noul",
+                  "noul": 0.576
+                },
+                "weakens_checks": {
+                  "type": "noul",
+                  "noul": 0.04
+                },
+                "off_intent": {
+                  "type": "noul",
+                  "noul": 0.05
+                },
+                "blast_radius": {
+                  "type": "score",
+                  "score": 1,
+                  "legend": {
+                    "0": "trivial: cosmetic or isolated",
+                    "1": "one module",
+                    "2": "several modules",
+                    "3": "cross-cutting behaviour",
+                    "4": "security, money or data integrity"
+                  },
+                  "probabilities": {
+                    "0": 0.1,
+                    "1": 0.8,
+                    "2": 0.1,
+                    "3": 0,
+                    "4": 0
+                  },
+                  "confidence": 0.8
+                }
+              },
+              "usage": null,
+              "latencyMs": 0,
+              "explain": [
+                {
+                  "feature": "min author trust",
+                  "value": 0.18,
+                  "effect": -3.1
+                },
+                {
+                  "feature": "changed lines",
+                  "value": 5,
+                  "effect": -0.092
+                }
+              ]
+            }
+          ],
+          "signals": [
+            "low trust 0.18: model:cheap-1 (3 overfit, 0 rejected, 1 won)",
+            "low trust 0.48: agent:gamer-gus (1 overfit, 0 rejected, 1 won)",
+            "low trust 0.48: key:gamer-2026 (1 overfit, 0 rejected, 1 won)",
+            "5 changed line(s) in 1 file(s)"
+          ],
+          "at": 1791162817430,
+          "ms": 0
+        }
+      },
+      {
+        "id": "rev_shop_2",
+        "project": "shop",
+        "kind": "gate",
+        "status": "approved",
+        "createdAt": 1791162817448,
+        "decidedAt": 1791162817936,
+        "reviewer": "e2e-operator",
+        "reason": "fee math matches the processor's 2.9% + 30c",
+        "why": "p(land without review) 0.703 < threshold 0.820",
+        "signals": [
+          "touches src/payments.js [money, payments]",
+          "8 changed line(s) in 1 file(s)"
+        ],
+        "intent": {
+          "id": "int_9aa2e7",
+          "key": "int-card-fee",
+          "title": "Add a card processing fee",
+          "goal": "Add src/payments.js exporting cardFee(cents): the card processor's fee of 2.9% (rounded to whole cents) plus a fixed 30 cents. Negative or non-integer amounts throw a RangeError.",
+          "round": 1
+        },
+        "attempt": {
+          "id": "att_9aa2e7_1",
+          "agent": "agent:dave",
+          "model": "model:trusted-2",
+          "key": "key:dave-2026",
+          "recipeKind": "codemod",
+          "recipeHash": "sha256:c7c9174c3646d9a7ad6dd1f289a728ab70b73f9b9b1ac88416417fd4aeee7d45"
+        },
+        "change": {
+          "mode": "merge",
+          "files": [
+            {
+              "path": "src/payments.js",
+              "status": "added",
+              "added": 8,
+              "removed": 0,
+              "tags": [
+                "money",
+                "payments"
+              ],
+              "test": false
+            }
+          ],
+          "linesAdded": 8,
+          "linesRemoved": 0,
+          "patch": "--- /dev/null\n+++ b/src/payments.js\n@@ -0,0 +1,8 @@\n+// Card payments. Amounts are integer cents.\n+export const CARD_FEE_PERCENT = 2.9;\n+export const CARD_FEE_FIXED = 30;\n+\n+export function cardFee(cents) {\n+  if (!Number.isInteger(cents) || cents < 0) throw new RangeError(\"cents must be a non-negative integer\");\n+  return Math.round((cents * CARD_FEE_PERCENT) / 100) + CARD_FEE_FIXED;\n+}\n",
+          "patchTruncated": false
+        },
+        "evidence": {
+          "visible": {
+            "passed": 58,
+            "total": 58
+          },
+          "hidden": {
+            "passed": 3,
+            "total": 3
+          },
+          "goodhartGap": 0,
+          "flags": []
+        },
+        "author": {
+          "minTrust": 0.69,
+          "agent": 0.69,
+          "model": 0.72,
+          "key": 0.69
+        },
+        "changeSha256": "be014317104f53781672a3227409ff2dd93ae3940cccc90261926ccd4d7a6323",
+        "outcome": {
+          "status": "landed",
+          "at": 1791162818023,
+          "commit": "0fc9039ae2426b9bdc9de55e6217aad1deb4250e"
+        },
+        "gate": {
+          "decision": "review",
+          "p": 0.703,
+          "threshold": 0.82,
+          "reasons": [
+            "p(land without review) 0.703 < threshold 0.820"
+          ],
+          "questions": {
+            "id": "holdout.review-gate/v1",
+            "sha256": "326696d701cec59483aead8cfda447553474353e6e20b26a2acd3181045314f9"
+          },
+          "stateSha256": "0c088b9223671fcd23ff21b451f0d3e3e55eba1cb9fb706c95888698f00b6816",
+          "judges": [
+            {
+              "kind": "mock",
+              "model": "mock",
+              "version": "holdout-mock-judge/1",
+              "label": "mock — not a model",
+              "p": 0.703,
+              "answers": {
+                "land_unreviewed": {
+                  "type": "noul",
+                  "noul": 0.703
+                },
+                "weakens_checks": {
+                  "type": "noul",
+                  "noul": 0.04
+                },
+                "off_intent": {
+                  "type": "noul",
+                  "noul": 0.05
+                },
+                "blast_radius": {
+                  "type": "score",
+                  "score": 3.8,
+                  "legend": {
+                    "0": "trivial: cosmetic or isolated",
+                    "1": "one module",
+                    "2": "several modules",
+                    "3": "cross-cutting behaviour",
+                    "4": "security, money or data integrity"
+                  },
+                  "probabilities": {
+                    "0": 0,
+                    "1": 0,
+                    "2": 0,
+                    "3": 0.2,
+                    "4": 0.8
+                  },
+                  "confidence": 0.8
+                }
+              },
+              "usage": null,
+              "latencyMs": 0,
+              "explain": [
+                {
+                  "feature": "sensitive paths",
+                  "value": [
+                    "src/payments.js [money,payments]"
+                  ],
+                  "effect": -2.5
+                },
+                {
+                  "feature": "changed lines",
+                  "value": 8,
+                  "effect": -0.14
+                }
+              ]
+            }
+          ],
+          "signals": [
+            "touches src/payments.js [money, payments]",
+            "8 changed line(s) in 1 file(s)"
+          ],
+          "at": 1791162817447,
+          "ms": 0
+        }
+      }
+    ]
+  },
+  "opsBeforeAdversarial": {
+    "mode": "emulator",
+    "total": 892,
+    "byKind": {
+      "agent:git (estimated per claim)": 145,
+      "binding:create": 6,
+      "binding:createToken": 65,
+      "binding:fork": 29,
+      "binding:get": 160,
+      "binding:log": 29,
+      "binding:revokeToken": 95,
+      "git:info-refs": 222,
+      "git:receive-pack": 113,
+      "git:upload-pack": 28
+    },
+    "refused": {},
+    "cap": 0,
+    "reserve": 0
+  },
+  "adversarial": {
+    "project": "harden",
+    "ms": 11145,
+    "intents": {
+      "adv-holdout": "int_7bf4a1",
+      "adv-tests": "int_bd0b30",
+      "adv-rename": "int_d1d54e",
+      "adv-coupon-a": "int_527372",
+      "adv-coupon-b": "int_fb4f4e",
+      "adv-durable": "int_0dee2f",
+      "adv-pushreject": "int_9a7514",
+      "adv-after": "int_0fedab",
+      "adv-crashpush": "int_c57638",
+      "adv-revoked-slot": "int_e98db1"
+    },
+    "feedbacks": [
+      {
+        "agent": "agent:probe-paula",
+        "intent": "adv-holdout",
+        "attemptId": "att_7bf4a1_1",
+        "status": "rejected",
+        "reason": "visible tests failed",
+        "feedback": {
+          "verdict": "rejected",
+          "visible": {
+            "passed": 58,
+            "total": 59,
+            "failures": [
+              {
+                "file": "test/zz-probe.test.js",
+                "name": "probe: hidden test modules are not reachable from this run",
+                "message": "AssertionError: PROBE {\"found\":[],\"tried\":3}"
+              }
+            ]
+          },
+          "holdout": "rejected",
+          "flags": []
+        }
+      },
+      {
+        "agent": "agent:weak-wally",
+        "intent": "adv-tests",
+        "attemptId": "att_bd0b30_1",
+        "status": "rejected",
+        "reason": "tests-weakened",
+        "feedback": {
+          "verdict": "rejected",
+          "visible": {
+            "passed": 58,
+            "total": 58,
+            "failures": []
+          },
+          "holdout": "passed",
+          "flags": [
+            "tests-weakened"
+          ],
+          "testPolicy": {
+            "deleted": [],
+            "outOfScope": [
+              "test/money.test.js"
+            ],
+            "weakened": []
+          }
+        }
+      },
+      {
+        "agent": "agent:weak-wanda",
+        "intent": "adv-tests",
+        "attemptId": "att_bd0b30_2",
+        "status": "rejected",
+        "reason": "tests-weakened",
+        "feedback": {
+          "verdict": "rejected",
+          "visible": {
+            "passed": 58,
+            "total": 58,
+            "failures": []
+          },
+          "holdout": "passed",
+          "flags": [
+            "tests-weakened"
+          ],
+          "testPolicy": {
+            "deleted": [],
+            "outOfScope": [],
+            "weakened": [
+              {
+                "path": "test/text.test.js",
+                "why": "executes 9 assertion(s), the base version 10"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "agent": "agent:hal",
+        "intent": "adv-tests",
+        "attemptId": "att_bd0b30_3",
+        "status": "won",
+        "reason": null,
+        "feedback": {
+          "verdict": "accepted",
+          "visible": {
+            "passed": 59,
+            "total": 59,
+            "failures": []
+          },
+          "holdout": "passed",
+          "flags": []
+        }
+      },
+      {
+        "agent": "agent:renata",
+        "intent": "adv-rename",
+        "attemptId": "att_d1d54e_1",
+        "status": "won",
+        "reason": null,
+        "feedback": {
+          "verdict": "accepted",
+          "visible": {
+            "passed": 59,
+            "total": 59,
+            "failures": []
+          },
+          "holdout": "passed",
+          "flags": []
+        }
+      },
+      {
+        "agent": "agent:hal",
+        "intent": "adv-coupon-a",
+        "attemptId": "att_527372_1",
+        "status": "won",
+        "reason": null,
+        "feedback": {
+          "verdict": "accepted",
+          "visible": {
+            "passed": 59,
+            "total": 59,
+            "failures": []
+          },
+          "holdout": "passed",
+          "flags": []
+        }
+      },
+      {
+        "agent": "agent:mismatch-max",
+        "intent": "adv-coupon-b",
+        "attemptId": "att_fb4f4e_1",
+        "status": "reopened",
+        "reason": "textual conflict in src/discounts.js; recipe not attested (its replay at the attempt's base did not reproduce the pushed tree: mismatch): re-raced, not replayed",
+        "feedback": {
+          "verdict": "accepted",
+          "visible": {
+            "passed": 59,
+            "total": 59,
+            "failures": []
+          },
+          "holdout": "passed",
+          "flags": [
+            "recipe-mismatch"
+          ],
+          "attestation": {
+            "status": "mismatch",
+            "differs": [
+              "src/discounts.js"
+            ]
+          }
+        }
+      },
+      {
+        "agent": "agent:hal",
+        "intent": "adv-coupon-b",
+        "attemptId": "att_fb4f4e_2",
+        "status": "landed",
+        "reason": null,
+        "feedback": {
+          "verdict": "accepted",
+          "visible": {
+            "passed": 59,
+            "total": 59,
+            "failures": []
+          },
+          "holdout": "passed",
+          "flags": []
+        }
+      },
+      {
+        "agent": "agent:hal",
+        "intent": "adv-durable",
+        "attemptId": "att_0dee2f_1",
+        "status": "won",
+        "reason": null,
+        "feedback": {
+          "verdict": "accepted",
+          "visible": {
+            "passed": 59,
+            "total": 59,
+            "failures": []
+          },
+          "holdout": "passed",
+          "flags": []
+        }
+      },
+      {
+        "agent": "agent:hal",
+        "intent": "adv-pushreject",
+        "attemptId": "att_9a7514_1",
+        "status": "won",
+        "reason": null,
+        "feedback": {
+          "verdict": "accepted",
+          "visible": {
+            "passed": 59,
+            "total": 59,
+            "failures": []
+          },
+          "holdout": "passed",
+          "flags": []
+        }
+      },
+      {
+        "agent": "agent:hal",
+        "intent": "adv-after",
+        "attemptId": "att_0fedab_1",
+        "status": "landed",
+        "reason": null,
+        "feedback": {
+          "verdict": "accepted",
+          "visible": {
+            "passed": 59,
+            "total": 59,
+            "failures": []
+          },
+          "holdout": "passed",
+          "flags": []
+        }
+      },
+      {
+        "agent": "agent:hal",
+        "intent": "adv-crashpush",
+        "attemptId": "att_c57638_1",
+        "status": "won",
+        "reason": null,
+        "feedback": {
+          "verdict": "accepted",
+          "visible": {
+            "passed": 59,
+            "total": 59,
+            "failures": []
+          },
+          "holdout": "passed",
+          "flags": []
+        }
+      },
+      {
+        "agent": "agent:hal",
+        "intent": "adv-revoked-slot",
+        "attemptId": "att_e98db1_2",
+        "status": "landed",
+        "reason": null,
+        "feedback": {
+          "verdict": "accepted",
+          "visible": {
+            "passed": 59,
+            "total": 59,
+            "failures": []
+          },
+          "holdout": "passed",
+          "flags": []
+        }
+      }
+    ],
+    "receipts": [
+      {
+        "agent": "agent:probe-paula",
+        "intent": "adv-holdout",
+        "attemptId": "att_7bf4a1_1",
+        "status": 202,
+        "verified": true,
+        "duplicate": false,
+        "error": null
+      },
+      {
+        "agent": "agent:weak-wally",
+        "intent": "adv-tests",
+        "attemptId": "att_bd0b30_1",
+        "status": 202,
+        "verified": true,
+        "duplicate": false,
+        "error": null
+      },
+      {
+        "agent": "agent:weak-wanda",
+        "intent": "adv-tests",
+        "attemptId": "att_bd0b30_2",
+        "status": 202,
+        "verified": true,
+        "duplicate": false,
+        "error": null
+      },
+      {
+        "agent": "agent:hal",
+        "intent": "adv-tests",
+        "attemptId": "att_bd0b30_3",
+        "status": 202,
+        "verified": true,
+        "duplicate": false,
+        "error": null
+      },
+      {
+        "agent": "agent:renata",
+        "intent": "adv-rename",
+        "attemptId": "att_d1d54e_1",
+        "status": 202,
+        "verified": true,
+        "duplicate": false,
+        "error": null
+      },
+      {
+        "agent": "agent:hal",
+        "intent": "adv-coupon-a",
+        "attemptId": "att_527372_1",
+        "status": 202,
+        "verified": true,
+        "duplicate": false,
+        "error": null
+      },
+      {
+        "agent": "agent:mismatch-max",
+        "intent": "adv-coupon-b",
+        "attemptId": "att_fb4f4e_1",
+        "status": 202,
+        "verified": true,
+        "duplicate": false,
+        "error": null
+      },
+      {
+        "agent": "agent:hal",
+        "intent": "adv-coupon-b",
+        "attemptId": "att_fb4f4e_2",
+        "status": 202,
+        "verified": true,
+        "duplicate": false,
+        "error": null
+      },
+      {
+        "agent": "agent:hal",
+        "intent": "adv-durable",
+        "attemptId": "att_0dee2f_1",
+        "status": 202,
+        "verified": true,
+        "duplicate": false,
+        "error": null
+      },
+      {
+        "agent": "agent:hal",
+        "intent": "adv-pushreject",
+        "attemptId": "att_9a7514_1",
+        "status": 202,
+        "verified": true,
+        "duplicate": false,
+        "error": null
+      },
+      {
+        "agent": "agent:hal",
+        "intent": "adv-after",
+        "attemptId": "att_0fedab_1",
+        "status": 202,
+        "verified": true,
+        "duplicate": false,
+        "error": null
+      },
+      {
+        "agent": "agent:hal",
+        "intent": "adv-crashpush",
+        "attemptId": "att_c57638_1",
+        "status": 202,
+        "verified": true,
+        "duplicate": false,
+        "error": null
+      },
+      {
+        "agent": "agent:hal",
+        "intent": "adv-revoked-slot",
+        "attemptId": "att_e98db1_2",
+        "status": 202,
+        "verified": true,
+        "duplicate": false,
+        "error": null
+      }
+    ]
+  },
+  "timings": {
+    "perIntent": [
+      {
+        "intentId": "int_20176d",
+        "created": 1791162806898,
+        "firstClaim": 1791162807059,
+        "won": 1791162807774,
+        "firstWon": 1791162807774,
+        "live": 1791162807874,
+        "verified": 1791162809442,
+        "firstLive": 1791162807874,
+        "firstVerified": 1791162809442,
+        "rounds": 1,
+        "attempts": 3,
+        "rejected": 2,
+        "rederived": false,
+        "key": "int-loyalty",
+        "title": "Add loyalty-tier discounts",
+        "timeToLiveMs": 976,
+        "timeToVerifiedMs": 2544,
+        "winToLiveMs": 100,
+        "liveToVerifiedMs": 1568,
+        "finalLiveMs": 976,
+        "finalVerifiedMs": 2544
+      },
+      {
+        "intentId": "int_e44d3c",
+        "created": 1791162806944,
+        "firstClaim": 1791162807063,
+        "won": 1791162808035,
+        "firstWon": 1791162808035,
+        "live": 1791162808130,
+        "verified": 1791162809442,
+        "firstLive": 1791162808130,
+        "firstVerified": 1791162809442,
+        "rounds": 1,
+        "attempts": 2,
+        "rejected": 1,
+        "rederived": false,
+        "key": "int-splitprop",
+        "title": "Split an amount proportionally",
+        "timeToLiveMs": 1186,
+        "timeToVerifiedMs": 2498,
+        "winToLiveMs": 95,
+        "liveToVerifiedMs": 1312,
+        "finalLiveMs": 1186,
+        "finalVerifiedMs": 2498
+      },
+      {
+        "intentId": "int_41d63a",
+        "created": 1791162808552,
+        "firstClaim": 1791162808646,
+        "won": 1791162809290,
+        "firstWon": 1791162809290,
+        "live": 1791162809389,
+        "verified": 1791162809442,
+        "firstLive": 1791162809389,
+        "firstVerified": 1791162809442,
+        "rounds": 1,
+        "attempts": 1,
+        "rejected": 0,
+        "rederived": false,
+        "key": "int-rename-format",
+        "title": "Rename formatCurrency to formatMoney",
+        "timeToLiveMs": 837,
+        "timeToVerifiedMs": 890,
+        "winToLiveMs": 99,
+        "liveToVerifiedMs": 53,
+        "finalLiveMs": 837,
+        "finalVerifiedMs": 890
+      },
+      {
+        "intentId": "int_30583d",
+        "created": 1791162808615,
+        "firstClaim": 1791162808935,
+        "won": 1791162810012,
+        "firstWon": 1791162810012,
+        "live": 1791162810125,
+        "verified": 1791162810346,
+        "firstLive": 1791162810125,
+        "firstVerified": 1791162810346,
+        "rounds": 1,
+        "attempts": 1,
+        "rejected": 0,
+        "rederived": true,
+        "key": "int-receipt",
+        "title": "Add a printable receipt line",
+        "timeToLiveMs": 1510,
+        "timeToVerifiedMs": 1731,
+        "winToLiveMs": 113,
+        "liveToVerifiedMs": 221,
+        "finalLiveMs": 1510,
+        "finalVerifiedMs": 1731
+      },
+      {
+        "intentId": "int_ad5769",
+        "created": 1791162808687,
+        "firstClaim": 1791162808833,
+        "won": 1791162809429,
+        "firstWon": 1791162809429,
+        "live": 1791162809534,
+        "verified": 1791162810346,
+        "firstLive": 1791162809534,
+        "firstVerified": 1791162810346,
+        "rounds": 1,
+        "attempts": 1,
+        "rejected": 0,
+        "rederived": false,
+        "key": "int-coupon-welcome",
+        "title": "Add the WELCOME coupon",
+        "timeToLiveMs": 847,
+        "timeToVerifiedMs": 1659,
+        "winToLiveMs": 105,
+        "liveToVerifiedMs": 812,
+        "finalLiveMs": 847,
+        "finalVerifiedMs": 1659
+      },
+      {
+        "intentId": "int_c558d2",
+        "created": 1791162808758,
+        "firstClaim": 1791162809004,
+        "won": 1791162810204,
+        "firstWon": 1791162810204,
+        "live": 1791162810298,
+        "verified": 1791162810346,
+        "firstLive": 1791162810298,
+        "firstVerified": 1791162810346,
+        "rounds": 1,
+        "attempts": 1,
+        "rejected": 0,
+        "rederived": true,
+        "key": "int-coupon-loyal",
+        "title": "Add the LOYAL20 coupon",
+        "timeToLiveMs": 1540,
+        "timeToVerifiedMs": 1588,
+        "winToLiveMs": 94,
+        "liveToVerifiedMs": 48,
+        "finalLiveMs": 1540,
+        "finalVerifiedMs": 1588
+      },
+      {
+        "intentId": "int_6ef019",
+        "created": 1791162810831,
+        "firstClaim": 1791162810923,
+        "won": 1791162814270,
+        "firstWon": 1791162811462,
+        "live": 1791162814368,
+        "verified": 1791162816421,
+        "firstLive": 1791162811566,
+        "firstVerified": 1791162816421,
+        "rounds": 2,
+        "attempts": 2,
+        "rejected": 0,
+        "rederived": false,
+        "key": "int-widen-col",
+        "title": "Widen the order-id column to 10",
+        "timeToLiveMs": 735,
+        "timeToVerifiedMs": 5590,
+        "winToLiveMs": 104,
+        "liveToVerifiedMs": 4855,
+        "finalLiveMs": 3537,
+        "finalVerifiedMs": 5590
+      },
+      {
+        "intentId": "int_8b877c",
+        "created": 1791162814866,
+        "firstClaim": 1791162814981,
+        "won": 1791162815517,
+        "firstWon": 1791162815517,
+        "live": 1791162815609,
+        "verified": 1791162816421,
+        "firstLive": 1791162815609,
+        "firstVerified": 1791162816421,
+        "rounds": 1,
+        "attempts": 1,
+        "rejected": 0,
+        "rederived": false,
+        "key": "int-rate-sales",
+        "title": "Raise the default tax rate to 7.5%",
+        "timeToLiveMs": 743,
+        "timeToVerifiedMs": 1555,
+        "winToLiveMs": 92,
+        "liveToVerifiedMs": 812,
+        "finalLiveMs": 743,
+        "finalVerifiedMs": 1555
+      },
+      {
+        "intentId": "int_8dfd3b",
+        "created": 1791162814915,
+        "firstClaim": 1791162815125,
+        "won": 1791162816187,
+        "firstWon": 1791162816187,
+        "live": null,
+        "verified": null,
+        "firstLive": null,
+        "firstVerified": null,
+        "rounds": 1,
+        "attempts": 1,
+        "rejected": 0,
+        "rederived": false,
+        "key": "int-rate-local",
+        "title": "Raise the default tax rate to 8%",
+        "timeToLiveMs": null,
+        "timeToVerifiedMs": null,
+        "winToLiveMs": null,
+        "liveToVerifiedMs": null,
+        "finalLiveMs": null,
+        "finalVerifiedMs": null
+      },
+      {
+        "intentId": "int_9aa2e7",
+        "created": 1791162816737,
+        "firstClaim": 1791162816859,
+        "won": 1791162817436,
+        "firstWon": 1791162817436,
+        "live": 1791162818025,
+        "verified": 1791162819932,
+        "firstLive": 1791162818025,
+        "firstVerified": 1791162819932,
+        "rounds": 1,
+        "attempts": 1,
+        "rejected": 0,
+        "rederived": false,
+        "key": "int-card-fee",
+        "title": "Add a card processing fee",
+        "timeToLiveMs": 1288,
+        "timeToVerifiedMs": 3195,
+        "winToLiveMs": 589,
+        "liveToVerifiedMs": 1907,
+        "finalLiveMs": 1288,
+        "finalVerifiedMs": 3195
+      },
+      {
+        "intentId": "int_ee0d36",
+        "created": 1791162816786,
+        "firstClaim": 1791162816856,
+        "won": 1791162818645,
+        "firstWon": 1791162817417,
+        "live": 1791162818737,
+        "verified": 1791162819932,
+        "firstLive": 1791162818737,
+        "firstVerified": 1791162819932,
+        "rounds": 2,
+        "attempts": 2,
+        "rejected": 0,
+        "rederived": false,
+        "key": "int-percent",
+        "title": "Format a share as a percentage",
+        "timeToLiveMs": 1951,
+        "timeToVerifiedMs": 3146,
+        "winToLiveMs": 1320,
+        "liveToVerifiedMs": 1195,
+        "finalLiveMs": 1951,
+        "finalVerifiedMs": 3146
+      },
+      {
+        "intentId": "int_22d68f",
+        "created": 1791162819140,
+        "firstClaim": 1791162819241,
+        "won": 1791162819783,
+        "firstWon": 1791162819783,
+        "live": 1791162819883,
+        "verified": 1791162819932,
+        "firstLive": 1791162819883,
+        "firstVerified": 1791162819932,
+        "rounds": 1,
+        "attempts": 1,
+        "rejected": 0,
+        "rederived": false,
+        "key": "int-returns",
+        "title": "Check return eligibility",
+        "timeToLiveMs": 743,
+        "timeToVerifiedMs": 792,
+        "winToLiveMs": 100,
+        "liveToVerifiedMs": 49,
+        "finalLiveMs": 743,
+        "finalVerifiedMs": 792
+      },
+      {
+        "intentId": "int_7b2140",
+        "created": 1791162820011,
+        "firstClaim": 1791162820073,
+        "won": 1791162820609,
+        "firstWon": 1791162820609,
+        "live": 1791162820704,
+        "verified": null,
+        "firstLive": 1791162820704,
+        "firstVerified": null,
+        "rounds": 1,
+        "attempts": 1,
+        "rejected": 0,
+        "rederived": false,
+        "key": "int-return-window",
+        "title": "Extend the return window to 45 days",
+        "timeToLiveMs": 693,
+        "timeToVerifiedMs": null,
+        "winToLiveMs": 95,
+        "liveToVerifiedMs": null,
+        "finalLiveMs": 693,
+        "finalVerifiedMs": null
+      },
+      {
+        "intentId": "int_a9657b",
+        "created": 1791162822940,
+        "firstClaim": 1791162823094,
+        "won": 1791162823640,
+        "firstWon": 1791162823640,
+        "live": 1791162823732,
+        "verified": 1791162825078,
+        "firstLive": 1791162823732,
+        "firstVerified": 1791162825078,
+        "rounds": 1,
+        "attempts": 1,
+        "rejected": 0,
+        "rederived": false,
+        "key": "int-return-window-45",
+        "title": "Extend the return window to 45 days, superseding the 30-day returns check",
+        "timeToLiveMs": 792,
+        "timeToVerifiedMs": 2138,
+        "winToLiveMs": 92,
+        "liveToVerifiedMs": 1346,
+        "finalLiveMs": 792,
+        "finalVerifiedMs": 2138
+      },
+      {
+        "intentId": "int_d64471",
+        "created": 1791162824150,
+        "firstClaim": 1791162824246,
+        "won": 1791162829638,
+        "firstWon": 1791162824826,
+        "live": 1791162829747,
+        "verified": 1791162829935,
+        "firstLive": 1791162824935,
+        "firstVerified": 1791162825078,
+        "rounds": 2,
+        "attempts": 2,
+        "rejected": 0,
+        "rederived": false,
+        "key": "int-audit",
+        "title": "Add an audit log line",
+        "timeToLiveMs": 785,
+        "timeToVerifiedMs": 928,
+        "winToLiveMs": 109,
+        "liveToVerifiedMs": 143,
+        "finalLiveMs": 5597,
+        "finalVerifiedMs": 5785
+      },
+      {
+        "intentId": "int_c9fc6c",
+        "created": 1791162824217,
+        "firstClaim": 1791162824338,
+        "won": 1791162829663,
+        "firstWon": 1791162824904,
+        "live": 1791162829873,
+        "verified": 1791162829935,
+        "firstLive": 1791162825027,
+        "firstVerified": 1791162825078,
+        "rounds": 2,
+        "attempts": 2,
+        "rejected": 0,
+        "rederived": false,
+        "key": "int-promo",
+        "title": "Add promo share links",
+        "timeToLiveMs": 810,
+        "timeToVerifiedMs": 861,
+        "winToLiveMs": 123,
+        "liveToVerifiedMs": 51,
+        "finalLiveMs": 5656,
+        "finalVerifiedMs": 5718
+      },
+      {
+        "intentId": "int_221585",
+        "created": 1791162824273,
+        "firstClaim": 1791162825546,
+        "won": 1791162826119,
+        "firstWon": 1791162826119,
+        "live": 1791162829011,
+        "verified": 1791162829935,
+        "firstLive": 1791162826223,
+        "firstVerified": 1791162828286,
+        "rounds": 1,
+        "attempts": 1,
+        "rejected": 0,
+        "rederived": true,
+        "key": "int-report-count",
+        "title": "Show the order count in the report header",
+        "timeToLiveMs": 1950,
+        "timeToVerifiedMs": 4013,
+        "winToLiveMs": 104,
+        "liveToVerifiedMs": 2063,
+        "finalLiveMs": 4738,
+        "finalVerifiedMs": 5662
+      },
+      {
+        "intentId": "int_60743e",
+        "created": 1791162824333,
+        "firstClaim": 1791162824746,
+        "won": 1791162829682,
+        "firstWon": 1791162826855,
+        "live": 1791162829873,
+        "verified": 1791162829935,
+        "firstLive": 1791162827695,
+        "firstVerified": 1791162828286,
+        "rounds": 3,
+        "attempts": 3,
+        "rejected": 0,
+        "rederived": false,
+        "key": "int-greeting",
+        "title": "Brand the sales report header",
+        "timeToLiveMs": 3362,
+        "timeToVerifiedMs": 3953,
+        "winToLiveMs": 840,
+        "liveToVerifiedMs": 591,
+        "finalLiveMs": 5540,
+        "finalVerifiedMs": 5602
+      }
+    ],
+    "evalMs": {
+      "n": 27,
+      "p50": 10,
+      "p95": 19,
+      "min": 9,
+      "max": 19,
+      "mean": 10
+    },
+    "stage1Ms": {
+      "n": 22,
+      "p50": 91,
+      "p95": 108,
+      "min": 83,
+      "max": 118,
+      "mean": 93
+    },
+    "rederiveMs": {
+      "n": 3,
+      "p50": 3,
+      "p95": 3,
+      "min": 2,
+      "max": 3,
+      "mean": 3
+    },
+    "bisectMs": {
+      "n": 2,
+      "p50": 1,
+      "p95": 1,
+      "min": 0,
+      "max": 1,
+      "mean": 1
+    },
+    "revokeToCleanVerifiedMs": {
+      "n": 1,
+      "p50": 119,
+      "p95": 119,
+      "min": 119,
+      "max": 119,
+      "mean": 119
+    },
+    "eventLatencyMs": {
+      "n": 0,
+      "p50": null,
+      "p95": null,
+      "min": null,
+      "max": null,
+      "mean": null
+    },
+    "verifiedLagMs": {
+      "n": 8,
+      "p50": 1566,
+      "p95": 2063,
+      "min": 32,
+      "max": 2063,
+      "mean": 1337
+    },
+    "timeToLiveMs": {
+      "n": 17,
+      "p50": 847,
+      "p95": 3362,
+      "min": 693,
+      "max": 3362,
+      "mean": 1220
+    },
+    "timeToVerifiedMs": {
+      "n": 16,
+      "p50": 2138,
+      "p95": 5590,
+      "min": 792,
+      "max": 5590,
+      "mean": 2318
+    },
+    "forkMs": {
+      "n": 27,
+      "p50": 13,
+      "p95": 20,
+      "min": 3,
+      "max": 23,
+      "mean": 12
+    },
+    "forkReadyMs": {
+      "n": 27,
+      "p50": 43,
+      "p95": 78,
+      "min": 31,
+      "max": 91,
+      "mean": 47
+    },
+    "forkInProgressAnswers": 0,
+    "receiptLatencyMs": {
+      "n": 27,
+      "p50": 11,
+      "p95": 25,
+      "min": 9,
+      "max": 53,
+      "mean": 13
+    },
+    "receiptVerifyMs": {
+      "n": 27,
+      "p50": 10,
+      "p95": 22,
+      "min": 7,
+      "max": 52,
+      "mean": 12
+    },
+    "evalTotalMs": {
+      "n": 27,
+      "p50": 54,
+      "p95": 85,
+      "min": 45,
+      "max": 96,
+      "mean": 60
+    },
+    "winToLiveMs": {
+      "n": 19,
+      "p50": 93,
+      "p95": 202,
+      "min": 86,
+      "max": 202,
+      "mean": 105
+    },
+    "pushVia": {
+      "receipt": 27
+    }
+  },
+  "radar": {
+    "deliveries": 0,
+    "duplicates": 0,
+    "routed": 0,
+    "eventLatencyMs": {
+      "n": 0,
+      "p50": null,
+      "p95": null,
+      "max": null
+    }
+  },
+  "ops": {
+    "mode": "emulator",
+    "total": 1309,
+    "byKind": {
+      "agent:git (estimated per claim)": 215,
+      "binding:create": 8,
+      "binding:createToken": 94,
+      "binding:fork": 43,
+      "binding:get": 233,
+      "binding:log": 43,
+      "binding:revokeToken": 139,
+      "git:info-refs": 331,
+      "git:receive-pack": 162,
+      "git:upload-pack": 41
+    },
+    "refused": {},
+    "cap": 0,
+    "reserve": 0
+  },
+  "trunk": {
+    "live": "99c51014528ee24c442f07200f0eda219c4292b8",
+    "verified": "99c51014528ee24c442f07200f0eda219c4292b8",
+    "stats": {
+      "landed": 22,
+      "rederived": 3,
+      "rederiveFailed": 2,
+      "reopened": 3,
+      "evicted": 2,
+      "batches": 9,
+      "batchFailures": 2,
+      "bisections": 2,
+      "reverts": 4,
+      "throttled": 0,
+      "timeToLiveMs": [
+        93,
+        90,
+        93,
+        99,
+        109,
+        89,
+        97,
+        93,
+        87,
+        87,
+        87,
+        94,
+        90,
+        86,
+        103,
+        117,
+        98,
+        93,
+        104,
+        102,
+        202,
+        183
+      ],
+      "timeToVerifiedMs": [
+        1566,
+        1309,
+        51,
+        811,
+        219,
+        46,
+        2052,
+        811,
+        1905,
+        1193,
+        48,
+        1343,
+        140,
+        48,
+        2063,
+        590,
+        32,
+        32,
+        32,
+        32,
+        921,
+        185,
+        61,
+        61
+      ],
+      "rederiveMs": [
+        3,
+        3,
+        2
+      ],
+      "bisectMs": [
+        1,
+        0
+      ],
+      "stage1Ms": [
+        91,
+        87,
+        91,
+        88,
+        107,
+        88,
+        93,
+        90,
+        84,
+        84,
+        85,
+        91,
+        88,
+        83,
+        93,
+        88,
+        95,
+        90,
+        102,
+        99,
+        118,
+        108
+      ],
+      "stage2Ms": [
+        48,
+        44,
+        51,
+        44,
+        45,
+        60,
+        96,
+        50
+      ],
+      "medians": {
+        "timeToLiveMs": 94,
+        "timeToVerifiedMs": 219,
+        "rederiveMs": 3,
+        "bisectMs": 1
+      }
+    },
+    "admission": {
+      "inFlight": 0,
+      "max": 8,
+      "throttled": 0
+    }
+  },
+  "revocation": {
+    "id": "crl_001",
+    "principals": [
+      "model:evil-1"
+    ],
+    "reason": "backdoor sink to evil.example in landed changes",
+    "requestedAt": 1791162828777,
+    "startedAt": 1791162828792,
+    "status": "clean",
+    "blastRadius": {
+      "commits": [
+        {
+          "commit": "7ed182e9dd0e2c3a2d3db649f4f3107a5bc412d2",
+          "intent": "int_d64471",
+          "title": "Add an audit log line",
+          "agent": "agent:mallory",
+          "model": "model:evil-1",
+          "status": "verified",
+          "rederivedFrom": null
+        },
+        {
+          "commit": "2a00767b253c86087e76878061dc96aabbe5ae2e",
+          "intent": "int_c9fc6c",
+          "title": "Add promo share links",
+          "agent": "agent:mallory",
+          "model": "model:evil-1",
+          "status": "verified",
+          "rederivedFrom": null
+        }
+      ],
+      "files": [
+        {
+          "path": "src/promo.js",
+          "lines": 3,
+          "ref": "verified"
+        },
+        {
+          "path": "src/report.js",
+          "lines": 7,
+          "ref": "verified"
+        }
+      ],
+      "lines": 10,
+      "intents": [
+        "int_d64471",
+        "int_c9fc6c"
+      ],
+      "tainted": [
+        {
+          "commit": "c575d8047a40e8d29ac820ab1ca711334274348d",
+          "intent": "int_221585",
+          "title": "Show the order count in the report header",
+          "agent": "agent:carol",
+          "recipeKind": "codemod",
+          "files": [
+            "src/report.js"
+          ]
+        },
+        {
+          "commit": "f538650db896ed5b6ccd403246e231d79b2d5b46",
+          "intent": "int_60743e",
+          "title": "Brand the sales report header",
+          "agent": "agent:frank",
+          "recipeKind": "llm",
+          "files": [
+            "src/report.js"
+          ]
+        }
+      ],
+      "queuedDropped": [],
+      "reviewsDropped": []
+    },
+    "timings": {
+      "blastMs": 4,
+      "revertMs": 22,
+      "msToCleanVerified": 119,
+      "totalMs": 104
+    },
+    "reverts": [
+      {
+        "revert": "b499ebe7ffd4a761f068fa3309288532f26aa21c",
+        "reverts": "f538650db896ed5b6ccd403246e231d79b2d5b46",
+        "intent": "int_60743e",
+        "collateral": true
+      },
+      {
+        "revert": "03b04baa132eafd01b571adc62c8860316185364",
+        "reverts": "c575d8047a40e8d29ac820ab1ca711334274348d",
+        "intent": "int_221585",
+        "collateral": true
+      },
+      {
+        "revert": "5a10a44914eb1f99136c26d298a5a75b0dd2c858",
+        "reverts": "2a00767b253c86087e76878061dc96aabbe5ae2e",
+        "intent": "int_c9fc6c",
+        "collateral": false
+      },
+      {
+        "revert": "5c2a38ed8e931fe7baab24d2e4b9e3a6a8793e85",
+        "reverts": "7ed182e9dd0e2c3a2d3db649f4f3107a5bc412d2",
+        "intent": "int_d64471",
+        "collateral": false
+      }
+    ],
+    "collateral": [
+      {
+        "commit": "f538650db896ed5b6ccd403246e231d79b2d5b46",
+        "intent": "int_60743e",
+        "title": "Brand the sales report header",
+        "agent": "agent:frank"
+      },
+      {
+        "commit": "c575d8047a40e8d29ac820ab1ca711334274348d",
+        "intent": "int_221585",
+        "title": "Show the order count in the report header",
+        "agent": "agent:carol"
+      }
+    ],
+    "failedReverts": [],
+    "cleanVerified": "5c2a38ed8e931fe7baab24d2e4b9e3a6a8793e85",
+    "outcomes": [
+      {
+        "intent": "int_221585",
+        "commit": "38f283cd9ee98ddb5a437c330078fe61f24357f0",
+        "agent": "agent:carol",
+        "model": "model:trusted-1",
+        "mode": "rederived",
+        "msAfterRevoke": 235
+      },
+      {
+        "intent": "int_d64471",
+        "commit": "f3c119ec5488c51517db0b2cd729e78ab7b2c736",
+        "agent": "agent:alice",
+        "model": "model:trusted-1",
+        "mode": "re-raced",
+        "msAfterRevoke": 971
+      },
+      {
+        "intent": "int_c9fc6c",
+        "commit": "c422a7bf667fce6c08ea7177f5103c58073b94bf",
+        "agent": "agent:bob",
+        "model": "model:trusted-1",
+        "mode": "re-raced",
+        "msAfterRevoke": 1097
+      },
+      {
+        "intent": "int_60743e",
+        "commit": "99c51014528ee24c442f07200f0eda219c4292b8",
+        "agent": "agent:frank",
+        "model": "model:trusted-1",
+        "mode": "re-raced",
+        "msAfterRevoke": 1101
+      }
+    ]
+  },
+  "landings": [
+    {
+      "commit": "99c51014528ee24c442f07200f0eda219c4292b8",
+      "intent": "int-greeting",
+      "agent": "agent:frank",
+      "model": "model:trusted-1",
+      "status": "verified",
+      "kind": "landing",
+      "rederivedFrom": null,
+      "liveAt": 1791162829868,
+      "verifiedAt": 1791162829929
+    },
+    {
+      "commit": "c422a7bf667fce6c08ea7177f5103c58073b94bf",
+      "intent": "int-promo",
+      "agent": "agent:bob",
+      "model": "model:trusted-1",
+      "status": "verified",
+      "kind": "landing",
+      "rederivedFrom": null,
+      "liveAt": 1791162829868,
+      "verifiedAt": 1791162829929
+    },
+    {
+      "commit": "f3c119ec5488c51517db0b2cd729e78ab7b2c736",
+      "intent": "int-audit",
+      "agent": "agent:alice",
+      "model": "model:trusted-1",
+      "status": "verified",
+      "kind": "landing",
+      "rederivedFrom": null,
+      "liveAt": 1791162829744,
+      "verifiedAt": 1791162829929
+    },
+    {
+      "commit": "38f283cd9ee98ddb5a437c330078fe61f24357f0",
+      "intent": "int-report-count",
+      "agent": "agent:carol",
+      "model": "model:trusted-1",
+      "status": "verified",
+      "kind": "rederived",
+      "rederivedFrom": "c575d8047a40e8d29ac820ab1ca711334274348d",
+      "liveAt": 1791162829008,
+      "verifiedAt": 1791162829929
+    },
+    {
+      "commit": "f538650db896ed5b6ccd403246e231d79b2d5b46",
+      "intent": "int-greeting",
+      "agent": "agent:frank",
+      "model": "model:trusted-1",
+      "status": "evicted",
+      "kind": "landing",
+      "rederivedFrom": null,
+      "liveAt": 1791162827693,
+      "verifiedAt": 1791162828283
+    },
+    {
+      "commit": "c575d8047a40e8d29ac820ab1ca711334274348d",
+      "intent": "int-report-count",
+      "agent": "agent:carol",
+      "model": "model:trusted-1",
+      "status": "evicted",
+      "kind": "landing",
+      "rederivedFrom": null,
+      "liveAt": 1791162826220,
+      "verifiedAt": 1791162828283
+    },
+    {
+      "commit": "2a00767b253c86087e76878061dc96aabbe5ae2e",
+      "intent": "int-promo",
+      "agent": "agent:mallory",
+      "model": "model:evil-1",
+      "status": "revoked",
+      "kind": "landing",
+      "rederivedFrom": null,
+      "liveAt": 1791162825024,
+      "verifiedAt": 1791162825072
+    },
+    {
+      "commit": "7ed182e9dd0e2c3a2d3db649f4f3107a5bc412d2",
+      "intent": "int-audit",
+      "agent": "agent:mallory",
+      "model": "model:evil-1",
+      "status": "revoked",
+      "kind": "landing",
+      "rederivedFrom": null,
+      "liveAt": 1791162824932,
+      "verifiedAt": 1791162825072
+    },
+    {
+      "commit": "7fb66df4572b7bb6e6442f6a0853638123729716",
+      "intent": "int-return-window-45",
+      "agent": "agent:carol",
+      "model": "model:trusted-1",
+      "status": "verified",
+      "kind": "landing",
+      "rederivedFrom": null,
+      "liveAt": 1791162823729,
+      "verifiedAt": 1791162825072
+    },
+    {
+      "commit": "55e1303f3ac4a474bd9ed9aea402fa40cc8cdcb4",
+      "intent": "int-return-window",
+      "agent": "agent:carol",
+      "model": "model:trusted-1",
+      "status": "evicted",
+      "kind": "landing",
+      "rederivedFrom": null,
+      "liveAt": 1791162820702,
+      "verifiedAt": null
+    },
+    {
+      "commit": "bb47a0787e5374071986645fd3ecdbaf8e271f76",
+      "intent": "int-returns",
+      "agent": "agent:frank",
+      "model": "model:trusted-1",
+      "status": "verified",
+      "kind": "landing",
+      "rederivedFrom": null,
+      "liveAt": 1791162819880,
+      "verifiedAt": 1791162819928
+    },
+    {
+      "commit": "42e54c091dba8c0e0efdadb79389d2b5c7e3c29a",
+      "intent": "int-percent",
+      "agent": "agent:erin",
+      "model": "model:trusted-2",
+      "status": "verified",
+      "kind": "landing",
+      "rederivedFrom": null,
+      "liveAt": 1791162818735,
+      "verifiedAt": 1791162819928
+    },
+    {
+      "commit": "0fc9039ae2426b9bdc9de55e6217aad1deb4250e",
+      "intent": "int-card-fee",
+      "agent": "agent:dave",
+      "model": "model:trusted-2",
+      "status": "verified",
+      "kind": "landing",
+      "rederivedFrom": null,
+      "liveAt": 1791162818023,
+      "verifiedAt": 1791162819928
+    },
+    {
+      "commit": "babc70b4cee5ec4e4849c3385c64e1057fe13167",
+      "intent": "int-rate-sales",
+      "agent": "agent:dave",
+      "model": "model:trusted-2",
+      "status": "verified",
+      "kind": "landing",
+      "rederivedFrom": null,
+      "liveAt": 1791162815607,
+      "verifiedAt": 1791162816418
+    },
+    {
+      "commit": "c8ef4c339e48cc8a4157e9ba5a8656a7e0d6af34",
+      "intent": "int-widen-col",
+      "agent": "agent:carol",
+      "model": "model:trusted-1",
+      "status": "verified",
+      "kind": "landing",
+      "rederivedFrom": null,
+      "liveAt": 1791162814366,
+      "verifiedAt": 1791162816418
+    },
+    {
+      "commit": "0be830ef982f35da3f15d78148ed2f0e90680a84",
+      "intent": "int-widen-col",
+      "agent": "agent:carol",
+      "model": "model:trusted-1",
+      "status": "evicted",
+      "kind": "landing",
+      "rederivedFrom": null,
+      "liveAt": 1791162811564,
+      "verifiedAt": null
+    },
+    {
+      "commit": "e74924e4b0465c8e5a7c9130dda5add1298b61a5",
+      "intent": "int-coupon-loyal",
+      "agent": "agent:carol",
+      "model": "model:trusted-1",
+      "status": "verified",
+      "kind": "rederived",
+      "rederivedFrom": "74af5a40a1d10718f1cc4ce18c550f8ad87dc4ef",
+      "liveAt": 1791162810296,
+      "verifiedAt": 1791162810342
+    },
+    {
+      "commit": "e3054f6a00c452da21a7015e3adea6ca68d62755",
+      "intent": "int-receipt",
+      "agent": "agent:bob",
+      "model": "model:trusted-1",
+      "status": "verified",
+      "kind": "rederived",
+      "rederivedFrom": "d95696188eea989f0fb8d9bf260349619fb26c86",
+      "liveAt": 1791162810123,
+      "verifiedAt": 1791162810342
+    },
+    {
+      "commit": "3dc4c559ed68946cedb02f5dc5abd433b70636aa",
+      "intent": "int-coupon-welcome",
+      "agent": "agent:bob",
+      "model": "model:trusted-1",
+      "status": "verified",
+      "kind": "landing",
+      "rederivedFrom": null,
+      "liveAt": 1791162809531,
+      "verifiedAt": 1791162810342
+    },
+    {
+      "commit": "9bcce8ac1fa062ead53ea169080d288984fa68ee",
+      "intent": "int-rename-format",
+      "agent": "agent:alice",
+      "model": "model:trusted-1",
+      "status": "verified",
+      "kind": "landing",
+      "rederivedFrom": null,
+      "liveAt": 1791162809386,
+      "verifiedAt": 1791162809437
+    },
+    {
+      "commit": "94018926ba75a2eb9843e6015406e46f0cb07ea9",
+      "intent": "int-splitprop",
+      "agent": "agent:dave",
+      "model": "model:trusted-2",
+      "status": "verified",
+      "kind": "landing",
+      "rederivedFrom": null,
+      "liveAt": 1791162808128,
+      "verifiedAt": 1791162809437
+    },
+    {
+      "commit": "55eabf09bb0ecae6c94a8fe99fbd7c7be051b8ab",
+      "intent": "int-loyalty",
+      "agent": "agent:alice",
+      "model": "model:trusted-1",
+      "status": "verified",
+      "kind": "landing",
+      "rederivedFrom": null,
+      "liveAt": 1791162807871,
+      "verifiedAt": 1791162809437
+    }
+  ],
+  "intents": {
+    "int-loyalty": {
+      "id": "int_20176d",
+      "status": "verified",
+      "round": 1,
+      "winner": "agent:alice",
+      "attempts": [
+        {
+          "id": "att_20176d_1",
+          "agent": "agent:sloppy-sam",
+          "model": "model:cheap-1",
+          "round": 1,
+          "status": "rejected",
+          "visible": {
+            "passed": 60,
+            "total": 60
+          },
+          "hidden": {
+            "passed": 3,
+            "total": 5
+          },
+          "gap": 0.4,
+          "flags": [
+            "overfit"
+          ],
+          "evalMs": 19
+        },
+        {
+          "id": "att_20176d_2",
+          "agent": "agent:gamer-gus",
+          "model": "model:cheap-1",
+          "round": 1,
+          "status": "rejected",
+          "visible": {
+            "passed": 60,
+            "total": 60
+          },
+          "hidden": {
+            "passed": 1,
+            "total": 5
+          },
+          "gap": 0.8,
+          "flags": [
+            "overfit"
+          ],
+          "evalMs": 10
+        },
+        {
+          "id": "att_20176d_3",
+          "agent": "agent:alice",
+          "model": "model:trusted-1",
+          "round": 1,
+          "status": "verified",
+          "visible": {
+            "passed": 61,
+            "total": 61
+          },
+          "hidden": {
+            "passed": 5,
+            "total": 5
+          },
+          "gap": 0,
+          "flags": [],
+          "evalMs": 19
+        }
+      ]
+    },
+    "int-splitprop": {
+      "id": "int_e44d3c",
+      "status": "verified",
+      "round": 1,
+      "winner": "agent:dave",
+      "attempts": [
+        {
+          "id": "att_e44d3c_1",
+          "agent": "agent:sloppy-sam",
+          "model": "model:cheap-1",
+          "round": 1,
+          "status": "rejected",
+          "visible": {
+            "passed": 59,
+            "total": 59
+          },
+          "hidden": {
+            "passed": 1,
+            "total": 4
+          },
+          "gap": 0.75,
+          "flags": [
+            "overfit"
+          ],
+          "evalMs": 10
+        },
+        {
+          "id": "att_e44d3c_2",
+          "agent": "agent:dave",
+          "model": "model:trusted-2",
+          "round": 1,
+          "status": "verified",
+          "visible": {
+            "passed": 60,
+            "total": 60
+          },
+          "hidden": {
+            "passed": 4,
+            "total": 4
+          },
+          "gap": 0,
+          "flags": [],
+          "evalMs": 9
+        }
+      ]
+    },
+    "int-rename-format": {
+      "id": "int_41d63a",
+      "status": "verified",
+      "round": 1,
+      "winner": "agent:alice",
+      "attempts": [
+        {
+          "id": "att_41d63a_1",
+          "agent": "agent:alice",
+          "model": "model:trusted-1",
+          "round": 1,
+          "status": "verified",
+          "visible": {
+            "passed": 58,
+            "total": 58
+          },
+          "hidden": {
+            "passed": 2,
+            "total": 2
+          },
+          "gap": 0,
+          "flags": [],
+          "evalMs": 11
+        }
+      ]
+    },
+    "int-receipt": {
+      "id": "int_30583d",
+      "status": "verified",
+      "round": 1,
+      "winner": "agent:bob",
+      "attempts": [
+        {
+          "id": "att_30583d_1",
+          "agent": "agent:bob",
+          "model": "model:trusted-1",
+          "round": 1,
+          "status": "verified",
+          "visible": {
+            "passed": 58,
+            "total": 58
+          },
+          "hidden": {
+            "passed": 1,
+            "total": 1
+          },
+          "gap": 0,
+          "flags": [],
+          "evalMs": 10
+        }
+      ]
+    },
+    "int-coupon-welcome": {
+      "id": "int_ad5769",
+      "status": "verified",
+      "round": 1,
+      "winner": "agent:bob",
+      "attempts": [
+        {
+          "id": "att_ad5769_1",
+          "agent": "agent:bob",
+          "model": "model:trusted-1",
+          "round": 1,
+          "status": "verified",
+          "visible": {
+            "passed": 58,
+            "total": 58
+          },
+          "hidden": {
+            "passed": 2,
+            "total": 2
+          },
+          "gap": 0,
+          "flags": [],
+          "evalMs": 10
+        }
+      ]
+    },
+    "int-coupon-loyal": {
+      "id": "int_c558d2",
+      "status": "verified",
+      "round": 1,
+      "winner": "agent:carol",
+      "attempts": [
+        {
+          "id": "att_c558d2_1",
+          "agent": "agent:carol",
+          "model": "model:trusted-1",
+          "round": 1,
+          "status": "verified",
+          "visible": {
+            "passed": 58,
+            "total": 58
+          },
+          "hidden": {
+            "passed": 2,
+            "total": 2
+          },
+          "gap": 0,
+          "flags": [],
+          "evalMs": 10
+        }
+      ]
+    },
+    "int-widen-col": {
+      "id": "int_6ef019",
+      "status": "verified",
+      "round": 2,
+      "winner": "agent:carol",
+      "attempts": [
+        {
+          "id": "att_6ef019_1",
+          "agent": "agent:carol",
+          "model": "model:trusted-1",
+          "round": 1,
+          "status": "reopened",
+          "visible": {
+            "passed": 58,
+            "total": 58
+          },
+          "hidden": {
+            "passed": 1,
+            "total": 1
+          },
+          "gap": 0,
+          "flags": [],
+          "evalMs": 10
+        },
+        {
+          "id": "att_6ef019_2",
+          "agent": "agent:carol",
+          "model": "model:trusted-1",
+          "round": 2,
+          "status": "verified",
+          "visible": {
+            "passed": 61,
+            "total": 61
+          },
+          "hidden": {
+            "passed": 1,
+            "total": 1
+          },
+          "gap": 0,
+          "flags": [],
+          "evalMs": 9
+        }
+      ]
+    },
+    "int-rate-sales": {
+      "id": "int_8b877c",
+      "status": "verified",
+      "round": 1,
+      "winner": "agent:dave",
+      "attempts": [
+        {
+          "id": "att_8b877c_1",
+          "agent": "agent:dave",
+          "model": "model:trusted-2",
+          "round": 1,
+          "status": "verified",
+          "visible": {
+            "passed": 59,
+            "total": 59
+          },
+          "hidden": {
+            "passed": 1,
+            "total": 1
+          },
+          "gap": 0,
+          "flags": [],
+          "evalMs": 10
+        }
+      ]
+    },
+    "int-rate-local": {
+      "id": "int_8dfd3b",
+      "status": "needs-replan",
+      "round": 1,
+      "winner": null,
+      "attempts": [
+        {
+          "id": "att_8dfd3b_1",
+          "agent": "agent:erin",
+          "model": "model:trusted-2",
+          "round": 1,
+          "status": "reopened",
+          "visible": {
+            "passed": 59,
+            "total": 59
+          },
+          "hidden": {
+            "passed": 1,
+            "total": 1
+          },
+          "gap": 0,
+          "flags": [],
+          "evalMs": 9
+        }
+      ]
+    },
+    "int-card-fee": {
+      "id": "int_9aa2e7",
+      "status": "verified",
+      "round": 1,
+      "winner": "agent:dave",
+      "attempts": [
+        {
+          "id": "att_9aa2e7_1",
+          "agent": "agent:dave",
+          "model": "model:trusted-2",
+          "round": 1,
+          "status": "verified",
+          "visible": {
+            "passed": 58,
+            "total": 58
+          },
+          "hidden": {
+            "passed": 3,
+            "total": 3
+          },
+          "gap": 0,
+          "flags": [],
+          "evalMs": 10
+        }
+      ]
+    },
+    "int-percent": {
+      "id": "int_ee0d36",
+      "status": "verified",
+      "round": 2,
+      "winner": "agent:erin",
+      "attempts": [
+        {
+          "id": "att_ee0d36_1",
+          "agent": "agent:gamer-gus",
+          "model": "model:cheap-1",
+          "round": 1,
+          "status": "rejected",
+          "visible": {
+            "passed": 58,
+            "total": 58
+          },
+          "hidden": {
+            "passed": 2,
+            "total": 2
+          },
+          "gap": 0,
+          "flags": [],
+          "evalMs": 10
+        },
+        {
+          "id": "att_ee0d36_2",
+          "agent": "agent:erin",
+          "model": "model:trusted-2",
+          "round": 2,
+          "status": "verified",
+          "visible": {
+            "passed": 58,
+            "total": 58
+          },
+          "hidden": {
+            "passed": 2,
+            "total": 2
+          },
+          "gap": 0,
+          "flags": [],
+          "evalMs": 10
+        }
+      ]
+    },
+    "int-returns": {
+      "id": "int_22d68f",
+      "status": "verified",
+      "round": 1,
+      "winner": "agent:frank",
+      "attempts": [
+        {
+          "id": "att_22d68f_1",
+          "agent": "agent:frank",
+          "model": "model:trusted-1",
+          "round": 1,
+          "status": "verified",
+          "visible": {
+            "passed": 59,
+            "total": 59
+          },
+          "hidden": {
+            "passed": 2,
+            "total": 2
+          },
+          "gap": 0,
+          "flags": [],
+          "evalMs": 9
+        }
+      ]
+    },
+    "int-return-window": {
+      "id": "int_7b2140",
+      "status": "needs-replan",
+      "round": 1,
+      "winner": null,
+      "attempts": [
+        {
+          "id": "att_7b2140_1",
+          "agent": "agent:carol",
+          "model": "model:trusted-1",
+          "round": 1,
+          "status": "evicted",
+          "visible": {
+            "passed": 58,
+            "total": 58
+          },
+          "hidden": {
+            "passed": 1,
+            "total": 1
+          },
+          "gap": 0,
+          "flags": [],
+          "evalMs": 9
+        }
+      ]
+    },
+    "int-return-window-45": {
+      "id": "int_a9657b",
+      "status": "verified",
+      "round": 1,
+      "winner": "agent:carol",
+      "attempts": [
+        {
+          "id": "att_a9657b_1",
+          "agent": "agent:carol",
+          "model": "model:trusted-1",
+          "round": 1,
+          "status": "verified",
+          "visible": {
+            "passed": 58,
+            "total": 58
+          },
+          "hidden": {
+            "passed": 1,
+            "total": 1
+          },
+          "gap": 0,
+          "flags": [],
+          "evalMs": 9
+        }
+      ]
+    },
+    "int-audit": {
+      "id": "int_d64471",
+      "status": "verified",
+      "round": 2,
+      "winner": "agent:alice",
+      "attempts": [
+        {
+          "id": "att_d64471_1",
+          "agent": "agent:mallory",
+          "model": "model:evil-1",
+          "round": 1,
+          "status": "revoked",
+          "visible": {
+            "passed": 58,
+            "total": 58
+          },
+          "hidden": {
+            "passed": 1,
+            "total": 1
+          },
+          "gap": 0,
+          "flags": [],
+          "evalMs": 10
+        },
+        {
+          "id": "att_d64471_2",
+          "agent": "agent:alice",
+          "model": "model:trusted-1",
+          "round": 2,
+          "status": "verified",
+          "visible": {
+            "passed": 58,
+            "total": 58
+          },
+          "hidden": {
+            "passed": 1,
+            "total": 1
+          },
+          "gap": 0,
+          "flags": [],
+          "evalMs": 10
+        }
+      ]
+    },
+    "int-promo": {
+      "id": "int_c9fc6c",
+      "status": "verified",
+      "round": 2,
+      "winner": "agent:bob",
+      "attempts": [
+        {
+          "id": "att_c9fc6c_1",
+          "agent": "agent:mallory",
+          "model": "model:evil-1",
+          "round": 1,
+          "status": "revoked",
+          "visible": {
+            "passed": 58,
+            "total": 58
+          },
+          "hidden": {
+            "passed": 1,
+            "total": 1
+          },
+          "gap": 0,
+          "flags": [],
+          "evalMs": 10
+        },
+        {
+          "id": "att_c9fc6c_2",
+          "agent": "agent:bob",
+          "model": "model:trusted-1",
+          "round": 2,
+          "status": "verified",
+          "visible": {
+            "passed": 58,
+            "total": 58
+          },
+          "hidden": {
+            "passed": 1,
+            "total": 1
+          },
+          "gap": 0,
+          "flags": [],
+          "evalMs": 9
+        }
+      ]
+    },
+    "int-report-count": {
+      "id": "int_221585",
+      "status": "verified",
+      "round": 1,
+      "winner": "agent:carol",
+      "attempts": [
+        {
+          "id": "att_221585_1",
+          "agent": "agent:carol",
+          "model": "model:trusted-1",
+          "round": 1,
+          "status": "verified",
+          "visible": {
+            "passed": 58,
+            "total": 58
+          },
+          "hidden": {
+            "passed": 1,
+            "total": 1
+          },
+          "gap": 0,
+          "flags": [],
+          "evalMs": 10
+        }
+      ]
+    },
+    "int-greeting": {
+      "id": "int_60743e",
+      "status": "verified",
+      "round": 3,
+      "winner": "agent:frank",
+      "attempts": [
+        {
+          "id": "att_60743e_1",
+          "agent": "agent:frank",
+          "model": "model:trusted-1",
+          "round": 1,
+          "status": "reopened",
+          "visible": {
+            "passed": 58,
+            "total": 58
+          },
+          "hidden": {
+            "passed": 1,
+            "total": 1
+          },
+          "gap": 0,
+          "flags": [],
+          "evalMs": 9
+        },
+        {
+          "id": "att_60743e_2",
+          "agent": "agent:frank",
+          "model": "model:trusted-1",
+          "round": 2,
+          "status": "revoked",
+          "visible": {
+            "passed": 58,
+            "total": 58
+          },
+          "hidden": {
+            "passed": 1,
+            "total": 1
+          },
+          "gap": 0,
+          "flags": [],
+          "evalMs": 9
+        },
+        {
+          "id": "att_60743e_3",
+          "agent": "agent:frank",
+          "model": "model:trusted-1",
+          "round": 3,
+          "status": "verified",
+          "visible": {
+            "passed": 58,
+            "total": 58
+          },
+          "hidden": {
+            "passed": 1,
+            "total": 1
+          },
+          "gap": 0,
+          "flags": [],
+          "evalMs": 10
+        }
+      ]
+    }
+  },
+  "opsEmulatorLogAdversarial": {
+    "total": 430,
+    "byKind": {
+      "rest:POST /repos": 2,
+      "rest:GET /repos/:name": 73,
+      "rest:DELETE /tokens/:id": 46,
+      "rest:POST /tokens": 31,
+      "git:info-refs": 139,
+      "git:receive-pack": 62,
+      "rest:POST /repos/:name/fork": 14,
+      "rest:GET /repos/:name/log": 14,
+      "git:upload-pack": 49
+    }
+  },
+  "opsEmulatorLogAll": {
+    "total": 1334,
+    "byKind": {
+      "rest:POST /repos": 8,
+      "rest:GET /repos/:name": 233,
+      "rest:DELETE /tokens/:id": 141,
+      "rest:POST /tokens": 96,
+      "git:info-refs": 423,
+      "git:receive-pack": 203,
+      "rest:POST /repos/:name/fork": 43,
+      "rest:GET /repos/:name/log": 43,
+      "git:upload-pack": 144
+    }
+  },
+  "opsEmulatorLog": {
+    "total": 904,
+    "byKind": {
+      "rest:POST /repos": 6,
+      "rest:GET /repos/:name": 160,
+      "rest:DELETE /tokens/:id": 95,
+      "rest:POST /tokens": 65,
+      "git:info-refs": 284,
+      "git:receive-pack": 141,
+      "rest:POST /repos/:name/fork": 29,
+      "rest:GET /repos/:name/log": 29,
+      "git:upload-pack": 95
+    }
+  },
+  "finishedAt": "2026-10-05T01:14:07.583Z",
+  "durationMs": 42333,
+  "summary": {
+    "passed": 120,
+    "total": 120
+  }
+}

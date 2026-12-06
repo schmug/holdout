@@ -1,0 +1,143 @@
+{
+ "concentration": {
+  "files": 20000,
+  "modules": 800,
+  "share_of_files_with_80pct_of_touches": 0.1634,
+  "hottest_file_touched_by_share_of_changes": 0.1102,
+  "median_files_per_change": 3,
+  "mean_files_per_change": 4.548883333333333,
+  "median_modules_per_change": 1,
+  "share_single_module": 0.56275,
+  "hottest_module_share": 0.13769453675897664,
+  "max_lane_share_16_lanes": 0.13769453675897664,
+  "lane_speedup_cap_16": 7.262452262361147
+ },
+ "textual": {
+  "h_text": 0.3,
+  "pair_share_file_F1000": 0.0954,
+  "pair_conflict_F1000": 0.0349465363429973,
+  "pair_share_file_F20000": 0.036866666666666666,
+  "pair_conflict_F20000": 0.012813447776689002,
+  "per_pr_conflict_vs_merges_F1000": [
+   [
+    1,
+    0.038499525649205786
+   ],
+   [
+    2,
+    0.07334044177251707
+   ],
+   [
+    5,
+    0.16066698801983242
+   ],
+   [
+    10,
+    0.2671263776205874
+   ],
+   [
+    20,
+    0.40189914985057534
+   ],
+   [
+    50,
+    0.5885136831081828
+   ]
+  ],
+  "merges_open_to_match_agenticflict_F1000": 10.548082837194897,
+  "note": "The 19.8% intra-agent pair rate cannot be reached by *random* task pairs (even h=1 gives the share-a-file rate); it implies correlated tasks. h_text is therefore anchored on AgenticFlict's per-PR rate."
+ },
+ "semantic": {
+  "q_file": 0.04,
+  "q_mod": 0.02,
+  "q_far": 0.0002,
+  "frag_share": 0.15,
+  "frag_mult": 6.5,
+  "frag_low_mult": 0.02941176470588238,
+  "assumed_uber_landings_per_hour": 100,
+  "targets_landings_to_pbreak": [
+   [
+    100.0,
+    0.1
+   ],
+   [
+    1000.0,
+    0.2
+   ]
+  ],
+  "model_at_targets": [
+   [
+    100,
+    0.09547029603004004
+   ],
+   [
+    1000,
+    0.2103466158138972
+   ]
+  ],
+  "model_curve": [
+   [
+    10,
+    0.025038696834510578
+   ],
+   [
+    30,
+    0.05450760071914809
+   ],
+   [
+    100,
+    0.09547029603004004
+   ],
+   [
+    300,
+    0.1390930359983061
+   ],
+   [
+    1000,
+    0.2103466158138972
+   ],
+   [
+    3000,
+    0.321957095137324
+   ]
+  ],
+  "homogeneous_curve_same_q": [
+   [
+    10,
+    0.02916874876743496
+   ],
+   [
+    30,
+    0.08199432818886025
+   ],
+   [
+    100,
+    0.22294243860142038
+   ],
+   [
+    300,
+    0.43354122538576995
+   ],
+   [
+    1000,
+    0.6650861402910423
+   ],
+   [
+    3000,
+    0.8498019930424779
+   ]
+  ]
+ },
+ "bounds": {
+  "serial_cap_per_h": 6.0,
+  "uber_serial_example_hours": 500.0,
+  "batched_cap_per_h_no_failures": 192.0,
+  "cas_retest_cap_per_h": 8.51063829787234,
+  "cas_noretest_race_window_s": 4.0,
+  "cas_noretest_cap_per_h": 900.0,
+  "artifacts_git_rps_per_repo": 200.0,
+  "artifacts_cp_rps_per_namespace": 200.0,
+  "forks_per_s_per_namespace": 66.66666666666667,
+  "offered_per_agent_per_h": 2.9045961482947633
+ }
+}

@@ -1,0 +1,90 @@
+{
+  "run": "ngit-run-261003t1648-67af",
+  "mode": "real",
+  "estimate": {
+    "lines": [
+      {
+        "what": "scenario as measured on the emulator (30 claims; e2e receipts mode, 2026-10-03)",
+        "ops": 850,
+        "group": "scenario"
+      },
+      {
+        "what": "  control plane: create() 6, get() 165, revokeToken() 98, createToken() 67, fork() 30, log() 30",
+        "ops": 396,
+        "detail": true
+      },
+      {
+        "what": "  git HTTP: GET info/refs 237, POST git-receive-pack 117, POST git-upload-pack 100",
+        "ops": 454,
+        "detail": true
+      },
+      {
+        "what": "real forks are asynchronous: ~6 get() per claim while FORK_IN_PROGRESS",
+        "ops": 180,
+        "group": "real"
+      },
+      {
+        "what": "adapter conformance check against the real binding (first)",
+        "ops": 38,
+        "group": "real"
+      },
+      {
+        "what": "cleanup: delete 38 repos, revoke open tokens, 2 listings",
+        "ops": 46,
+        "group": "real"
+      },
+      {
+        "what": "revocation lag: retry the revoked token 1/s until refused (<= 20 s)",
+        "ops": 20,
+        "group": "real"
+      },
+      {
+        "what": "preflight: cf artifacts namespaces list",
+        "ops": 1,
+        "group": "real"
+      }
+    ],
+    "subtotal": 1135,
+    "margin": 227,
+    "total": 1362,
+    "cap": 1900,
+    "workerCap": 1867,
+    "outsideWorker": 33,
+    "claims": 30,
+    "cleanupRepos": 38
+  },
+  "ops": {
+    "mode": "real",
+    "total": 9,
+    "byKind": {
+      "binding:create": 1,
+      "binding:delete": 5,
+      "binding:get": 1,
+      "binding:list": 2
+    },
+    "refused": {},
+    "cap": 1867,
+    "reserve": 187,
+    "beforeCleanup": 5
+  },
+  "conformance": null,
+  "scenario": null,
+  "timings": null,
+  "revokeToRefusedMs": null,
+  "cleanup": {
+    "prefix": "ngit-run-261003t1648-67af-",
+    "dryRun": false,
+    "recorded": 2,
+    "listed": 0,
+    "tokensRevoked": 0,
+    "tokensMissing": 0,
+    "deleted": [],
+    "alreadyGone": [
+      "ngit-run-261003t1648-67af-conf-fork",
+      "ngit-run-261003t1648-67af-conf"
+    ],
+    "failed": [],
+    "pending": []
+  },
+  "audit": []
+}

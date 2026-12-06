@@ -1,0 +1,23 @@
+{
+  "name": "holdout-eval-loader",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo": "python3 scripts/reap.py node scripts/demo.mjs",
+    "dev": "WRANGLER_SEND_METRICS=false CF_SEND_TELEMETRY=false DO_NOT_TRACK=1 CLOUDFLARE_CF_FETCH_ENABLED=false wrangler dev --local --ip 127.0.0.1 --port 8800 --inspector-port 8808",
+    "typecheck": "tsc -p tsconfig.json",
+    "probes": "python3 scripts/reap.py node scripts/run-probes.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261003.1",
+    "miniflare": "5.20261001.0-alpha",
+    "typescript": "^7.0.2",
+    "wrangler": "4.147.0"
+  },
+  "description": "Holdout spike: judge agent attempts (JS + visible/hidden tests) inside Cloudflare Dynamic Workers via the Worker Loader binding",
+  "engines": {
+    "node": ">=22"
+  }
+}

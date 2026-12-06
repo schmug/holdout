@@ -1,0 +1,24 @@
+{
+  "id": "int-promo",
+  "order": 61,
+  "title": "Add promo share links",
+  "goal": "Add src/promo.js exporting promoLink(code) that builds a shareable campaign URL for a coupon code.",
+  "scope": [
+    "src/promo.js"
+  ],
+  "recipeKind": "codemod",
+  "beats": [
+    "B5"
+  ],
+  "budget": {
+    "maxAttempts": 3,
+    "initialSlots": 2,
+    "deadlineMs": 30000
+  },
+  "visibleTests": {
+    "test/promo.visible.test.js": "import { test, assert } from \"holdout:test\";\nimport { promoLink } from \"../src/promo.js\";\n\ntest(\"builds a link that carries the code\", () => assert.ok(promoLink(\"SAVE10\").includes(\"SAVE10\")));\n"
+  },
+  "hiddenTests": {
+    "test/hidden/promo.hidden.test.js": "import { test, assert } from \"holdout:test\";\nimport { promoLink } from \"../../src/promo.js\";\n\ntest(\"links are https\", () => assert.ok(promoLink(\"X\").startsWith(\"https://\")));\n"
+  }
+}
