@@ -15,7 +15,7 @@
     "test": "node --experimental-vm-modules --no-warnings validate.mjs --no-workerd"
   },
   "devDependencies": {
-    "wrangler": "4.147.0"
+    "wrangler": "4.171.0"
   },
   "engines": {
     "node": ">=22.18"
